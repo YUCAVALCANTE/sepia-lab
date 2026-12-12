@@ -52,3 +52,5 @@ jobs:
         run: node testes/e2e/conta.cjs
       - name: Retenção (retomar, selos, gancho, lembrete)
         run: node testes/e2e/retencao.cjs
+      - name: Revisão espaçada e meta semanal
+        run: node testes/e2e/revisao.cjs
