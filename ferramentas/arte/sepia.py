@@ -216,6 +216,7 @@ def svg(fundo=False, viva=False):
 <linearGradient id="gVentre" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#7A4A20" stop-opacity="0"/><stop offset="1" stop-color="#7A4A20" stop-opacity=".32"/></linearGradient>
 <linearGradient id="gDorso" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#fff"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mDorso" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="300"><rect x="0" y="70" width="520" height="160" fill="url(#gDorso)"/></mask>
+<view id="rosto" viewBox="282 50 200 200"/>
 <clipPath id="cManto"><path d="{manto}"/></clipPath>
 <linearGradient id="gNuvem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5A3216" stop-opacity="0"/><stop offset=".5" stop-color="#5A3216"/><stop offset="1" stop-color="#5A3216" stop-opacity="0"/></linearGradient>
 </defs>
@@ -262,6 +263,6 @@ def svg(fundo=False, viva=False):
 if __name__ == "__main__":
     out = sys.argv[1]
     texto = svg("--fundo" in sys.argv, "--viva" in sys.argv)
-    if "--rosto" in sys.argv:  # recorte do rosto, para os retratos das falas
+    if "--rosto" in sys.argv:  # recorte do rosto como arquivo à parte (o jogo usa sepia.svg#rosto)
         texto = texto.replace('viewBox="20 40 490 220"', 'viewBox="282 50 200 200" width="200" height="200"', 1)
     open(out, "w").write(texto)

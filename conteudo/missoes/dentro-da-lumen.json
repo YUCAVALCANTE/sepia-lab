@@ -1,0 +1,553 @@
+{
+ "id": "dentro-da-lumen",
+ "mundo": 17,
+ "tipo": "investigacao",
+ "titulo": {
+  "pt": "Dentro da Lumen",
+  "en": "Inside Lumen"
+ },
+ "resumo": {
+  "pt": "Abra a Lumen por dentro: calcule um neurônio, ajuste o ritmo de aprendizado e entenda por que um texto fluente não é um texto verificado.",
+  "en": "Open Lumen up: compute a neuron, tune the learning rate and understand why fluent text isn't verified text."
+ },
+ "duracao": 10,
+ "conceitos": [
+  "neuronio",
+  "gradiente",
+  "geracao"
+ ],
+ "simulado": true,
+ "abertura": [
+  {
+   "quem": "lumen",
+   "texto": {
+    "pt": "Vocês sempre conferem o que eu digo. Querem ver como eu funciono por dentro?",
+    "en": "You always check what I say. Want to see how I work inside?"
+   }
+  },
+  {
+   "quem": "ada",
+   "texto": {
+    "pt": "Seria ótimo. Até hoje anoto as respostas dela sem saber de onde vêm.",
+    "en": "That would be great. To this day I log its answers without knowing where they come from."
+   }
+  },
+  {
+   "quem": "sepia",
+   "texto": {
+    "pt": "Vamos do pequeno ao grande: um neurônio, depois o aprendizado, depois a geração de texto.",
+    "en": "Let's go from small to large: one neuron, then learning, then text generation."
+   }
+  }
+ ],
+ "pergunta": {
+  "pt": "Como a Lumen calcula, aprende e gera texto, e por que isso não garante que ela esteja certa?",
+  "en": "How does Lumen compute, learn and generate text, and why doesn't that guarantee it's right?"
+ },
+ "etapas": [
+  {
+   "id": "neuronio",
+   "titulo": {
+    "pt": "Um neurônio",
+    "en": "One neuron"
+   },
+   "instrucao": {
+    "pt": "Um neurônio multiplica cada entrada pelo seu peso, soma tudo com o viés e aplica a ativação. Aqui, a ativação troca negativos por 0.",
+    "en": "A neuron multiplies each input by its weight, adds everything to the bias and applies the activation. Here, the activation turns negatives into 0."
+   },
+   "visual": {
+    "tipo": "codigo",
+    "legenda": {
+     "pt": "Pesos: w1 = 0,5 · w2 = −1 · viés = 1",
+     "en": "Weights: w1 = 0.5 · w2 = −1 · bias = 1"
+    },
+    "linhas": [
+     "soma ← x1 * 0.5 + x2 * (-1) + 1",
+     "saida ← máximo(0, soma)"
+    ]
+   },
+   "atividade": {
+    "modo": "valores",
+    "campos": [
+     {
+      "rotulo": {
+       "pt": "soma com x1 = 2, x2 = 1",
+       "en": "soma with x1 = 2, x2 = 1"
+      },
+      "resposta": 1,
+      "fb": {
+       "pt": "2 × 0,5 = 1; 1 × (−1) = −1; mais o viés 1.",
+       "en": "2 × 0.5 = 1; 1 × (−1) = −1; plus bias 1."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "saida com x1 = 2, x2 = 1",
+       "en": "saida with x1 = 2, x2 = 1"
+      },
+      "resposta": 1
+     },
+     {
+      "rotulo": {
+       "pt": "soma com x1 = 1, x2 = 3",
+       "en": "soma with x1 = 1, x2 = 3"
+      },
+      "resposta": -1.5,
+      "tolerancia": 0.01
+     },
+     {
+      "rotulo": {
+       "pt": "saida com x1 = 1, x2 = 3",
+       "en": "saida with x1 = 1, x2 = 3"
+      },
+      "resposta": 0,
+      "fb": {
+       "pt": "A soma é negativa; a ativação devolve 0.",
+       "en": "The sum is negative; the activation returns 0."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Certo. Uma rede neural é muitos desses, em camadas. Aprender é ajustar os pesos.",
+     "en": "Correct. A neural network is many of these, in layers. Learning means adjusting the weights."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Multiplique cada entrada pelo seu peso. Depois some o viés.",
+     "en": "Multiply each input by its weight. Then add the bias."
+    },
+    {
+     "pt": "Primeiro caso: 1 − 1 + 1 = 1. Segundo: 0,5 − 3 + 1.",
+     "en": "First case: 1 − 1 + 1 = 1. Second: 0.5 − 3 + 1."
+    },
+    {
+     "pt": "1 e 1; −1,5 e 0.",
+     "en": "1 and 1; −1.5 and 0."
+    }
+   ]
+  },
+  {
+   "id": "taxa",
+   "titulo": {
+    "pt": "O ritmo do aprendizado",
+    "en": "The pace of learning"
+   },
+   "instrucao": {
+    "pt": "No treino, a perda mede o quanto a rede erra. A cada passo, os pesos andam contra o gradiente, num tamanho definido pela taxa de aprendizado. Experimente as taxas.",
+    "en": "In training, the loss measures how wrong the network is. Each step, the weights move against the gradient, by an amount set by the learning rate. Try the rates."
+   },
+   "atividade": {
+    "modo": "controle",
+    "rotulo": {
+     "pt": "Taxa de aprendizado",
+     "en": "Learning rate"
+    },
+    "inicial": 0,
+    "minVisitas": 3,
+    "botao": {
+     "pt": "Usar esta taxa",
+     "en": "Use this rate"
+    },
+    "estados": [
+     {
+      "valor": "0.001",
+      "leitura": {
+       "pt": "Perda cai de 100 para 98 em 10 passos.",
+       "en": "Loss falls from 100 to 98 in 10 steps."
+      },
+      "alvo": false,
+      "fb": {
+       "pt": "Aprende, mas tão devagar que levaria milhares de passos.",
+       "en": "It learns, but so slowly it would take thousands of steps."
+      },
+      "visual": {
+       "tipo": "linha",
+       "rotulos": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       "rotuloX": {
+        "pt": "Passo de treino",
+        "en": "Training step"
+       },
+       "rotuloY": {
+        "pt": "Perda",
+        "en": "Loss"
+       },
+       "series": [
+        {
+         "nome": {
+          "pt": "Perda",
+          "en": "Loss"
+         },
+         "valores": [
+          100,
+          99.8,
+          99.6,
+          99.4,
+          99.2,
+          99,
+          98.8,
+          98.6,
+          98.4,
+          98.2,
+          98
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "valor": "0.1",
+      "leitura": {
+       "pt": "Perda cai de 100 para 12 em 10 passos e vai se estabilizando.",
+       "en": "Loss falls from 100 to 12 in 10 steps and levels off."
+      },
+      "alvo": true,
+      "fb": {
+       "pt": "Isso: passos grandes o bastante para avançar e pequenos o bastante para não pular o mínimo.",
+       "en": "Yes: steps big enough to make progress and small enough not to overshoot the minimum."
+      },
+      "visual": {
+       "tipo": "linha",
+       "rotulos": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       "rotuloX": {
+        "pt": "Passo de treino",
+        "en": "Training step"
+       },
+       "rotuloY": {
+        "pt": "Perda",
+        "en": "Loss"
+       },
+       "series": [
+        {
+         "nome": {
+          "pt": "Perda",
+          "en": "Loss"
+         },
+         "valores": [
+          100,
+          70,
+          50,
+          37,
+          28,
+          22,
+          18,
+          15,
+          13.5,
+          12.6,
+          12
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "valor": "1.5",
+      "leitura": {
+       "pt": "Perda sobe e desce e termina em 340.",
+       "en": "Loss bounces up and down and ends at 340."
+      },
+      "alvo": false,
+      "fb": {
+       "pt": "Passos grandes demais: os pesos pulam por cima do mínimo e o erro cresce.",
+       "en": "Steps too large: the weights jump past the minimum and the error grows."
+      },
+      "visual": {
+       "tipo": "linha",
+       "rotulos": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ],
+       "rotuloX": {
+        "pt": "Passo de treino",
+        "en": "Training step"
+       },
+       "rotuloY": {
+        "pt": "Perda",
+        "en": "Loss"
+       },
+       "series": [
+        {
+         "nome": {
+          "pt": "Perda",
+          "en": "Loss"
+         },
+         "valores": [
+          100,
+          160,
+          90,
+          210,
+          130,
+          260,
+          170,
+          300,
+          220,
+          330,
+          340
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "fbErro": {
+     "pt": "Procure a taxa em que a perda cai rápido e de forma estável.",
+     "en": "Look for the rate at which the loss falls fast and steadily."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Em cada taxa, a perda cai, sobe ou quase não se mexe?",
+     "en": "At each rate, does the loss fall, rise or barely move?"
+    },
+    {
+     "pt": "0,001 quase parada; 1,5 explode. E 0,1?",
+     "en": "0.001 nearly still; 1.5 blows up. And 0.1?"
+    },
+    {
+     "pt": "Taxa 0,1.",
+     "en": "Rate 0.1."
+    }
+   ]
+  },
+  {
+   "id": "geracao",
+   "titulo": {
+    "pt": "Fluente não é verdadeiro",
+    "en": "Fluent isn't true"
+   },
+   "instrucao": {
+    "pt": "Lumen gera texto escolhendo, a cada passo, um próximo pedaço de palavra (token) provável, dado o contexto. Ela escreveu: \"A fossa Nereida tem 11.034 m de profundidade.\"",
+    "en": "Lumen generates text by choosing, at each step, a likely next piece of word (token) given the context. It wrote: \"The Nereida trench is 11,034 m deep.\""
+   },
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "O que essa frase garante?",
+     "en": "What does this sentence guarantee?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Nada sobre a profundidade real: o número é uma continuação provável do texto. Precisa ser conferido com a batimetria do arquivo.",
+       "en": "Nothing about the real depth: the number is a likely continuation of the text. It must be checked against the archive bathymetry."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. 11.034 m é a profundidade de outra fossa famosa: um número \"provável\" num texto sobre fossas, não uma medida da Nereida.",
+       "en": "Right. 11,034 m is the depth of another famous trench: a \"likely\" number in text about trenches, not a measurement of Nereida."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Que a fossa tem 11.034 m, porque Lumen deu um número preciso.",
+       "en": "That the trench is 11,034 m deep, because Lumen gave a precise number."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Precisão não é evidência: o número exato só deixa o texto mais convincente.",
+       "en": "Precision isn't evidence: the exact number just makes the text more convincing."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Que Lumen consultou uma base de dados antes de responder.",
+       "en": "That Lumen looked up a database before answering."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Gerar texto não é consultar: a menos que uma busca seja feita, ela só continua o texto.",
+       "en": "Generating text isn't looking up: unless a search is done, it just continues the text."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Como Lumen escolhe cada pedaço da frase?",
+     "en": "How does Lumen choose each piece of the sentence?"
+    },
+    {
+     "pt": "Ela escolhe a continuação provável. Provável num texto é o mesmo que verdadeiro na fossa?",
+     "en": "It chooses the likely continuation. Is likely-in-text the same as true-in-the-trench?"
+    },
+    {
+     "pt": "Não garante nada: conferir com os dados do arquivo.",
+     "en": "It guarantees nothing: check against the archive data."
+    }
+   ]
+  }
+ ],
+ "transferencia": {
+  "id": "afirmacoes",
+  "titulo": {
+   "pt": "Verdadeiro ou falso sobre modelos de linguagem",
+   "en": "True or false about language models"
+  },
+  "fala": {
+   "quem": "marea",
+   "texto": {
+    "pt": "Antes de usar a Lumen em relatórios, quero que a equipe entenda o que ela é e o que não é.",
+    "en": "Before using Lumen in reports, I want the team to understand what it is and what it isn't."
+   }
+  },
+  "instrucao": {
+   "pt": "Marque só as afirmações verdadeiras.",
+   "en": "Select only the true statements."
+  },
+  "atividade": {
+   "modo": "selecionar",
+   "pergunta": {
+    "pt": "Afirmações verdadeiras",
+    "en": "True statements"
+   },
+   "itens": [
+    {
+     "texto": {
+      "pt": "Palavras usadas em contextos parecidos ficam com vetores (embeddings) próximos.",
+      "en": "Words used in similar contexts end up with nearby vectors (embeddings)."
+     },
+     "certo": true
+    },
+    {
+     "texto": {
+      "pt": "Um token pode ser só um pedaço de palavra.",
+      "en": "A token can be just a piece of a word."
+     },
+     "certo": true
+    },
+    {
+     "texto": {
+      "pt": "A atenção permite que cada token pese outros tokens do contexto.",
+      "en": "Attention lets each token weigh other tokens in the context."
+     },
+     "certo": true
+    },
+    {
+     "texto": {
+      "pt": "Se o texto é fluente e confiante, ele é verdadeiro.",
+      "en": "If the text is fluent and confident, it's true."
+     },
+     "certo": false,
+     "fb": {
+      "pt": "Fluência vem do treino com muito texto; verdade vem da evidência.",
+      "en": "Fluency comes from training on lots of text; truth comes from evidence."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O modelo verifica cada fato numa base de dados antes de escrever.",
+      "en": "The model checks every fact in a database before writing."
+     },
+     "certo": false,
+     "fb": {
+      "pt": "Por padrão ele só gera a continuação provável; verificação é um passo à parte.",
+      "en": "By default it only generates the likely continuation; verification is a separate step."
+     }
+    }
+   ],
+   "fb": {
+    "pt": "Certo. Embeddings, tokens e atenção explicam a fluência; nada disso é verificação factual.",
+    "en": "Correct. Embeddings, tokens and attention explain the fluency; none of that is fact-checking."
+   }
+  },
+  "pistas": [
+   {
+    "pt": "Quais afirmações descrevem como o modelo representa e processa texto? Quais prometem verdade?",
+    "en": "Which statements describe how the model represents and processes text? Which promise truth?"
+   },
+   {
+    "pt": "Embeddings, tokens e atenção são mecanismos. \"Fluente = verdadeiro\" é uma promessa.",
+    "en": "Embeddings, tokens and attention are mechanisms. \"Fluent = true\" is a promise."
+   },
+   {
+    "pt": "Verdadeiras: embeddings próximos, token como pedaço de palavra, atenção.",
+    "en": "True: nearby embeddings, token as piece of a word, attention."
+   }
+  ]
+ },
+ "caderno": {
+  "pergunta": {
+   "pt": "Como você descreveria a Lumen para um colega?",
+   "en": "How would you describe Lumen to a colleague?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Uma rede que aprendeu padrões de texto ajustando pesos; gera continuações prováveis, úteis, mas que precisam de verificação.",
+     "en": "A network that learned text patterns by adjusting weights; it generates likely continuations, useful, but needing verification."
+    },
+    "ok": true,
+    "fb": {
+     "pt": "É exatamente o que você viu por dentro: neurônios, gradiente e geração.",
+     "en": "That's exactly what you saw inside: neurons, gradient and generation."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Uma enciclopédia que fala.",
+     "en": "A talking encyclopaedia."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Uma enciclopédia guarda fatos revisados. A Lumen gera texto provável.",
+     "en": "An encyclopaedia stores reviewed facts. Lumen generates likely text."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Um sistema que entende e sabe tudo o que diz.",
+     "en": "A system that understands and knows everything it says."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Os 11.034 m mostraram o contrário.",
+     "en": "The 11,034 m showed otherwise."
+    }
+   }
+  ],
+  "limites": {
+   "pt": "Este é um modelo simplificado: redes reais têm bilhões de pesos, mas o princípio (pesos, perda, gradiente, geração provável) é o mesmo.",
+   "en": "This is a simplified model: real networks have billions of weights, but the principle (weights, loss, gradient, likely generation) is the same."
+  }
+ },
+ "fecho": {
+  "quem": "lumen",
+  "texto": {
+   "pt": "Agora vocês sabem: eu sou boa em continuar textos. Para fatos, me peçam a fonte. Combinado?",
+   "en": "Now you know: I'm good at continuing text. For facts, ask me for the source. Deal?"
+  }
+ }
+}

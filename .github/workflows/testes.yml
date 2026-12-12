@@ -26,3 +26,25 @@ jobs:
         run: python testes/verificar_conteudo.py
       - name: Regras de avaliação e solubilidade das missões
         run: node --test testes/logica.test.mjs
+
+  # Ponta a ponta: um navegador joga as 13 missões de investigação até o fim e o axe-core
+  # verifica a acessibilidade de todas as telas (normal, alto contraste e celular).
+  ponta-a-ponta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Playwright e axe-core
+        run: |
+          npm i --no-save playwright axe-core
+          npx playwright install --with-deps chromium
+      - name: Servidor local
+        run: |
+          python3 -m http.server 8765 &
+          sleep 2
+      - name: Jogar as missões de investigação
+        run: node testes/e2e/investigacoes.cjs
+      - name: Auditoria de acessibilidade
+        run: node testes/e2e/acessibilidade.cjs

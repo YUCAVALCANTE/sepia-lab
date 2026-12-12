@@ -110,3 +110,72 @@ export function grade(registros) {
   }
   return { svg, atualizar };
 }
+
+// Barras verticais com rótulo de valor em cada barra. series: [{nome, valores, classe}] (1 ou 2 séries lado a lado)
+export function barras({ categorias, series, rotuloY = '', max }) {
+  const W = 600, H = 300, ml = 56, mr = 16, mt = 26, mb = 58;
+  const topo = max ?? Math.max(...series.flatMap(se => se.valores)) * 1.15;
+  const Y = escala(0, topo || 1, H - mb, mt);
+  const banda = (W - ml - mr) / categorias.length;
+  const larg = Math.min(56, (banda * 0.7) / series.length);
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'svg-grafico', role: 'img' });
+  const g = s('g', { class: 'eixo' });
+  g.append(s('line', { x1: ml, x2: W - mr, y1: H - mb, y2: H - mb }));
+  for (const m of marcas(0, topo || 1, 5)) {
+    g.append(s('line', { x1: ml - 6, x2: W - mr, y1: Y(m), y2: Y(m), class: 'grade-linha' }));
+    g.append(s('text', { x: ml - 10, y: Y(m) + 5, 'text-anchor': 'end' }, num(m)));
+  }
+  g.append(s('text', { x: 16, y: (mt + H - mb) / 2, 'text-anchor': 'middle', class: 'rotulo-eixo', transform: `rotate(-90 16 ${(mt + H - mb) / 2})` }, rotuloY));
+  svg.append(g);
+  const desc = [];
+  categorias.forEach((c, i) => {
+    const cx = ml + banda * (i + 0.5);
+    series.forEach((se, j) => {
+      const v = se.valores[i];
+      const x = cx - (larg * series.length) / 2 + j * larg;
+      svg.append(s('rect', { x: x + 2, y: Y(v), width: larg - 4, height: Math.max(0, H - mb - Y(v)), rx: 4, class: `barra ${se.classe || `s${j}`}` }));
+      svg.append(s('text', { x: x + larg / 2, y: Y(v) - 6, 'text-anchor': 'middle', class: 'valor-barra' }, num(v)));
+      desc.push(`${c}${se.nome ? ` (${se.nome})` : ''}: ${num(v)}`);
+    });
+    svg.append(s('text', { x: cx, y: H - mb + 22, 'text-anchor': 'middle' }, c));
+  });
+  if (series.length > 1) {
+    series.forEach((se, j) => {
+      svg.append(s('rect', { x: ml + j * 150, y: H - 20, width: 14, height: 14, rx: 3, class: `barra ${se.classe || `s${j}`}` }));
+      svg.append(s('text', { x: ml + j * 150 + 20, y: H - 8 }, se.nome));
+    });
+  }
+  svg.setAttribute('aria-label', `${rotuloY}: ${desc.join('; ')}`);
+  return { svg };
+}
+
+// Linha (série no tempo). series: [{nome, valores, classe}], rotulos: eixo x
+export function linha({ rotulos, series, rotuloX = '', rotuloY = '' }) {
+  const W = 600, H = 300, ml = 56, mr = 16, mt = 20, mb = 58;
+  const todos = series.flatMap(se => se.valores);
+  let y0 = Math.min(...todos), y1 = Math.max(...todos);
+  const d = (y1 - y0) * 0.12 || 1; y0 -= d; y1 += d;
+  const X = escala(0, rotulos.length - 1, ml + 10, W - mr - 10), Y = escala(y0, y1, H - mb, mt);
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'svg-grafico', role: 'img' });
+  const g = s('g', { class: 'eixo' });
+  g.append(s('line', { x1: ml, x2: W - mr, y1: H - mb, y2: H - mb }));
+  for (const m of marcas(y0, y1, 5)) {
+    g.append(s('line', { x1: ml - 6, x2: W - mr, y1: Y(m), y2: Y(m), class: 'grade-linha' }));
+    g.append(s('text', { x: ml - 10, y: Y(m) + 5, 'text-anchor': 'end' }, num(m)));
+  }
+  const passo = Math.ceil(rotulos.length / 10);
+  rotulos.forEach((r, i) => { if (i % passo === 0) g.append(s('text', { x: X(i), y: H - mb + 22, 'text-anchor': 'middle' }, r)); });
+  g.append(s('text', { x: (ml + W - mr) / 2, y: H - 22, 'text-anchor': 'middle', class: 'rotulo-eixo' }, rotuloX));
+  g.append(s('text', { x: 16, y: (mt + H - mb) / 2, 'text-anchor': 'middle', class: 'rotulo-eixo', transform: `rotate(-90 16 ${(mt + H - mb) / 2})` }, rotuloY));
+  svg.append(g);
+  series.forEach((se, j) => {
+    svg.append(s('polyline', { points: se.valores.map((v, i) => `${X(i)},${Y(v)}`).join(' '), class: `serie ${se.classe || `s${j}`}`, fill: 'none' }));
+    se.valores.forEach((v, i) => svg.append(s('circle', { cx: X(i), cy: Y(v), r: 4, class: `ponto-serie ${se.classe || `s${j}`}` })));
+  });
+  if (series.length > 1) series.forEach((se, j) => {
+    svg.append(s('rect', { x: ml + j * 170, y: H - 16, width: 14, height: 4, class: `barra ${se.classe || `s${j}`}` }));
+    svg.append(s('text', { x: ml + j * 170 + 20, y: H - 10 }, se.nome));
+  });
+  svg.setAttribute('aria-label', `${rotuloY} × ${rotuloX}: ` + series.map(se => `${se.nome || ''} ${se.valores.map(v => num(v)).join(', ')}`).join('; '));
+  return { svg };
+}

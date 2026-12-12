@@ -8,19 +8,32 @@ O Observatório Nereida perdeu parte da capacidade de interpretar os sinais do o
 
 *English below.*
 
-## Estado: protótipo
+## Estado: versão 1.0, os 18 mundos
 
-São 18 mundos planejados em três eixos (lógica, dados e IA). O protótipo tem **5 missões jogáveis**, todas com dados simulados, pistas em três níveis, uma etapa de transferência e o caderno de campo:
+Os **18 mundos** dos três eixos (lógica, dados e IA) estão jogáveis, com a narrativa dos Atos I a IV e o projeto final Operação Nereida. Toda missão tem dados simulados, pistas em três níveis, uma etapa de transferência e o caderno de campo.
 
-| | Missão | Mundo | O que se aprende |
+| Ato | Mundo | Missão | O que se aprende |
 |---|---|---|---|
-| 1 | Acordar a Echo | 01 · Signal | sequência, previsão e regra geral com repetição |
-| 2 | O alarme que não dispara | 03 · Gates | condições, `<` x `≤`, casos-limite, E/OU |
-| 3 | A média que esconde o problema | 09 · Distribution | média, mediana e valores extremos |
-| 4 | Previsão ou invenção | 10 · Patterns | associação x causalidade, verificar uma IA generativa |
-| 5 | Um detector aparentemente perfeito | 16 · Validation | matriz de confusão, acurácia, recall, precisão, limiar |
+| I | 01 · Signal | Acordar a Echo | sequência, previsão e regra geral com repetição |
+| I | 02 · Variables | A leitura que dobrou | variáveis, estado, atribuição, texto x número |
+| I | 03 · Gates | O alarme que não dispara | condições, `<` x `≤`, casos-limite, E/OU |
+| I | 04 · Loops | O escaneamento sem fim | contadores, repetição, condição de parada |
+| I | 05 · Structures | O inventário do observatório | listas, mapas, funções, busca e ordenação |
+| I | 06 · Debug | O protocolo com defeito | rastreamento, casos de teste, erros lógicos |
+| II | 07 · Sampling | Onde coletar | população, amostra, representatividade |
+| II | 08 · Cleaning | Registros bagunçados | ausentes, duplicados, unidades, chaves, junção |
+| II | 09 · Distribution | A média que esconde o problema | média, mediana, quantis e valores extremos |
+| II | 10 · Patterns | Previsão ou invenção | associação x causalidade, verificar uma IA generativa |
+| II | 11 · Chance | Ruído ou cardume? | probabilidade, simulação, variação do acaso |
+| II | 12 · Evidence | O teste do novo filtro | hipótese, grupo de comparação, randomização, efeito |
+| III | 13 · Learning | Regra ou aprendizado? | quando uma regra basta e quando a IA é necessária |
+| III | 14 · Prediction | Prever a turbidez | baseline, regressão, erro médio, árvore de decisão |
+| III | 15 · Discovery | Grupos de sons | distância, escala, k-means, escolher k |
+| III | 16 · Validation | Um detector aparentemente perfeito | matriz de confusão, acurácia, recall, precisão, limiar |
+| IV | 17 · Neural | Dentro da Lumen | pesos, perda, gradiente, tokens e geração |
+| IV | 18 · Stewardship | Operação Nereida | viés, privacidade, drift, supervisão humana |
 
-Por que 5 e não 3: veja [docs/avaliacao-do-prototipo.md](docs/avaliacao-do-prototipo.md).
+Sons do fundo do mar e personagens animados (a Sepia mexe os tentáculos, a Lumen reage aos acertos e erros) têm ajustes próprios e respeitam o movimento reduzido. As auditorias de acessibilidade, conteúdo, pedagogia, desempenho e privacidade estão em [docs/auditorias](docs/auditorias/README.md).
 
 ## Como se joga
 
@@ -30,7 +43,7 @@ Por que 5 e não 3: veja [docs/avaliacao-do-prototipo.md](docs/avaliacao-do-prot
 - **Caderno de campo** com previsões, conclusões e limites de cada investigação, exportável em Markdown.
 - **Biblioteca de conceitos** sempre à mão.
 - Sem conta, sem vidas, sem cronômetro, sem ranking. O progresso fica no seu navegador.
-- Acessível: teclado em tudo, tabela para todo gráfico, texto maior, alto contraste, movimento reduzido, nada depende só de cor ou som. Meta WCAG 2.2 AA, ainda sem auditoria ([docs/acessibilidade.md](docs/acessibilidade.md)).
+- Acessível: teclado em tudo, tabela para todo gráfico, texto maior, alto contraste, movimento reduzido, nada depende só de cor ou som. Auditado com axe-core em 72 telas, sem violações WCAG 2.2 AA ([docs/auditorias/acessibilidade.md](docs/auditorias/acessibilidade.md)); faltam testes com leitores de tela reais.
 - Funciona offline depois da primeira visita.
 
 ## Rodar localmente
@@ -45,11 +58,14 @@ Testes:
 ```bash
 python testes/verificar_conteudo.py
 node --test testes/logica.test.mjs
+# ponta a ponta (com o servidor em http://localhost:8765 e npm i --no-save playwright axe-core):
+node testes/e2e/investigacoes.cjs
+node testes/e2e/acessibilidade.cjs
 ```
 
 ## Documentação
 
-- [Arquitetura](docs/arquitetura.md) · [Modelo de missão](docs/modelo-de-missao.md) · [Acessibilidade](docs/acessibilidade.md) · [Roadmap](docs/roadmap.md)
+- [Arquitetura](docs/arquitetura.md) · [Modelo de missão](docs/modelo-de-missao.md) · [Acessibilidade](docs/acessibilidade.md) · [Auditorias](docs/auditorias/README.md) · [Roadmap](docs/roadmap.md)
 - O GDD e o documento mestre da Code Fauna ficam no [hub da coleção](https://github.com/YUCAVALCANTE/code-fauna).
 - As ilustrações são geradas por código em [ferramentas/arte](ferramentas/arte) (`python3 sepia.py img/sepia.svg`).
 
@@ -68,6 +84,6 @@ O jogo não é uma certificação profissional.
 
 **Sepia.lab** is a free, open-source Code Fauna game for learning programming logic, data science and AI through investigation, in Portuguese and English. Sepia the cuttlefish guides you through the Nereida undersea observatory, where questions become experiments, data becomes evidence and models become justified decisions.
 
-This is the **prototype**: 5 playable missions (worlds 01, 03, 09, 10 and 16 of 18 planned), each with three-level hints, a transfer step and a field notebook. No account, no lives, no timer; progress stays in your browser. Keyboard-accessible, every chart has a table, and nothing depends on colour or sound alone.
+**Version 1.0**: all 18 worlds are playable (logic, data and AI), through Acts I to IV and the final project, Operation Nereida. Each mission has three-level hints, a transfer step and a field notebook, with deep-sea sounds and animated characters. Accessibility, content, pedagogy, performance and privacy audits are in [docs/auditorias](docs/auditorias/README.md). No account, no lives, no timer; progress stays in your browser. Keyboard-accessible, every chart has a table, and nothing depends on colour or sound alone.
 
 Run locally with `python3 -m http.server`. Code is AGPL-3.0; content and art are CC BY-NC-SA 4.0 (no commercial use); names and logos follow the [trademark policy](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).

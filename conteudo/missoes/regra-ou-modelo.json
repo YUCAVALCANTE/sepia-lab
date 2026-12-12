@@ -1,0 +1,581 @@
+{
+ "id": "regra-ou-modelo",
+ "mundo": 13,
+ "tipo": "investigacao",
+ "titulo": {
+  "pt": "Regra ou aprendizado?",
+  "en": "Rule or learning?"
+ },
+ "resumo": {
+  "pt": "Lumen quer usar uma rede neural para tudo. Decida, caso a caso, se a tarefa pede uma regra, um modelo que aprende, ou nenhuma IA.",
+  "en": "Lumen wants to use a neural network for everything. Decide, case by case, whether the task calls for a rule, a learning model, or no AI at all."
+ },
+ "duracao": 8,
+ "conceitos": [
+  "regra-aprendizado",
+  "atributo-rotulo",
+  "tipos-aprendizado"
+ ],
+ "simulado": true,
+ "abertura": [
+  {
+   "quem": "lumen",
+   "texto": {
+    "pt": "Proposta: treinar uma rede neural para decidir se a temperatura passou de 30 °C. E outra para converter °F em °C!",
+    "en": "Proposal: train a neural network to decide whether temperature exceeded 30 °C. And another to convert °F to °C!"
+   }
+  },
+  {
+   "quem": "marea",
+   "texto": {
+    "pt": "Para isso já existe uma conta exata. Treinar um modelo só traria a chance de errar.",
+    "en": "There's already an exact formula for that. Training a model would only add the chance of being wrong."
+   }
+  },
+  {
+   "quem": "sepia",
+   "texto": {
+    "pt": "Quando vale a pena aprender com exemplos, e quando basta escrever a regra?",
+    "en": "When is it worth learning from examples, and when is writing the rule enough?"
+   }
+  }
+ ],
+ "pergunta": {
+  "pt": "Quando a IA é necessária, e que tipo de aprendizado cada tarefa pede?",
+  "en": "When is AI needed, and what kind of learning does each task call for?"
+ },
+ "etapas": [
+  {
+   "id": "classificar",
+   "titulo": {
+    "pt": "Cada tarefa no seu lugar",
+    "en": "Each task in its place"
+   },
+   "instrucao": {
+    "pt": "Escolha a abordagem que faz sentido para cada tarefa.",
+    "en": "Choose the approach that makes sense for each task."
+   },
+   "atividade": {
+    "modo": "valores",
+    "campos": [
+     {
+      "rotulo": {
+       "pt": "Disparar alarme quando a bateria fica abaixo de 20%",
+       "en": "Trigger an alarm when the battery drops below 20%"
+      },
+      "opcoes": [
+       {
+        "pt": "regra fixa (sem aprendizado)",
+        "en": "fixed rule (no learning)"
+       },
+       {
+        "pt": "aprendizado supervisionado",
+        "en": "supervised learning"
+       },
+       {
+        "pt": "agrupamento (não supervisionado)",
+        "en": "clustering (unsupervised)"
+       },
+       {
+        "pt": "aprendizado por reforço",
+        "en": "reinforcement learning"
+       }
+      ],
+      "resposta": 0,
+      "fb": {
+       "pt": "A regra é conhecida e exata.",
+       "en": "The rule is known and exact."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "Reconhecer a espécie pelo som, usando 5.000 gravações já identificadas por biólogos",
+       "en": "Recognise the species from its sound, using 5,000 recordings already identified by biologists"
+      },
+      "opcoes": [
+       {
+        "pt": "regra fixa (sem aprendizado)",
+        "en": "fixed rule (no learning)"
+       },
+       {
+        "pt": "aprendizado supervisionado",
+        "en": "supervised learning"
+       },
+       {
+        "pt": "agrupamento (não supervisionado)",
+        "en": "clustering (unsupervised)"
+       },
+       {
+        "pt": "aprendizado por reforço",
+        "en": "reinforcement learning"
+       }
+      ],
+      "resposta": 1,
+      "fb": {
+       "pt": "Há exemplos com a resposta certa (rótulos).",
+       "en": "There are examples with the right answer (labels)."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "Descobrir que tipos de som existem em gravações que ninguém identificou",
+       "en": "Find what kinds of sound exist in recordings nobody has identified"
+      },
+      "opcoes": [
+       {
+        "pt": "regra fixa (sem aprendizado)",
+        "en": "fixed rule (no learning)"
+       },
+       {
+        "pt": "aprendizado supervisionado",
+        "en": "supervised learning"
+       },
+       {
+        "pt": "agrupamento (não supervisionado)",
+        "en": "clustering (unsupervised)"
+       },
+       {
+        "pt": "aprendizado por reforço",
+        "en": "reinforcement learning"
+       }
+      ],
+      "resposta": 2,
+      "fb": {
+       "pt": "Não há rótulos: o objetivo é achar grupos.",
+       "en": "There are no labels: the goal is to find groups."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "A Echo aprender a desviar de correntes tentando e recebendo pontos por chegar inteira",
+       "en": "Echo learning to avoid currents by trying and earning points for arriving intact"
+      },
+      "opcoes": [
+       {
+        "pt": "regra fixa (sem aprendizado)",
+        "en": "fixed rule (no learning)"
+       },
+       {
+        "pt": "aprendizado supervisionado",
+        "en": "supervised learning"
+       },
+       {
+        "pt": "agrupamento (não supervisionado)",
+        "en": "clustering (unsupervised)"
+       },
+       {
+        "pt": "aprendizado por reforço",
+        "en": "reinforcement learning"
+       }
+      ],
+      "resposta": 3,
+      "fb": {
+       "pt": "Ela aprende por tentativa, erro e recompensa.",
+       "en": "It learns by trial, error and reward."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Isso. Regra quando a lógica é conhecida; supervisionado quando há respostas certas; agrupamento quando não há; reforço quando há recompensa.",
+     "en": "Right. A rule when the logic is known; supervised when there are right answers; clustering when there aren't; reinforcement when there's a reward."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Em cada tarefa: alguém já sabe a regra? Existem exemplos com a resposta certa?",
+     "en": "For each task: does anyone already know the rule? Are there examples with the right answer?"
+    },
+    {
+     "pt": "Bateria < 20%: regra conhecida. Gravações identificadas por biólogos: exemplos com resposta.",
+     "en": "Battery < 20%: known rule. Recordings identified by biologists: examples with answers."
+    },
+    {
+     "pt": "Regra fixa; supervisionado; agrupamento; reforço.",
+     "en": "Fixed rule; supervised; clustering; reinforcement."
+    }
+   ]
+  },
+  {
+   "id": "atributos",
+   "titulo": {
+    "pt": "Atributos e rótulo",
+    "en": "Features and label"
+   },
+   "instrucao": {
+    "pt": "Para treinar o reconhecedor de espécies, temos esta tabela.",
+    "en": "To train the species recogniser, we have this table."
+   },
+   "visual": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "arquivo",
+      "en": "file"
+     },
+     {
+      "pt": "frequência (Hz)",
+      "en": "frequency (Hz)"
+     },
+     {
+      "pt": "duração (s)",
+      "en": "duration (s)"
+     },
+     {
+      "pt": "profundidade (m)",
+      "en": "depth (m)"
+     },
+     {
+      "pt": "espécie",
+      "en": "species"
+     }
+    ],
+    "linhas": [
+     [
+      "gr_0041.wav",
+      "820",
+      "2.4",
+      "35",
+      {
+       "pt": "baleia-jubarte",
+       "en": "humpback whale"
+      }
+     ],
+     [
+      "gr_0042.wav",
+      "4100",
+      "0.3",
+      "12",
+      {
+       "pt": "golfinho",
+       "en": "dolphin"
+      }
+     ],
+     [
+      "gr_0043.wav",
+      "760",
+      "3.1",
+      "50",
+      {
+       "pt": "baleia-jubarte",
+       "en": "humpback whale"
+      }
+     ]
+    ],
+    "legenda": {
+     "pt": "Gravações rotuladas (simuladas)",
+     "en": "Labelled recordings (simulated)"
+    }
+   },
+   "atividade": {
+    "modo": "selecionar",
+    "pergunta": {
+     "pt": "Quais colunas devem entrar como atributos (o que o modelo usa para decidir)?",
+     "en": "Which columns should go in as features (what the model uses to decide)?"
+    },
+    "itens": [
+     {
+      "texto": {
+       "pt": "frequência",
+       "en": "frequency"
+      },
+      "certo": true,
+      "fb": {
+       "pt": "Descreve o som e está disponível numa gravação nova.",
+       "en": "Describes the sound and is available for a new recording."
+      }
+     },
+     {
+      "texto": {
+       "pt": "duração",
+       "en": "duration"
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "profundidade",
+       "en": "depth"
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "espécie",
+       "en": "species"
+      },
+      "certo": false,
+      "fb": {
+       "pt": "Espécie é o rótulo: é a resposta que o modelo deve aprender a prever, não uma pista.",
+       "en": "Species is the label: it's the answer the model must learn to predict, not a clue."
+      }
+     },
+     {
+      "texto": {
+       "pt": "arquivo",
+       "en": "file"
+      },
+      "certo": false,
+      "fb": {
+       "pt": "O nome do arquivo é só um identificador; não diz nada sobre o som (e pode criar atalhos falsos).",
+       "en": "The file name is just an identifier; it says nothing about the sound (and may create false shortcuts)."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Certo: frequência, duração e profundidade são atributos; espécie é o rótulo; o arquivo só identifica a linha.",
+     "en": "Correct: frequency, duration and depth are features; species is the label; the file just identifies the row."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Numa gravação nova, que colunas você teria antes de saber a espécie?",
+     "en": "For a new recording, which columns would you have before knowing the species?"
+    },
+    {
+     "pt": "A espécie é justamente o que queremos prever. E o nome do arquivo descreve o som?",
+     "en": "Species is exactly what we want to predict. And does the file name describe the sound?"
+    },
+    {
+     "pt": "Atributos: frequência, duração e profundidade.",
+     "en": "Features: frequency, duration and depth."
+    }
+   ]
+  },
+  {
+   "id": "necessaria",
+   "titulo": {
+    "pt": "A IA é necessária?",
+    "en": "Is AI needed?"
+   },
+   "instrucao": {
+    "pt": "Volte à primeira proposta de Lumen: uma rede neural para saber se a temperatura passou de 30 °C.",
+    "en": "Back to Lumen's first proposal: a neural network to tell whether temperature exceeded 30 °C."
+   },
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "O que fazer?",
+     "en": "What should we do?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Escrever a regra temperatura > 30: é exata, explicável e não precisa de dados de treino.",
+       "en": "Write the rule temperature > 30: it's exact, explainable and needs no training data."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Não usar IA também é uma decisão de projeto, e aqui é a melhor.",
+       "en": "Right. Not using AI is a design decision too, and here it's the best one."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Treinar a rede: é mais moderno.",
+       "en": "Train the network: it's more modern."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Um modelo aproximaria uma regra que já sabemos escrever, e poderia errar perto de 30.",
+       "en": "A model would approximate a rule we already know how to write, and could get it wrong near 30."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Treinar a rede, mas com muitos dados para garantir.",
+       "en": "Train the network, but with lots of data to be safe."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Mais dados não tornam a abordagem adequada: a regra continua mais simples e exata.",
+       "en": "More data doesn't make the approach suitable: the rule is still simpler and exact."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Você conseguiria escrever essa decisão numa linha?",
+     "en": "Could you write this decision in one line?"
+    },
+    {
+     "pt": "se temperatura > 30: alarme. Precisa aprender algo com exemplos?",
+     "en": "if temperature > 30: alarm. Is there anything to learn from examples?"
+    },
+    {
+     "pt": "Basta a regra; não use IA aqui.",
+     "en": "The rule is enough; don't use AI here."
+    }
+   ]
+  }
+ ],
+ "transferencia": {
+  "id": "novas-tarefas",
+  "titulo": {
+   "pt": "Três pedidos novos",
+   "en": "Three new requests"
+  },
+  "fala": {
+   "quem": "ada",
+   "texto": {
+    "pt": "A equipe mandou três pedidos. Que abordagem você recomenda para cada um?",
+    "en": "The team sent three requests. Which approach do you recommend for each?"
+   }
+  },
+  "instrucao": {
+   "pt": "Escolha a abordagem.",
+   "en": "Choose the approach."
+  },
+  "atividade": {
+   "modo": "valores",
+   "campos": [
+    {
+     "rotulo": {
+      "pt": "Prever se uma boia vai falhar no próximo mês, com o histórico de 300 boias que falharam ou não",
+      "en": "Predict whether a buoy will fail next month, using the history of 300 buoys that did or didn't fail"
+     },
+     "opcoes": [
+      {
+       "pt": "regra fixa (sem aprendizado)",
+       "en": "fixed rule (no learning)"
+      },
+      {
+       "pt": "aprendizado supervisionado",
+       "en": "supervised learning"
+      },
+      {
+       "pt": "agrupamento (não supervisionado)",
+       "en": "clustering (unsupervised)"
+      },
+      {
+       "pt": "aprendizado por reforço",
+       "en": "reinforcement learning"
+      }
+     ],
+     "resposta": 1
+    },
+    {
+     "rotulo": {
+      "pt": "Calcular a pressão a partir da profundidade (fórmula física conhecida)",
+      "en": "Compute pressure from depth (known physics formula)"
+     },
+     "opcoes": [
+      {
+       "pt": "regra fixa (sem aprendizado)",
+       "en": "fixed rule (no learning)"
+      },
+      {
+       "pt": "aprendizado supervisionado",
+       "en": "supervised learning"
+      },
+      {
+       "pt": "agrupamento (não supervisionado)",
+       "en": "clustering (unsupervised)"
+      },
+      {
+       "pt": "aprendizado por reforço",
+       "en": "reinforcement learning"
+      }
+     ],
+     "resposta": 0
+    },
+    {
+     "rotulo": {
+      "pt": "Separar em grupos as 10.000 imagens de plâncton sem identificação",
+      "en": "Sort the 10,000 unidentified plankton images into groups"
+     },
+     "opcoes": [
+      {
+       "pt": "regra fixa (sem aprendizado)",
+       "en": "fixed rule (no learning)"
+      },
+      {
+       "pt": "aprendizado supervisionado",
+       "en": "supervised learning"
+      },
+      {
+       "pt": "agrupamento (não supervisionado)",
+       "en": "clustering (unsupervised)"
+      },
+      {
+       "pt": "aprendizado por reforço",
+       "en": "reinforcement learning"
+      }
+     ],
+     "resposta": 2
+    }
+   ],
+   "fb": {
+    "pt": "Isso: histórico com resposta → supervisionado; fórmula conhecida → regra; sem rótulos → agrupamento.",
+    "en": "Yes: history with answers → supervised; known formula → rule; no labels → clustering."
+   }
+  },
+  "pistas": [
+   {
+    "pt": "Em cada pedido, há regra conhecida? Há exemplos com resposta?",
+    "en": "In each request, is there a known rule? Are there examples with answers?"
+   },
+   {
+    "pt": "Boias: o histórico diz quais falharam (rótulo). Pressão: fórmula física.",
+    "en": "Buoys: the history says which failed (label). Pressure: physics formula."
+   },
+   {
+    "pt": "Supervisionado; regra fixa; agrupamento.",
+    "en": "Supervised; fixed rule; clustering."
+   }
+  ]
+ },
+ "caderno": {
+  "pergunta": {
+   "pt": "Qual pergunta você faz antes de propor um modelo?",
+   "en": "What question do you ask before proposing a model?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Existe uma regra conhecida? Se não, há exemplos com a resposta certa, ou só dados sem rótulo?",
+     "en": "Is there a known rule? If not, are there examples with the right answer, or only unlabelled data?"
+    },
+    "ok": true,
+    "fb": {
+     "pt": "Essa pergunta decide entre regra, supervisionado e não supervisionado, e às vezes dispensa a IA.",
+     "en": "This question decides between rule, supervised and unsupervised, and sometimes rules out AI."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Qual é o modelo mais avançado disponível?",
+     "en": "What's the most advanced model available?"
+    },
+    "ok": false,
+    "fb": {
+     "pt": "O mais avançado pode ser o menos adequado, como a rede para \"temperatura > 30\".",
+     "en": "The most advanced may be the least suitable, like the network for \"temperature > 30\"."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Quantos dados eu consigo juntar?",
+     "en": "How much data can I gather?"
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Dados importam, mas antes vem saber se a tarefa pede aprendizado.",
+     "en": "Data matters, but first comes knowing whether the task needs learning."
+    },
+    "parcial": true
+   }
+  ],
+  "limites": {
+   "pt": "Modelos supervisionados só aprendem o que os rótulos ensinam: rótulos errados viram previsões erradas.",
+   "en": "Supervised models only learn what the labels teach: wrong labels become wrong predictions."
+  }
+ },
+ "fecho": {
+  "quem": "lumen",
+  "texto": {
+   "pt": "Entendido: vou propor modelos só quando houver algo para aprender. A regra de 30 °C já está no ar.",
+   "en": "Understood: I'll propose models only when there's something to learn. The 30 °C rule is already live."
+  }
+ }
+}

@@ -1,0 +1,431 @@
+{
+ "id": "escaneamento",
+ "mundo": 4,
+ "tipo": "investigacao",
+ "titulo": {
+  "pt": "O escaneamento sem fim",
+  "en": "The endless scan"
+ },
+ "resumo": {
+  "pt": "A Echo precisa escanear amostras, mas ontem ela passou a noite inteira no mesmo laço. Escolha a repetição certa e garanta que ela termine.",
+  "en": "Echo must scan samples, but last night it spent the whole night in the same loop. Choose the right repetition and make sure it ends."
+ },
+ "duracao": 8,
+ "conceitos": [
+  "repeticao",
+  "contador",
+  "laco-infinito"
+ ],
+ "simulado": true,
+ "abertura": [
+  {
+   "quem": "echo",
+   "texto": {
+    "pt": "REGISTRO DA NOITE: nível 10, nível 11, nível 12 ... nível 48.913. Bateria: 3%.",
+    "en": "NIGHT LOG: level 10, level 11, level 12 ... level 48,913. Battery: 3%."
+   }
+  },
+  {
+   "quem": "ada",
+   "texto": {
+    "pt": "O arquivo da noite tem quase cinquenta mil linhas. Ela repetiu a mesma instrução até quase descarregar.",
+    "en": "Last night's file has almost fifty thousand lines. It repeated the same instruction until it nearly ran flat."
+   }
+  },
+  {
+   "quem": "sepia",
+   "texto": {
+    "pt": "Repetir é ótimo, desde que a gente saiba quando parar. Que tipo de repetição cada tarefa pede?",
+    "en": "Repeating is great, as long as we know when to stop. What kind of repetition does each task need?"
+   }
+  }
+ ],
+ "pergunta": {
+  "pt": "Qual repetição combina com cada tarefa, e o que garante que ela termina?",
+  "en": "Which repetition fits each task, and what guarantees it ends?"
+ },
+ "etapas": [
+  {
+   "id": "escolher",
+   "titulo": {
+    "pt": "Três jeitos de repetir",
+    "en": "Three ways to repeat"
+   },
+   "instrucao": {
+    "pt": "Para cada tarefa, escolha a repetição que descreve melhor o trabalho.",
+    "en": "For each task, choose the repetition that best describes the job."
+   },
+   "atividade": {
+    "modo": "valores",
+    "campos": [
+     {
+      "rotulo": {
+       "pt": "Girar o sonar exatamente 4 vezes",
+       "en": "Turn the sonar exactly 4 times"
+      },
+      "opcoes": [
+       {
+        "pt": "repetir N vezes",
+        "en": "repeat N times"
+       },
+       {
+        "pt": "para cada item da coleção",
+        "en": "for each item in the collection"
+       },
+       {
+        "pt": "enquanto uma condição for verdadeira",
+        "en": "while a condition is true"
+       }
+      ],
+      "resposta": 0,
+      "fb": {
+       "pt": "Você sabe o número de vezes antes de começar.",
+       "en": "You know the count before starting."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "Analisar cada amostra que está na bandeja",
+       "en": "Analyse each sample on the tray"
+      },
+      "opcoes": [
+       {
+        "pt": "repetir N vezes",
+        "en": "repeat N times"
+       },
+       {
+        "pt": "para cada item da coleção",
+        "en": "for each item in the collection"
+       },
+       {
+        "pt": "enquanto uma condição for verdadeira",
+        "en": "while a condition is true"
+       }
+      ],
+      "resposta": 1,
+      "fb": {
+       "pt": "O trabalho é percorrer os itens de uma coleção.",
+       "en": "The job is to go through the items of a collection."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "Subir devagar até a pressão ficar abaixo de 2 atm",
+       "en": "Rise slowly until pressure drops below 2 atm"
+      },
+      "opcoes": [
+       {
+        "pt": "repetir N vezes",
+        "en": "repeat N times"
+       },
+       {
+        "pt": "para cada item da coleção",
+        "en": "for each item in the collection"
+       },
+       {
+        "pt": "enquanto uma condição for verdadeira",
+        "en": "while a condition is true"
+       }
+      ],
+      "resposta": 2,
+      "fb": {
+       "pt": "Ninguém sabe quantos passos serão: depende de uma condição.",
+       "en": "Nobody knows how many steps it will take: it depends on a condition."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Isso. Contagem conhecida, coleção ou condição: cada uma pede um laço diferente.",
+     "en": "Right. Known count, collection or condition: each one calls for a different loop."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Em cada tarefa, você sabe quantas vezes vai repetir antes de começar?",
+     "en": "In each task, do you know how many times you'll repeat before starting?"
+    },
+    {
+     "pt": "Girar 4 vezes: contagem conhecida. Agora pense na bandeja e na pressão.",
+     "en": "Turn 4 times: known count. Now think about the tray and the pressure."
+    },
+    {
+     "pt": "4 vezes → repetir N vezes; bandeja → para cada item; pressão → enquanto.",
+     "en": "4 times → repeat N times; tray → for each item; pressure → while."
+    }
+   ]
+  },
+  {
+   "id": "contar",
+   "titulo": {
+    "pt": "Contar e acumular",
+    "en": "Count and accumulate"
+   },
+   "instrucao": {
+    "pt": "Rastreie o laço e diga como ficam o total e o contador no fim.",
+    "en": "Trace the loop and give the total and the counter at the end."
+   },
+   "visual": {
+    "tipo": "codigo",
+    "legenda": {
+     "pt": "Escaneamento da bandeja",
+     "en": "Tray scan"
+    },
+    "linhas": [
+     "contador ← 0",
+     "total ← 0",
+     "para cada amostra em [3, 5, 2, 6]:",
+     "    se amostra > 2:",
+     "        total ← total + amostra",
+     "        contador ← contador + 1"
+    ]
+   },
+   "atividade": {
+    "modo": "valores",
+    "previsao": true,
+    "campos": [
+     {
+      "rotulo": {
+       "pt": "total no fim",
+       "en": "total at the end"
+      },
+      "resposta": 14,
+      "fb": {
+       "pt": "Só entram as amostras maiores que 2: 3, 5 e 6.",
+       "en": "Only samples greater than 2 count: 3, 5 and 6."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "contador no fim",
+       "en": "contador at the end"
+      },
+      "resposta": 3,
+      "fb": {
+       "pt": "O contador sobe uma vez por amostra que passou no teste.",
+       "en": "The counter goes up once per sample that passed the test."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Certo: 3 + 5 + 6 = 14, em 3 amostras. O 2 não é maior que 2.",
+     "en": "Correct: 3 + 5 + 6 = 14, across 3 samples. 2 is not greater than 2."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Para cada amostra, o teste amostra > 2 é verdadeiro?",
+     "en": "For each sample, is the test amostra > 2 true?"
+    },
+    {
+     "pt": "3 passa (total 3, contador 1); 5 passa (total 8, contador 2). Continue com 2 e 6.",
+     "en": "3 passes (total 3, counter 1); 5 passes (total 8, counter 2). Continue with 2 and 6."
+    },
+    {
+     "pt": "2 não passa; 6 passa. total = 14, contador = 3.",
+     "en": "2 does not pass; 6 passes. total = 14, contador = 3."
+    }
+   ]
+  },
+  {
+   "id": "infinito",
+   "titulo": {
+    "pt": "Por que ela não parou",
+    "en": "Why it didn't stop"
+   },
+   "instrucao": {
+    "pt": "Este é o programa da noite passada. Encontre a linha que impede o laço de terminar.",
+    "en": "This is last night's program. Find the line that keeps the loop from ending."
+   },
+   "visual": {
+    "tipo": "codigo",
+    "legenda": {
+     "pt": "Programa da noite",
+     "en": "Night program"
+    },
+    "linhas": [
+     "nivel ← 10",
+     "enquanto nivel > 0:",
+     "    registrar(nivel)",
+     "    nivel ← nivel + 1"
+    ]
+   },
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "Qual mudança faz o laço terminar?",
+     "en": "Which change makes the loop end?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Trocar a linha 4 por nivel ← nivel - 1",
+       "en": "Change line 4 to nivel ← nivel - 1"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Agora nivel diminui a cada volta e um dia deixa de ser maior que 0: 10 registros e fim.",
+       "en": "Now nivel shrinks on every pass and eventually stops being greater than 0: 10 records and done."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Trocar a linha 3 por registrar(nivel + 1)",
+       "en": "Change line 3 to registrar(nivel + 1)"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso muda o que é registrado, mas nivel continua crescendo para sempre.",
+       "en": "That changes what is recorded, but nivel keeps growing forever."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Começar com nivel ← 100",
+       "en": "Start with nivel ← 100"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Começar maior só atrasa nada: nivel continua subindo e nunca fica ≤ 0.",
+       "en": "Starting higher changes nothing: nivel keeps rising and never becomes ≤ 0."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que precisa acontecer com nivel para a condição nivel > 0 ficar falsa?",
+     "en": "What has to happen to nivel for the condition nivel > 0 to become false?"
+    },
+    {
+     "pt": "nivel começa em 10 e a linha 4 soma 1. Ele chega perto de 0 algum dia?",
+     "en": "nivel starts at 10 and line 4 adds 1. Does it ever get close to 0?"
+    },
+    {
+     "pt": "A linha 4 deve diminuir nivel: nivel ← nivel - 1.",
+     "en": "Line 4 must decrease nivel: nivel ← nivel - 1."
+    }
+   ]
+  }
+ ],
+ "transferencia": {
+  "id": "carga",
+  "titulo": {
+   "pt": "Quantos ciclos?",
+   "en": "How many cycles?"
+  },
+  "fala": {
+   "quem": "marea",
+   "texto": {
+    "pt": "Antes de ligar o novo laço da bateria, quero saber exatamente quando ele para.",
+    "en": "Before we switch on the new battery loop, I want to know exactly when it stops."
+   }
+  },
+  "instrucao": {
+   "pt": "Rastreie o laço até a condição ficar falsa.",
+   "en": "Trace the loop until the condition becomes false."
+  },
+  "visual": {
+   "tipo": "codigo",
+   "linhas": [
+    "carga ← 100",
+    "ciclos ← 0",
+    "enquanto carga >= 40:",
+    "    carga ← carga - 15",
+    "    ciclos ← ciclos + 1"
+   ]
+  },
+  "atividade": {
+   "modo": "valores",
+   "campos": [
+    {
+     "rotulo": {
+      "pt": "ciclos no fim",
+      "en": "ciclos at the end"
+     },
+     "resposta": 5,
+     "fb": {
+      "pt": "Conte as voltas: 100 → 85 → 70 → 55 → 40 → 25. O 40 ainda satisfaz carga ≥ 40.",
+      "en": "Count the passes: 100 → 85 → 70 → 55 → 40 → 25. 40 still satisfies carga ≥ 40."
+     }
+    },
+    {
+     "rotulo": {
+      "pt": "carga no fim",
+      "en": "carga at the end"
+     },
+     "resposta": 25
+    }
+   ],
+   "fb": {
+    "pt": "Isso: com 40 a condição ainda vale, então há uma quinta volta e a carga termina em 25.",
+    "en": "Yes: at 40 the condition still holds, so there's a fifth pass and charge ends at 25."
+   }
+  },
+  "pistas": [
+   {
+    "pt": "Depois de cada volta, a condição carga ≥ 40 ainda é verdadeira?",
+    "en": "After each pass, is carga ≥ 40 still true?"
+   },
+   {
+    "pt": "Voltas: 85, 70, 55... E quando carga vale exatamente 40?",
+    "en": "Passes: 85, 70, 55... And when carga is exactly 40?"
+   },
+   {
+    "pt": "40 ≥ 40 é verdadeiro, então roda mais uma vez: 5 ciclos, carga 25.",
+    "en": "40 ≥ 40 is true, so it runs once more: 5 cycles, charge 25."
+   }
+  ]
+ },
+ "caderno": {
+  "pergunta": {
+   "pt": "O que você confere antes de rodar um laço enquanto?",
+   "en": "What do you check before running a while loop?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Se algo dentro do laço aproxima a condição de ficar falsa, e em que valor exato ele para.",
+     "en": "Whether something inside the loop moves the condition towards false, and the exact value where it stops."
+    },
+    "ok": true,
+    "fb": {
+     "pt": "É isso que separa um escaneamento de uma noite perdida.",
+     "en": "That's what separates a scan from a lost night."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Se o laço tem poucas linhas.",
+     "en": "Whether the loop has few lines."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "O laço da noite tinha duas linhas e não terminava.",
+     "en": "The night loop had two lines and never ended."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Se a condição começa verdadeira.",
+     "en": "Whether the condition starts true."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Começar verdadeira é o normal. O que importa é se ela deixa de ser.",
+     "en": "Starting true is normal. What matters is whether it stops being true."
+    }
+   }
+  ],
+  "limites": {
+   "pt": "Limites como ≥ e > mudam o número de voltas: teste sempre o valor exato da fronteira.",
+   "en": "Bounds like ≥ and > change the number of passes: always test the exact boundary value."
+  }
+ },
+ "fecho": {
+  "quem": "sepia",
+  "texto": {
+   "pt": "A Echo agora escaneia a bandeja inteira e volta para casa com bateria. Repetição boa sabe a hora de parar.",
+   "en": "Echo now scans the whole tray and comes home with battery to spare. Good repetition knows when to stop."
+  }
+ }
+}

@@ -1,0 +1,421 @@
+{
+ "id": "filtro",
+ "mundo": 12,
+ "tipo": "investigacao",
+ "titulo": {
+  "pt": "O teste do novo filtro",
+  "en": "The new filter trial"
+ },
+ "resumo": {
+  "pt": "Um filtro promete reduzir o ruído das boias. Planeje um experimento justo, meça o efeito e comunique a conclusão do tamanho da evidência.",
+  "en": "A filter promises to reduce buoy noise. Plan a fair experiment, measure the effect and communicate a conclusion the size of the evidence."
+ },
+ "duracao": 9,
+ "conceitos": [
+  "hipotese",
+  "aleatorizacao",
+  "tamanho-efeito"
+ ],
+ "simulado": true,
+ "abertura": [
+  {
+   "quem": "lumen",
+   "texto": {
+    "pt": "O fabricante garante: o filtro reduz o ruído em 50%! Podemos comprar para todas as boias.",
+    "en": "The manufacturer guarantees it: the filter cuts noise by 50%! We can buy it for every buoy."
+   }
+  },
+  {
+   "quem": "marea",
+   "texto": {
+    "pt": "Garantia de fabricante não é evidência. Temos 40 boias: dá para testar.",
+    "en": "A manufacturer's guarantee isn't evidence. We have 40 buoys: we can test it."
+   }
+  },
+  {
+   "quem": "sepia",
+   "texto": {
+    "pt": "Qual é a hipótese, e com o que vamos comparar? Um teste justo começa antes de medir.",
+    "en": "What's the hypothesis, and what do we compare against? A fair test starts before measuring."
+   }
+  }
+ ],
+ "pergunta": {
+  "pt": "O filtro reduz o ruído? Quanto, e com que segurança?",
+  "en": "Does the filter reduce noise? By how much, and how confidently?"
+ },
+ "etapas": [
+  {
+   "id": "desenho",
+   "titulo": {
+    "pt": "Desenhar um teste justo",
+    "en": "Design a fair test"
+   },
+   "instrucao": {
+    "pt": "Hipótese: boias com filtro têm menos ruído que boias sem filtro. Escolha o desenho do experimento.",
+    "en": "Hypothesis: buoys with the filter have less noise than buoys without it. Choose the experiment design."
+   },
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "Qual desenho permite atribuir a diferença ao filtro?",
+     "en": "Which design lets us attribute the difference to the filter?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Sortear 20 das 40 boias para receber o filtro e manter as outras 20 sem, medindo todas no mesmo período.",
+       "en": "Randomly pick 20 of the 40 buoys to get the filter and keep the other 20 without, measuring all in the same period."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O sorteio equilibra o que não controlamos (local, correntes, idade da boia), e o grupo sem filtro mostra o que aconteceria sem ele.",
+       "en": "Right. Random assignment balances what we don't control (location, currents, buoy age), and the no-filter group shows what would happen without it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Instalar em todas e comparar com o ruído do mês passado.",
+       "en": "Install it on all of them and compare with last month's noise."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O mês muda junto: marés, tempestades e estação poderiam explicar a diferença.",
+       "en": "The month changes too: tides, storms and season could explain the difference."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Instalar nas 20 boias mais novas e comparar com as 20 mais velhas.",
+       "en": "Install it on the 20 newest buoys and compare with the 20 oldest."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Boias novas já fazem menos ruído; a idade ficaria misturada com o filtro.",
+       "en": "New buoys already make less noise; age would be mixed up with the filter."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Deixar cada técnico escolher onde instalar.",
+       "en": "Let each technician choose where to install it."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Técnicos tendem a escolher as boias \"boas\" ou as \"problemáticas\": isso cria viés.",
+       "en": "Technicians tend to pick the \"good\" buoys or the \"problem\" ones: that creates bias."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Em cada desenho, além do filtro, o que mais difere entre os grupos comparados?",
+     "en": "In each design, besides the filter, what else differs between the compared groups?"
+    },
+    {
+     "pt": "Mês passado x este mês muda o clima; novas x velhas muda a idade. Qual desenho deixa só o filtro diferente?",
+     "en": "Last month vs this month changes the weather; new vs old changes age. Which design leaves only the filter different?"
+    },
+    {
+     "pt": "Sortear metade das boias para o filtro e medir todas no mesmo período.",
+     "en": "Randomly assign half the buoys to the filter and measure all in the same period."
+    }
+   ]
+  },
+  {
+   "id": "efeito",
+   "titulo": {
+    "pt": "Medir o tamanho do efeito",
+    "en": "Measure the effect size"
+   },
+   "instrucao": {
+    "pt": "Resultado depois de um mês. Calcule a diferença e a redução relativa.",
+    "en": "Results after one month. Compute the difference and the relative reduction."
+   },
+   "visual": {
+    "tipo": "barras",
+    "categorias": [
+     {
+      "pt": "Sem filtro (20 boias)",
+      "en": "No filter (20 buoys)"
+     },
+     {
+      "pt": "Com filtro (20 boias)",
+      "en": "With filter (20 buoys)"
+     }
+    ],
+    "rotuloY": {
+     "pt": "Ruído médio (dB)",
+     "en": "Mean noise (dB)"
+    },
+    "series": [
+     {
+      "nome": {
+       "pt": "Ruído médio",
+       "en": "Mean noise"
+      },
+      "valores": [
+       15.0,
+       12.0
+      ]
+     }
+    ],
+    "legenda": {
+     "pt": "Dados simulados",
+     "en": "Simulated data"
+    }
+   },
+   "atividade": {
+    "modo": "valores",
+    "campos": [
+     {
+      "rotulo": {
+       "pt": "Diferença de ruído médio",
+       "en": "Difference in mean noise"
+      },
+      "resposta": 3,
+      "tolerancia": 0.05,
+      "unidade": "dB"
+     },
+     {
+      "rotulo": {
+       "pt": "Redução relativa ao grupo sem filtro",
+       "en": "Reduction relative to the no-filter group"
+      },
+      "resposta": 20,
+      "tolerancia": 0.5,
+      "unidade": "%",
+      "fb": {
+       "pt": "3 em relação a 15.",
+       "en": "3 relative to 15."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Certo: 3 dB a menos, uma redução de 20%, bem longe dos 50% prometidos.",
+     "en": "Correct: 3 dB less, a 20% reduction, far from the promised 50%."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Quanto o grupo com filtro tem a menos que o grupo sem?",
+     "en": "How much less does the filter group have than the no-filter group?"
+    },
+    {
+     "pt": "15 − 12 = 3. Que fração de 15 é 3?",
+     "en": "15 − 12 = 3. What fraction of 15 is 3?"
+    },
+    {
+     "pt": "3 dB e 20%.",
+     "en": "3 dB and 20%."
+    }
+   ]
+  },
+  {
+   "id": "incerteza",
+   "titulo": {
+    "pt": "A diferença é real?",
+    "en": "Is the difference real?"
+   },
+   "instrucao": {
+    "pt": "Com 20 boias por grupo, a análise dá uma faixa provável para a diferença verdadeira: de −0,5 dB a 6,5 dB.",
+    "en": "With 20 buoys per group, the analysis gives a likely range for the true difference: from −0.5 dB to 6.5 dB."
+   },
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "Qual conclusão é proporcional à evidência?",
+     "en": "Which conclusion is proportionate to the evidence?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A evidência ainda é insuficiente: a faixa inclui 0 (nenhum efeito) e também efeitos grandes. Vale um teste maior.",
+       "en": "The evidence is still insufficient: the range includes 0 (no effect) as well as large effects. A bigger test is worthwhile."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. \"Evidência insuficiente\" é uma resposta científica legítima, e diz o que fazer em seguida.",
+       "en": "Right. \"Insufficient evidence\" is a legitimate scientific answer, and it says what to do next."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O filtro funciona: o grupo com filtro teve menos ruído.",
+       "en": "The filter works: the filter group had less noise."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Teve, mas com tão poucas boias essa diferença poderia vir do acaso: a faixa vai até −0,5.",
+       "en": "It did, but with so few buoys the difference could come from chance: the range reaches −0.5."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O filtro não funciona.",
+       "en": "The filter doesn't work."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A faixa também inclui efeitos de até 6,5 dB. Não dá para descartar o efeito.",
+       "en": "The range also includes effects up to 6.5 dB. The effect can't be ruled out."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Uma diferença verdadeira de 0 está dentro da faixa?",
+     "en": "Is a true difference of 0 inside the range?"
+    },
+    {
+     "pt": "A faixa vai de −0,5 a 6,5: inclui \"sem efeito\" e \"efeito grande\". Dá para escolher entre eles?",
+     "en": "The range runs from −0.5 to 6.5: it includes \"no effect\" and \"large effect\". Can we choose between them?"
+    },
+    {
+     "pt": "Evidência insuficiente; um teste com mais boias resolveria.",
+     "en": "Insufficient evidence; a test with more buoys would settle it."
+    }
+   ]
+  }
+ ],
+ "transferencia": {
+  "id": "maior",
+  "titulo": {
+   "pt": "O teste maior",
+   "en": "The bigger trial"
+  },
+  "fala": {
+   "quem": "ada",
+   "texto": {
+    "pt": "A rede vizinha repetiu o teste com 200 boias por grupo, sorteadas. Diferença: 3 dB; faixa provável: de 2,1 a 3,9 dB.",
+    "en": "The neighbouring network repeated the trial with 200 randomised buoys per group. Difference: 3 dB; likely range: 2.1 to 3.9 dB."
+   }
+  },
+  "instrucao": {
+   "pt": "Escolha como comunicar o resultado à direção do observatório.",
+   "en": "Choose how to report the result to the observatory's leadership."
+  },
+  "atividade": {
+   "modo": "escolha",
+   "pergunta": {
+    "pt": "Qual comunicado é o mais correto?",
+    "en": "Which report is most accurate?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Num teste com 400 boias sorteadas, o filtro reduziu o ruído em cerca de 3 dB (provavelmente entre 2 e 4), ou 20%, não os 50% anunciados.",
+      "en": "In a trial with 400 randomised buoys, the filter reduced noise by about 3 dB (likely between 2 and 4), or 20%, not the advertised 50%."
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: diz o desenho, o tamanho do efeito, a incerteza e o contraste com a promessa.",
+      "en": "Yes: it states the design, the effect size, the uncertainty and the contrast with the claim."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Comprovado: o filtro elimina o ruído.",
+      "en": "Proven: the filter eliminates noise."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Reduz cerca de 20%; \"elimina\" é exagero, e \"comprovado\" esconde a incerteza.",
+      "en": "It cuts about 20%; \"eliminates\" is an exaggeration, and \"proven\" hides the uncertainty."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O filtro reduz o ruído em 50%, como o fabricante disse.",
+      "en": "The filter reduces noise by 50%, as the manufacturer said."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os dados mostram 20%; a faixa nem chega perto de 50%.",
+      "en": "The data shows 20%; the range doesn't come close to 50%."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O resultado é estatisticamente significativo.",
+      "en": "The result is statistically significant."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pode ser verdade, mas sozinho não diz quanto o filtro ajuda nem com que incerteza.",
+      "en": "That may be true, but on its own it doesn't say how much the filter helps or with what uncertainty."
+     },
+     "parcial": true
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "O que a direção precisa saber para decidir a compra?",
+    "en": "What does leadership need to know to decide on the purchase?"
+   },
+   {
+    "pt": "Como foi o teste, quanto o filtro reduz e com que incerteza.",
+    "en": "How the trial was run, how much the filter reduces noise, and with what uncertainty."
+   },
+   {
+    "pt": "O comunicado com 400 boias sorteadas, cerca de 3 dB (2 a 4), 20%, e não 50%.",
+    "en": "The report with 400 randomised buoys, about 3 dB (2 to 4), 20%, not 50%."
+   }
+  ]
+ },
+ "caderno": {
+  "pergunta": {
+   "pt": "O que não pode faltar quando você defende uma conclusão?",
+   "en": "What can't be missing when you defend a conclusion?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Como os dados foram obtidos, o tamanho do efeito, a incerteza e os limites do que foi testado.",
+     "en": "How the data was obtained, the effect size, the uncertainty and the limits of what was tested."
+    },
+    "ok": true,
+    "fb": {
+     "pt": "É isso que permite a outra pessoa avaliar, e até discordar, com base nos mesmos fatos.",
+     "en": "That's what lets someone else evaluate, and even disagree, based on the same facts."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Uma frase forte, para convencer.",
+     "en": "A strong sentence, to persuade."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Força sem evidência é marketing. O filtro prometia 50% e entregou 20%.",
+     "en": "Strength without evidence is marketing. The filter promised 50% and delivered 20%."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Só o resultado do grupo que recebeu o tratamento.",
+     "en": "Only the result of the treated group."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Sem o grupo de comparação, não há como saber o que teria acontecido sem o filtro.",
+     "en": "Without the comparison group, there's no way to know what would have happened without the filter."
+    }
+   }
+  ],
+  "limites": {
+   "pt": "O teste vale para boias como as testadas, no período testado. Outros mares e outras estações pedem novos testes.",
+   "en": "The trial holds for buoys like those tested, in the period tested. Other seas and seasons call for new trials."
+  }
+ },
+ "fecho": {
+  "quem": "marea",
+  "texto": {
+   "pt": "Gostei: em vez de \"funciona\" ou \"não funciona\", agora sabemos quanto, com que certeza e onde.",
+   "en": "I like it: instead of \"it works\" or \"it doesn't\", we now know how much, how sure, and where."
+  }
+ }
+}

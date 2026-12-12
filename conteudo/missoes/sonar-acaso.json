@@ -1,0 +1,485 @@
+{
+ "id": "sonar-acaso",
+ "mundo": 11,
+ "tipo": "investigacao",
+ "titulo": {
+  "pt": "Ruído ou cardume?",
+  "en": "Noise or shoal?"
+ },
+ "resumo": {
+  "pt": "O sonar às vezes acusa cardumes que não existem. Simule o acaso, leia probabilidades condicionais e diga o quanto dá para confiar num alerta.",
+  "en": "The sonar sometimes reports shoals that aren't there. Simulate chance, read conditional probabilities and say how far an alert can be trusted."
+ },
+ "duracao": 9,
+ "conceitos": [
+  "probabilidade",
+  "condicional",
+  "independencia"
+ ],
+ "simulado": true,
+ "abertura": [
+  {
+   "quem": "echo",
+   "texto": {
+    "pt": "ALERTA: cardume detectado. Confiabilidade do sensor: 90%.",
+    "en": "ALERT: shoal detected. Sensor reliability: 90%."
+   }
+  },
+  {
+   "quem": "lumen",
+   "texto": {
+    "pt": "Se o sensor é 90% confiável, então há 90% de chance de haver um cardume agora.",
+    "en": "If the sensor is 90% reliable, there's a 90% chance a shoal is there right now."
+   }
+  },
+  {
+   "quem": "sepia",
+   "texto": {
+    "pt": "Será? 90% de quê, exatamente? Vamos brincar com o acaso antes de responder.",
+    "en": "Is that so? 90% of what, exactly? Let's play with chance before answering."
+   }
+  }
+ ],
+ "pergunta": {
+  "pt": "Quando o sonar dá alerta, qual é a chance de haver mesmo um cardume?",
+  "en": "When the sonar alerts, what's the chance there really is a shoal?"
+ },
+ "etapas": [
+  {
+   "id": "simular",
+   "titulo": {
+    "pt": "O acaso em pequenas e grandes doses",
+    "en": "Chance in small and large doses"
+   },
+   "instrucao": {
+    "pt": "Cada ping tem 20% de chance de ser ruído. Simule rodadas de tamanhos diferentes e observe a porcentagem de ruído.",
+    "en": "Each ping has a 20% chance of being noise. Simulate runs of different sizes and watch the share of noise."
+   },
+   "visual": {
+    "tipo": "simulacao",
+    "p": 0.2,
+    "rotulos": [
+     {
+      "pt": "Ruído",
+      "en": "Noise"
+     },
+     {
+      "pt": "Sinal limpo",
+      "en": "Clean signal"
+     }
+    ],
+    "unidade": {
+     "pt": "pings",
+     "en": "pings"
+    },
+    "tamanhos": [
+     10,
+     100,
+     1000
+    ],
+    "descricao": {
+     "pt": "Simulador de pings (probabilidade de ruído = 20%)",
+     "en": "Ping simulator (noise probability = 20%)"
+    }
+   },
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "O que acontece com a porcentagem de ruído quando o número de pings cresce?",
+     "en": "What happens to the share of noise as the number of pings grows?"
+    },
+    "exigeSimular": {
+     "rodadas": 3,
+     "n": 1000,
+     "msg": {
+      "pt": "Rode pelo menos três vezes, incluindo uma de 1000 pings.",
+      "en": "Run at least three times, including one with 1000 pings."
+     }
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Com poucos pings ela varia muito; com muitos, fica perto de 20%.",
+       "en": "With few pings it varies a lot; with many, it stays close to 20%."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A probabilidade descreve o longo prazo; em amostras pequenas, o acaso pesa bastante.",
+       "en": "Right. Probability describes the long run; in small samples, chance weighs heavily."
+      }
+     },
+     {
+      "texto": {
+       "pt": "É sempre exatamente 20%.",
+       "en": "It's always exactly 20%."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Nas rodadas de 10, você deve ter visto 0%, 10%, 40%... O exato só aparece em média, no longo prazo.",
+       "en": "In runs of 10 you'll have seen 0%, 10%, 40%... Exactness only shows up on average, in the long run."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ela vai crescendo sem parar.",
+       "en": "It keeps growing without stopping."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Compare as rodadas de 1000: elas ficam em torno de 20%.",
+       "en": "Compare the 1000-ping runs: they stay around 20%."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Compare duas rodadas de 10 pings. Deram o mesmo resultado?",
+     "en": "Compare two runs of 10 pings. Did they give the same result?"
+    },
+    {
+     "pt": "Agora rode 1000. A porcentagem fica longe ou perto de 20%?",
+     "en": "Now run 1000. Does the share stay far from or close to 20%?"
+    },
+    {
+     "pt": "Poucos pings: muita variação. Muitos pings: perto de 20%.",
+     "en": "Few pings: lots of variation. Many pings: close to 20%."
+    }
+   ]
+  },
+  {
+   "id": "condicional",
+   "titulo": {
+    "pt": "90% de quê?",
+    "en": "90% of what?"
+   },
+   "instrucao": {
+    "pt": "Em 200 pings registrados, havia cardume em 40. Leia a tabela e calcule.",
+    "en": "In 200 recorded pings, there was a shoal in 40. Read the table and calculate."
+   },
+   "visual": {
+    "tipo": "tabela",
+    "colunas": [
+     "",
+     {
+      "pt": "Sonar alertou",
+      "en": "Sonar alerted"
+     },
+     {
+      "pt": "Sonar não alertou",
+      "en": "Sonar didn't alert"
+     },
+     "Total"
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Com cardume",
+       "en": "With shoal"
+      },
+      "36",
+      "4",
+      "40"
+     ],
+     [
+      {
+       "pt": "Sem cardume",
+       "en": "Without shoal"
+      },
+      "16",
+      "144",
+      "160"
+     ],
+     [
+      "Total",
+      "52",
+      "148",
+      "200"
+     ]
+    ],
+    "legenda": {
+     "pt": "200 pings (simulados)",
+     "en": "200 pings (simulated)"
+    }
+   },
+   "atividade": {
+    "modo": "valores",
+    "campos": [
+     {
+      "rotulo": {
+       "pt": "Entre os pings COM cardume, % em que o sonar alertou",
+       "en": "Among pings WITH a shoal, % where the sonar alerted"
+      },
+      "resposta": 90,
+      "tolerancia": 0.5,
+      "unidade": "%",
+      "fb": {
+       "pt": "36 de 40.",
+       "en": "36 out of 40."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "Entre os ALERTAS, % em que havia cardume",
+       "en": "Among ALERTS, % where there was a shoal"
+      },
+      "resposta": 69.2,
+      "tolerancia": 0.6,
+      "unidade": "%",
+      "fb": {
+       "pt": "Agora o total é a coluna dos alertas: 36 de 52.",
+       "en": "Now the total is the alerts column: 36 out of 52."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Isso: o sonar acerta 90% dos cardumes, mas só 69% dos alertas são cardume. Os 160 pings sem cardume geram muitos alarmes falsos.",
+     "en": "Yes: the sonar catches 90% of shoals, but only 69% of alerts are shoals. The 160 shoal-free pings produce many false alarms."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Em cada pergunta, qual é o grupo de referência: os pings com cardume ou os alertas?",
+     "en": "In each question, which is the reference group: pings with a shoal, or alerts?"
+    },
+    {
+     "pt": "Primeira: 36 alertas entre 40 cardumes. Segunda: quantos dos 52 alertas eram cardume?",
+     "en": "First: 36 alerts among 40 shoals. Second: how many of the 52 alerts were shoals?"
+    },
+    {
+     "pt": "36/40 = 90%. 36/52 ≈ 69,2%.",
+     "en": "36/40 = 90%. 36/52 ≈ 69.2%."
+    }
+   ]
+  },
+  {
+   "id": "independencia",
+   "titulo": {
+    "pt": "O ping anterior importa?",
+    "en": "Does the previous ping matter?"
+   },
+   "instrucao": {
+    "pt": "Os últimos cinco pings foram ruído. Cada ping é independente dos outros, com 20% de chance de ruído.",
+    "en": "The last five pings were noise. Each ping is independent of the others, with a 20% chance of noise."
+   },
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "Qual é a chance de o próximo ping ser ruído?",
+     "en": "What's the chance the next ping is noise?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Continua 20%: pings independentes não lembram o que veio antes.",
+       "en": "Still 20%: independent pings don't remember what came before."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Sequências longas acontecem por acaso; não \"esgotam\" o ruído. (Se o ruído viesse de uma falha, aí os pings não seriam independentes.)",
+       "en": "Right. Long streaks happen by chance; they don't \"use up\" the noise. (If the noise came from a fault, then pings wouldn't be independent.)"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Menos de 20%: já deu ruído demais, agora deve vir sinal limpo.",
+       "en": "Less than 20%: there's been too much noise, a clean signal must come now."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Essa é a falácia do apostador. O acaso não compensa o passado.",
+       "en": "That's the gambler's fallacy. Chance doesn't make up for the past."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Mais de 20%: está numa fase de ruído.",
+       "en": "More than 20%: it's in a noise phase."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com pings independentes, não existe \"fase\". Se você desconfia de uma falha, a pergunta muda: aí é preciso investigar o sensor.",
+       "en": "With independent pings, there's no \"phase\". If you suspect a fault, the question changes: then you need to investigate the sensor."
+      },
+      "parcial": true
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que significa dizer que um ping é independente dos outros?",
+     "en": "What does it mean to say a ping is independent of the others?"
+    },
+    {
+     "pt": "Se o ping não \"sabe\" o que veio antes, a chance dele muda?",
+     "en": "If a ping doesn't \"know\" what came before, does its chance change?"
+    },
+    {
+     "pt": "Continua 20%.",
+     "en": "Still 20%."
+    }
+   ]
+  }
+ ],
+ "transferencia": {
+  "id": "estimativa",
+  "titulo": {
+   "pt": "Quanta certeza cabe numa estimativa",
+   "en": "How much certainty an estimate holds"
+  },
+  "fala": {
+   "quem": "marea",
+   "texto": {
+    "pt": "Duas equipes estimaram a proporção de pings com cardume numa área nova.",
+    "en": "Two teams estimated the share of pings with a shoal in a new area."
+   }
+  },
+  "instrucao": {
+   "pt": "Compare as estimativas e escolha a frase mais honesta.",
+   "en": "Compare the estimates and choose the most honest sentence."
+  },
+  "visual": {
+   "tipo": "tabela",
+   "colunas": [
+    {
+     "pt": "Equipe",
+     "en": "Team"
+    },
+    {
+     "pt": "Pings",
+     "en": "Pings"
+    },
+    {
+     "pt": "Estimativa",
+     "en": "Estimate"
+    },
+    {
+     "pt": "Faixa provável (95%)",
+     "en": "Likely range (95%)"
+    }
+   ],
+   "linhas": [
+    [
+     "1",
+     "100",
+     "30%",
+     "21% – 39%"
+    ],
+    [
+     "2",
+     "1000",
+     "30%",
+     "27% – 33%"
+    ]
+   ]
+  },
+  "atividade": {
+   "modo": "escolha",
+   "pergunta": {
+    "pt": "Qual frase descreve melhor o que as equipes sabem?",
+    "en": "Which sentence best describes what the teams know?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "As duas estimam 30%, mas a equipe 2, com mais pings, tem uma faixa de incerteza bem mais estreita.",
+      "en": "Both estimate 30%, but team 2, with more pings, has a much narrower uncertainty range."
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. A estimativa é a mesma; a certeza não. Uma boa comunicação mostra as duas coisas.",
+      "en": "Right. The estimate is the same; the certainty isn't. Good communication shows both."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A proporção verdadeira é exatamente 30%.",
+      "en": "The true share is exactly 30%."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "30% é a estimativa. A faixa mostra os valores plausíveis, que não são só 30%.",
+      "en": "30% is the estimate. The range shows the plausible values, which aren't only 30%."
+     }
+    },
+    {
+     "texto": {
+      "pt": "As duas equipes sabem a mesma coisa, porque chegaram ao mesmo número.",
+      "en": "Both teams know the same, because they reached the same number."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O número é igual, mas com 100 pings a verdade poderia estar entre 21% e 39%.",
+      "en": "The number is the same, but with 100 pings the truth could be anywhere from 21% to 39%."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "O que muda entre as duas equipes, além do número de pings?",
+    "en": "What differs between the two teams, besides the number of pings?"
+   },
+   {
+    "pt": "Mesma estimativa, faixas diferentes: 18 pontos de largura contra 6.",
+    "en": "Same estimate, different ranges: 18 points wide versus 6."
+   },
+   {
+    "pt": "Mesma estimativa; a equipe 2 tem incerteza menor.",
+    "en": "Same estimate; team 2 has less uncertainty."
+   }
+  ]
+ },
+ "caderno": {
+  "pergunta": {
+   "pt": "O que responder a Lumen sobre o alerta de \"90%\"?",
+   "en": "What do we tell Lumen about the \"90%\" alert?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "90% é a chance de alertar quando há cardume. A chance de haver cardume quando alerta é outra, cerca de 69% nesses registros.",
+     "en": "90% is the chance of alerting when there's a shoal. The chance of a shoal when it alerts is different, about 69% in these records."
+    },
+    "ok": true,
+    "fb": {
+     "pt": "É a diferença entre P(alerta | cardume) e P(cardume | alerta).",
+     "en": "That's the difference between P(alert | shoal) and P(shoal | alert)."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Lumen está certa: 90% de confiabilidade quer dizer 90% de chance de cardume.",
+     "en": "Lumen is right: 90% reliability means a 90% chance of a shoal."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Nos registros, só 36 dos 52 alertas eram cardume.",
+     "en": "In the records, only 36 of the 52 alerts were shoals."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Não dá para dizer nada sobre alertas.",
+     "en": "Nothing can be said about alerts."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Dá, sim: a tabela de 200 pings permitiu calcular.",
+     "en": "Yes it can: the 200-ping table let us calculate it."
+    }
+   }
+  ],
+  "limites": {
+   "pt": "A chance de um alerta ser verdadeiro depende de quão comuns são os cardumes na área: em outra área, os 69% mudam.",
+   "en": "The chance an alert is true depends on how common shoals are in the area: elsewhere, the 69% changes."
+  }
+ },
+ "fecho": {
+  "quem": "lumen",
+  "texto": {
+   "pt": "Recalibrando: \"alerta de sonar; nesta área, cerca de 7 em cada 10 alertas são cardumes reais\". Obrigada pela correção!",
+   "en": "Recalibrating: \"sonar alert; in this area, about 7 out of 10 alerts are real shoals\". Thanks for the correction!"
+  }
+ }
+}

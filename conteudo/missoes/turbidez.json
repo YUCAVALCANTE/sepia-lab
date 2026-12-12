@@ -1,0 +1,528 @@
+{
+ "id": "turbidez",
+ "mundo": 14,
+ "tipo": "investigacao",
+ "titulo": {
+  "pt": "Prever a turbidez",
+  "en": "Predicting turbidity"
+ },
+ "resumo": {
+  "pt": "O modelo de Lumen prevê a turbidez da água. Compare com uma referência simples, entenda o tipo de previsão e leia uma árvore de decisão.",
+  "en": "Lumen's model predicts water turbidity. Compare it with a simple baseline, understand the kind of prediction and read a decision tree."
+ },
+ "duracao": 9,
+ "conceitos": [
+  "baseline",
+  "regressao-classificacao",
+  "arvore"
+ ],
+ "simulado": true,
+ "abertura": [
+  {
+   "quem": "lumen",
+   "texto": {
+    "pt": "Meu modelo de turbidez erra em média só 1,7 NTU! Excelente, não?",
+    "en": "My turbidity model is off by only 1.7 NTU on average! Excellent, right?"
+   }
+  },
+  {
+   "quem": "marea",
+   "texto": {
+    "pt": "Excelente comparado com o quê? Se chutar a média de sempre já erra pouco, o modelo não ajuda.",
+    "en": "Excellent compared with what? If guessing the usual average already errs little, the model doesn't help."
+   }
+  },
+  {
+   "quem": "sepia",
+   "texto": {
+    "pt": "Toda previsão precisa de uma régua. Qual seria a régua mais simples aqui?",
+    "en": "Every prediction needs a yardstick. What's the simplest yardstick here?"
+   }
+  }
+ ],
+ "pergunta": {
+  "pt": "O modelo é melhor que uma referência simples? Que tipo de previsão ele faz?",
+  "en": "Is the model better than a simple baseline? What kind of prediction does it make?"
+ },
+ "etapas": [
+  {
+   "id": "baseline",
+   "titulo": {
+    "pt": "Comparar com a referência",
+    "en": "Compare with the baseline"
+   },
+   "instrucao": {
+    "pt": "Referência (baseline): prever sempre 20 NTU, a média do treino. Calcule o erro absoluto médio (MAE) da referência e do modelo nos 6 dias de teste.",
+    "en": "Baseline: always predict 20 NTU, the training average. Compute the mean absolute error (MAE) of the baseline and the model over the 6 test days."
+   },
+   "visual": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Dia",
+      "en": "Day"
+     },
+     {
+      "pt": "Real (NTU)",
+      "en": "Actual (NTU)"
+     },
+     {
+      "pt": "Referência",
+      "en": "Baseline"
+     },
+     {
+      "pt": "Modelo",
+      "en": "Model"
+     }
+    ],
+    "linhas": [
+     [
+      "1",
+      "18",
+      "20",
+      "19"
+     ],
+     [
+      "2",
+      "22",
+      "20",
+      "21"
+     ],
+     [
+      "3",
+      "25",
+      "20",
+      "22"
+     ],
+     [
+      "4",
+      "15",
+      "20",
+      "17"
+     ],
+     [
+      "5",
+      "20",
+      "20",
+      "21"
+     ],
+     [
+      "6",
+      "26",
+      "20",
+      "24"
+     ]
+    ],
+    "legenda": {
+     "pt": "Dias de teste (simulados), não usados no treino",
+     "en": "Test days (simulated), not used in training"
+    }
+   },
+   "atividade": {
+    "modo": "valores",
+    "campos": [
+     {
+      "rotulo": {
+       "pt": "MAE da referência",
+       "en": "Baseline MAE"
+      },
+      "resposta": 3.33,
+      "tolerancia": 0.05,
+      "unidade": "NTU",
+      "fb": {
+       "pt": "Erros: 2, 2, 5, 5, 0, 6. Some e divida por 6.",
+       "en": "Errors: 2, 2, 5, 5, 0, 6. Add up and divide by 6."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "MAE do modelo",
+       "en": "Model MAE"
+      },
+      "resposta": 1.67,
+      "tolerancia": 0.05,
+      "unidade": "NTU",
+      "fb": {
+       "pt": "Erros: 1, 1, 3, 2, 1, 2.",
+       "en": "Errors: 1, 1, 3, 2, 1, 2."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Certo: o modelo erra cerca de metade da referência (1,67 contra 3,33). Agora o \"excelente\" tem uma régua.",
+     "en": "Correct: the model errs about half as much as the baseline (1.67 vs 3.33). Now \"excellent\" has a yardstick."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "O erro absoluto é a distância entre previsto e real, sem sinal. Qual é o erro da referência no dia 1?",
+     "en": "Absolute error is the distance between predicted and actual, ignoring sign. What's the baseline error on day 1?"
+    },
+    {
+     "pt": "Referência: |18−20| = 2, |22−20| = 2, |25−20| = 5... Some os seis e divida por 6.",
+     "en": "Baseline: |18−20| = 2, |22−20| = 2, |25−20| = 5... Add the six and divide by 6."
+    },
+    {
+     "pt": "Referência: 20/6 ≈ 3,33. Modelo: 10/6 ≈ 1,67.",
+     "en": "Baseline: 20/6 ≈ 3.33. Model: 10/6 ≈ 1.67."
+    }
+   ]
+  },
+  {
+   "id": "tipo",
+   "titulo": {
+    "pt": "Número ou categoria?",
+    "en": "Number or category?"
+   },
+   "instrucao": {
+    "pt": "Regressão prevê um número; classificação prevê uma categoria.",
+    "en": "Regression predicts a number; classification predicts a category."
+   },
+   "atividade": {
+    "modo": "valores",
+    "campos": [
+     {
+      "rotulo": {
+       "pt": "Prever a turbidez de amanhã em NTU",
+       "en": "Predict tomorrow's turbidity in NTU"
+      },
+      "opcoes": [
+       {
+        "pt": "regressão",
+        "en": "regression"
+       },
+       {
+        "pt": "classificação",
+        "en": "classification"
+       }
+      ],
+      "resposta": 0
+     },
+     {
+      "rotulo": {
+       "pt": "Prever se a água estará limpa, moderada ou turva",
+       "en": "Predict whether water will be clear, moderate or murky"
+      },
+      "opcoes": [
+       {
+        "pt": "regressão",
+        "en": "regression"
+       },
+       {
+        "pt": "classificação",
+        "en": "classification"
+       }
+      ],
+      "resposta": 1
+     },
+     {
+      "rotulo": {
+       "pt": "Prever quantos cardumes passarão amanhã",
+       "en": "Predict how many shoals will pass tomorrow"
+      },
+      "opcoes": [
+       {
+        "pt": "regressão",
+        "en": "regression"
+       },
+       {
+        "pt": "classificação",
+        "en": "classification"
+       }
+      ],
+      "resposta": 0,
+      "fb": {
+       "pt": "Uma contagem é um número.",
+       "en": "A count is a number."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Isso. E o tipo muda a métrica: MAE para números, matriz de confusão para categorias.",
+     "en": "Right. And the type changes the metric: MAE for numbers, confusion matrix for categories."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "A resposta de cada tarefa é um número ou uma categoria?",
+     "en": "Is each task's answer a number or a category?"
+    },
+    {
+     "pt": "NTU é número. \"Limpa, moderada, turva\" são categorias. E \"quantos cardumes\"?",
+     "en": "NTU is a number. \"Clear, moderate, murky\" are categories. And \"how many shoals\"?"
+    },
+    {
+     "pt": "Regressão; classificação; regressão.",
+     "en": "Regression; classification; regression."
+    }
+   ]
+  },
+  {
+   "id": "arvore",
+   "titulo": {
+    "pt": "Ler uma árvore de decisão",
+    "en": "Read a decision tree"
+   },
+   "instrucao": {
+    "pt": "Uma árvore faz perguntas em sequência até chegar a uma categoria. Siga a árvore para cada dia.",
+    "en": "A tree asks questions in sequence until it reaches a category. Follow the tree for each day."
+   },
+   "visual": {
+    "tipo": "codigo",
+    "legenda": {
+     "pt": "Árvore aprendida pelo modelo de categorias",
+     "en": "Tree learned by the category model"
+    },
+    "linhas": [
+     "se vento > 20 km/h:",
+     "    se choveu = sim:  \"turva\"",
+     "    senão:            \"moderada\"",
+     "senão:",
+     "    se maré = alta:   \"moderada\"",
+     "    senão:            \"limpa\""
+    ]
+   },
+   "atividade": {
+    "modo": "valores",
+    "campos": [
+     {
+      "rotulo": {
+       "pt": "Vento 30 km/h, choveu, maré baixa",
+       "en": "Wind 30 km/h, rained, low tide"
+      },
+      "opcoes": [
+       {
+        "pt": "limpa",
+        "en": "clear"
+       },
+       {
+        "pt": "moderada",
+        "en": "moderate"
+       },
+       {
+        "pt": "turva",
+        "en": "murky"
+       }
+      ],
+      "resposta": 2
+     },
+     {
+      "rotulo": {
+       "pt": "Vento 10 km/h, não choveu, maré alta",
+       "en": "Wind 10 km/h, no rain, high tide"
+      },
+      "opcoes": [
+       {
+        "pt": "limpa",
+        "en": "clear"
+       },
+       {
+        "pt": "moderada",
+        "en": "moderate"
+       },
+       {
+        "pt": "turva",
+        "en": "murky"
+       }
+      ],
+      "resposta": 1
+     },
+     {
+      "rotulo": {
+       "pt": "Vento 25 km/h, não choveu, maré alta",
+       "en": "Wind 25 km/h, no rain, high tide"
+      },
+      "opcoes": [
+       {
+        "pt": "limpa",
+        "en": "clear"
+       },
+       {
+        "pt": "moderada",
+        "en": "moderate"
+       },
+       {
+        "pt": "turva",
+        "en": "murky"
+       }
+      ],
+      "resposta": 1,
+      "fb": {
+       "pt": "Com vento > 20, a maré nem é consultada.",
+       "en": "With wind > 20, the tide isn't even checked."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "Vento 5 km/h, choveu, maré baixa",
+       "en": "Wind 5 km/h, rained, low tide"
+      },
+      "opcoes": [
+       {
+        "pt": "limpa",
+        "en": "clear"
+       },
+       {
+        "pt": "moderada",
+        "en": "moderate"
+       },
+       {
+        "pt": "turva",
+        "en": "murky"
+       }
+      ],
+      "resposta": 0,
+      "fb": {
+       "pt": "Com vento ≤ 20, a chuva não é consultada.",
+       "en": "With wind ≤ 20, rain isn't checked."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Certo. Uma vantagem da árvore: dá para explicar cada previsão pelo caminho percorrido.",
+     "en": "Correct. One advantage of a tree: each prediction can be explained by the path taken."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Comece pela primeira pergunta: o vento passa de 20 km/h?",
+     "en": "Start with the first question: is the wind above 20 km/h?"
+    },
+    {
+     "pt": "Dia 1: vento 30 → sim; choveu → \"turva\". Siga o mesmo caminho nos outros.",
+     "en": "Day 1: wind 30 → yes; rained → \"murky\". Follow the same path for the others."
+    },
+    {
+     "pt": "turva; moderada; moderada; limpa.",
+     "en": "murky; moderate; moderate; clear."
+    }
+   ]
+  }
+ ],
+ "transferencia": {
+  "id": "outro-porto",
+  "titulo": {
+   "pt": "O modelo do outro porto",
+   "en": "The other harbour's model"
+  },
+  "fala": {
+   "quem": "lumen",
+   "texto": {
+    "pt": "Adaptei o modelo para o porto Sul. MAE no teste: 4,1 NTU. Pronto para usar!",
+    "en": "I adapted the model for the South harbour. Test MAE: 4.1 NTU. Ready to use!"
+   }
+  },
+  "instrucao": {
+   "pt": "No porto Sul, prever sempre a média do treino dá MAE de 3,9 NTU nos mesmos dias de teste.",
+   "en": "In the South harbour, always predicting the training average gives an MAE of 3.9 NTU on the same test days."
+  },
+  "atividade": {
+   "modo": "escolha",
+   "pergunta": {
+    "pt": "O que fazer com o modelo do porto Sul?",
+    "en": "What should we do with the South harbour model?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Não usar ainda: ele erra mais que a referência simples (4,1 contra 3,9). Investigar por quê antes.",
+      "en": "Don't use it yet: it errs more than the simple baseline (4.1 vs 3.9). Investigate why first."
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Um modelo pior que a referência só adiciona complexidade. Talvez o porto Sul tenha outros fatores.",
+      "en": "Right. A model worse than the baseline only adds complexity. Maybe the South harbour has other factors."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Usar: 4,1 NTU é um erro pequeno.",
+      "en": "Use it: 4.1 NTU is a small error."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pequeno em relação a quê? Chutar a média erra menos.",
+      "en": "Small compared with what? Guessing the average errs less."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Usar, porque é um modelo de IA e a referência não é.",
+      "en": "Use it, because it's an AI model and the baseline isn't."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ser IA não é mérito: o que importa é errar menos que a alternativa simples.",
+      "en": "Being AI isn't a merit: what matters is erring less than the simple alternative."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Qual erra menos nos dias de teste: o modelo ou a referência?",
+    "en": "Which errs less on the test days: the model or the baseline?"
+   },
+   {
+    "pt": "4,1 > 3,9. O que isso diz sobre o valor do modelo?",
+    "en": "4.1 > 3.9. What does that say about the model's value?"
+   },
+   {
+    "pt": "Não usar: o modelo é pior que a referência.",
+    "en": "Don't use it: the model is worse than the baseline."
+   }
+  ]
+ },
+ "caderno": {
+  "pergunta": {
+   "pt": "Como você vai avaliar o próximo modelo de previsão?",
+   "en": "How will you evaluate the next prediction model?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Comparando o erro dele, em dados de teste, com o erro de uma referência simples.",
+     "en": "By comparing its error, on test data, with the error of a simple baseline."
+    },
+    "ok": true,
+    "fb": {
+     "pt": "A referência transforma \"1,7 NTU\" em informação: é metade do erro do chute.",
+     "en": "The baseline turns \"1.7 NTU\" into information: it's half the guess's error."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Olhando se o erro parece pequeno.",
+     "en": "By seeing whether the error looks small."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "4,1 NTU parecia pequeno, e o modelo era pior que o chute.",
+     "en": "4.1 NTU looked small, and the model was worse than guessing."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Pela complexidade do modelo.",
+     "en": "By the model's complexity."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Complexidade é custo, não qualidade.",
+     "en": "Complexity is a cost, not a quality."
+    }
+   }
+  ],
+  "limites": {
+   "pt": "MAE resume erros, mas esconde quando eles acontecem: um modelo pode errar pouco em média e muito nos dias de tempestade.",
+   "en": "MAE summarises errors but hides when they happen: a model can err little on average and a lot on stormy days."
+  }
+ },
+ "fecho": {
+  "quem": "marea",
+  "texto": {
+   "pt": "Agora sim: o modelo do porto Norte ganha da referência, e o do Sul volta para a bancada.",
+   "en": "Now we're talking: the North harbour model beats the baseline, and the South one goes back to the workbench."
+  }
+ }
+}

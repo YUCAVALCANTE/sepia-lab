@@ -1,0 +1,540 @@
+{
+ "id": "inventario",
+ "mundo": 5,
+ "tipo": "investigacao",
+ "titulo": {
+  "pt": "O inventário do observatório",
+  "en": "The observatory inventory"
+ },
+ "resumo": {
+  "pt": "Ada precisa achar peças rápido e calcular custos sem repetir contas. Organize os dados, crie uma função e compare buscas.",
+  "en": "Ada needs to find parts fast and compute costs without repeating work. Organise the data, write a function and compare searches."
+ },
+ "duracao": 8,
+ "conceitos": [
+  "lista-mapa",
+  "funcao",
+  "busca"
+ ],
+ "simulado": true,
+ "abertura": [
+  {
+   "quem": "ada",
+   "texto": {
+    "pt": "O inventário está numa lista enorme. Para achar a bateria B-29, eu leio peça por peça.",
+    "en": "The inventory is one huge list. To find battery B-29, I read part by part."
+   }
+  },
+  {
+   "quem": "lumen",
+   "texto": {
+    "pt": "Sugiro ler tudo de novo a cada pedido. É simples!",
+    "en": "I suggest reading everything again for every request. It's simple!"
+   }
+  },
+  {
+   "quem": "sepia",
+   "texto": {
+    "pt": "Simples, mas lento. Como você guardaria essas peças para encontrar cada uma pelo código?",
+    "en": "Simple, but slow. How would you store these parts to find each one by its code?"
+   }
+  }
+ ],
+ "pergunta": {
+  "pt": "Como organizar o inventário, reutilizar cálculos e buscar peças sem desperdício?",
+  "en": "How do we organise the inventory, reuse calculations and search for parts without waste?"
+ },
+ "etapas": [
+  {
+   "id": "estrutura",
+   "titulo": {
+    "pt": "Lista ou mapa?",
+    "en": "List or map?"
+   },
+   "instrucao": {
+    "pt": "Uma lista guarda itens em ordem. Um mapa (dicionário) liga uma chave a um valor.",
+    "en": "A list keeps items in order. A map (dictionary) links a key to a value."
+   },
+   "partes": [
+    {
+     "visual": {
+      "tipo": "tabela",
+      "colunas": [
+       {
+        "pt": "Código",
+        "en": "Code"
+       },
+       {
+        "pt": "Equipamento",
+        "en": "Equipment"
+       },
+       {
+        "pt": "Quantidade",
+        "en": "Quantity"
+       }
+      ],
+      "linhas": [
+       [
+        "S-17",
+        {
+         "pt": "Sensor de salinidade",
+         "en": "Salinity sensor"
+        },
+        "4"
+       ],
+       [
+        "L-04",
+        {
+         "pt": "Lanterna",
+         "en": "Flashlight"
+        },
+        "9"
+       ],
+       [
+        "B-29",
+        {
+         "pt": "Bateria",
+         "en": "Battery"
+        },
+        "12"
+       ],
+       [
+        "C-08",
+        {
+         "pt": "Cabo",
+         "en": "Cable"
+        },
+        "30"
+       ]
+      ],
+      "legenda": {
+       "pt": "Inventário do observatório (simulado)",
+       "en": "Observatory inventory (simulated)"
+      }
+     },
+     "atividade": {
+      "modo": "escolha",
+      "pergunta": {
+       "pt": "Ada recebe pedidos pelo código (\"B-29\"). Qual estrutura acha a peça direto?",
+       "en": "Ada gets requests by code (\"B-29\"). Which structure finds the part directly?"
+      },
+      "opcoes": [
+       {
+        "texto": {
+         "pt": "Um mapa com o código como chave: estoque[\"B-29\"] → 12",
+         "en": "A map with the code as key: stock[\"B-29\"] → 12"
+        },
+        "ok": true,
+        "fb": {
+         "pt": "O código é único e é por ele que os pedidos chegam: é a chave natural.",
+         "en": "The code is unique and requests arrive by it: it's the natural key."
+        }
+       },
+       {
+        "texto": {
+         "pt": "Uma lista em ordem de chegada",
+         "en": "A list in arrival order"
+        },
+        "ok": false,
+        "fb": {
+         "pt": "Funciona, mas para achar B-29 é preciso percorrer item por item.",
+         "en": "It works, but finding B-29 means going item by item."
+        }
+       },
+       {
+        "texto": {
+         "pt": "Uma única variável com todo o texto do inventário",
+         "en": "A single variable with all the inventory text"
+        },
+        "ok": false,
+        "fb": {
+         "pt": "Aí nem dá para separar as peças sem ler e cortar o texto inteiro.",
+         "en": "Then you can't even separate the parts without reading and cutting the whole text."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "atividade": {
+      "modo": "escolha",
+      "pergunta": {
+       "pt": "A Echo vai visitar pontos numa sequência que importa (1, 2, 3...). O que combina melhor?",
+       "en": "Echo will visit points in a sequence that matters (1, 2, 3...). What fits best?"
+      },
+      "opcoes": [
+       {
+        "texto": {
+         "pt": "Uma lista: a ordem dos itens faz parte da informação.",
+         "en": "A list: the order of the items is part of the information."
+        },
+        "ok": true,
+        "fb": {
+         "pt": "Isso. Lista quando a ordem importa; mapa quando você busca por chave.",
+         "en": "Right. List when order matters; map when you look things up by key."
+        }
+       },
+       {
+        "texto": {
+         "pt": "Um mapa: é sempre mais rápido.",
+         "en": "A map: it's always faster."
+        },
+        "ok": false,
+        "fb": {
+         "pt": "Mais rápido para buscar por chave, mas aqui o que importa é a sequência.",
+         "en": "Faster for key lookups, but here what matters is the sequence."
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Como os pedidos chegam: pela posição na lista ou pelo código?",
+     "en": "How do requests arrive: by list position or by code?"
+    },
+    {
+     "pt": "Se o pedido é \"B-29\", que estrutura deixa usar \"B-29\" diretamente para achar o valor?",
+     "en": "If the request is \"B-29\", which structure lets you use \"B-29\" directly to find the value?"
+    },
+    {
+     "pt": "Pedidos por código → mapa com o código como chave. Rota em sequência → lista.",
+     "en": "Requests by code → map with code as key. Route in sequence → list."
+    }
+   ]
+  },
+  {
+   "id": "funcao",
+   "titulo": {
+    "pt": "Uma função para o custo",
+    "en": "A function for the cost"
+   },
+   "instrucao": {
+    "pt": "Uma função recebe parâmetros e devolve um resultado. Calcule o que o programa mostra.",
+    "en": "A function takes parameters and returns a result. Work out what the program shows."
+   },
+   "visual": {
+    "tipo": "codigo",
+    "linhas": [
+     "função custo(pecas, preco):",
+     "    devolva pecas * preco",
+     "",
+     "total ← custo(3, 4) + custo(2, 10)",
+     "vazio ← custo(0, 50)"
+    ]
+   },
+   "atividade": {
+    "modo": "valores",
+    "campos": [
+     {
+      "rotulo": "custo(3, 4)",
+      "resposta": 12
+     },
+     {
+      "rotulo": "total",
+      "resposta": 32,
+      "fb": {
+       "pt": "Some os dois resultados: custo(3, 4) e custo(2, 10).",
+       "en": "Add both results: custo(3, 4) and custo(2, 10)."
+      }
+     },
+     {
+      "rotulo": "vazio",
+      "resposta": 0,
+      "fb": {
+       "pt": "0 peças vezes qualquer preço.",
+       "en": "0 parts times any price."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Certo. A mesma função serve para qualquer pedido: a conta foi escrita uma vez só.",
+     "en": "Correct. The same function serves any order: the calculation was written only once."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Em custo(3, 4), quanto vale pecas e quanto vale preco?",
+     "en": "In custo(3, 4), what is pecas and what is preco?"
+    },
+    {
+     "pt": "custo(3, 4) devolve 12. Agora calcule custo(2, 10) e some.",
+     "en": "custo(3, 4) returns 12. Now compute custo(2, 10) and add."
+    },
+    {
+     "pt": "12, 12 + 20 = 32, e 0.",
+     "en": "12, 12 + 20 = 32, and 0."
+    }
+   ]
+  },
+  {
+   "id": "busca",
+   "titulo": {
+    "pt": "Quantas comparações?",
+    "en": "How many comparisons?"
+   },
+   "instrucao": {
+    "pt": "Na busca linear, você compara item por item, do começo, até achar ou acabar a lista.",
+    "en": "In linear search, you compare item by item from the start until you find it or the list ends."
+   },
+   "visual": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Posição",
+      "en": "Position"
+     },
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Valor",
+       "en": "Value"
+      },
+      "17",
+      "4",
+      "29",
+      "8",
+      "4",
+      "30"
+     ]
+    ],
+    "legenda": {
+     "pt": "Profundidades registradas, na ordem de chegada",
+     "en": "Recorded depths, in arrival order"
+    }
+   },
+   "atividade": {
+    "modo": "valores",
+    "campos": [
+     {
+      "rotulo": {
+       "pt": "comparações para achar 4",
+       "en": "comparisons to find 4"
+      },
+      "resposta": 2,
+      "fb": {
+       "pt": "Pare no primeiro 4 que aparecer.",
+       "en": "Stop at the first 4 that appears."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "comparações para achar 30",
+       "en": "comparisons to find 30"
+      },
+      "resposta": 6
+     },
+     {
+      "rotulo": {
+       "pt": "comparações para concluir que 12 não está",
+       "en": "comparisons to conclude 12 isn't there"
+      },
+      "resposta": 6,
+      "fb": {
+       "pt": "Para ter certeza de que não está, é preciso olhar todos.",
+       "en": "To be sure it isn't there, you must look at all of them."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Isso. No pior caso, a busca linear olha todos os itens; quanto maior a lista, mais lenta.",
+     "en": "Right. In the worst case, linear search looks at every item; the bigger the list, the slower."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Comece pela posição 1. Em qual posição você para em cada busca?",
+     "en": "Start at position 1. At which position do you stop in each search?"
+    },
+    {
+     "pt": "O 4 aparece primeiro na posição 2. E o 30?",
+     "en": "4 first appears at position 2. And 30?"
+    },
+    {
+     "pt": "2 comparações, 6 comparações, e 6 para saber que 12 não está.",
+     "en": "2 comparisons, 6 comparisons, and 6 to know 12 isn't there."
+    }
+   ]
+  }
+ ],
+ "transferencia": {
+  "id": "ordenada",
+  "titulo": {
+   "pt": "Buscar numa lista ordenada",
+   "en": "Searching a sorted list"
+  },
+  "fala": {
+   "quem": "marea",
+   "texto": {
+    "pt": "E se a lista estivesse em ordem? Será que dá para parar antes?",
+    "en": "What if the list were in order? Could we stop earlier?"
+   }
+  },
+  "instrucao": {
+   "pt": "Ordene as profundidades da menor para a maior e depois responda.",
+   "en": "Sort the depths from smallest to largest, then answer."
+  },
+  "partes": [
+   {
+    "atividade": {
+     "modo": "ordenar",
+     "pergunta": {
+      "pt": "Do menor para o maior",
+      "en": "From smallest to largest"
+     },
+     "itens": [
+      {
+       "id": "a",
+       "texto": "4"
+      },
+      {
+       "id": "b",
+       "texto": "8"
+      },
+      {
+       "id": "c",
+       "texto": "17"
+      },
+      {
+       "id": "d",
+       "texto": "29"
+      },
+      {
+       "id": "e",
+       "texto": "30"
+      }
+     ],
+     "embaralhado": [
+      "c",
+      "a",
+      "d",
+      "b",
+      "e"
+     ],
+     "fb": {
+      "pt": "Lista ordenada: 4, 8, 17, 29, 30.",
+      "en": "Sorted list: 4, 8, 17, 29, 30."
+     }
+    }
+   },
+   {
+    "atividade": {
+     "modo": "escolha",
+     "pergunta": {
+      "pt": "Procurando 12 nessa lista ordenada, quando dá para parar?",
+      "en": "Looking for 12 in this sorted list, when can you stop?"
+     },
+     "opcoes": [
+      {
+       "texto": {
+        "pt": "Ao ver o 17: daí para frente só há valores maiores que 12.",
+        "en": "On seeing 17: from there on there are only values larger than 12."
+       },
+       "ok": true,
+       "fb": {
+        "pt": "Isso: 3 comparações em vez de 5. Ordenar custa trabalho, mas acelera as buscas seguintes.",
+        "en": "Yes: 3 comparisons instead of 5. Sorting takes work, but speeds up later searches."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Só no fim da lista, como antes.",
+        "en": "Only at the end of the list, as before."
+       },
+       "ok": false,
+       "fb": {
+        "pt": "Com a lista em ordem, o 17 já prova que 12 não pode aparecer depois.",
+        "en": "With the list in order, 17 already proves 12 can't appear later."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Logo no primeiro item.",
+        "en": "Right at the first item."
+       },
+       "ok": false,
+       "fb": {
+        "pt": "O 4 é menor que 12; o 12 ainda poderia estar mais à frente.",
+        "en": "4 is smaller than 12; 12 could still be further on."
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "pistas": [
+   {
+    "pt": "Numa lista em ordem crescente, o que você sabe dos itens depois de um valor maior que 12?",
+    "en": "In an ascending list, what do you know about items after a value larger than 12?"
+   },
+   {
+    "pt": "Ordem: 4, 8, 17... O 17 já é maior que 12.",
+    "en": "Order: 4, 8, 17... 17 is already larger than 12."
+   },
+   {
+    "pt": "Ordene 4, 8, 17, 29, 30 e pare ao encontrar o 17.",
+    "en": "Sort as 4, 8, 17, 29, 30 and stop on reaching 17."
+   }
+  ]
+ },
+ "caderno": {
+  "pergunta": {
+   "pt": "Qual escolha você levaria para outro projeto?",
+   "en": "Which choice would you take to another project?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Escolher a estrutura pelo jeito de consultar (por posição ou por chave) e escrever cálculos repetidos como função.",
+     "en": "Choose the structure by how it's queried (by position or by key) and write repeated calculations as functions."
+    },
+    "ok": true,
+    "fb": {
+     "pt": "É assim que o inventário da Ada passou de lento a direto.",
+     "en": "That's how Ada's inventory went from slow to direct."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Usar sempre listas, porque são mais simples.",
+     "en": "Always use lists, because they're simpler."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Para pedidos por código, a lista obriga a percorrer tudo.",
+     "en": "For requests by code, a list forces you to go through everything."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Copiar a conta em todo lugar onde ela aparece.",
+     "en": "Copy the calculation everywhere it appears."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Se o preço mudar de regra, você precisa achar todas as cópias. A função resolve isso.",
+     "en": "If the pricing rule changes, you have to find every copy. A function solves that."
+    }
+   }
+  ],
+  "limites": {
+   "pt": "Mapas exigem chaves únicas; listas ordenadas precisam ser reordenadas quando entram itens novos.",
+   "en": "Maps need unique keys; sorted lists must be re-sorted when new items arrive."
+  }
+ },
+ "fecho": {
+  "quem": "ada",
+  "texto": {
+   "pt": "Agora o inventário responde na hora, e a conta de custo mora num lugar só. Obrigada!",
+   "en": "Now the inventory answers instantly, and the cost calculation lives in one place. Thank you!"
+  }
+ }
+}

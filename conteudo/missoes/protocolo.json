@@ -1,0 +1,520 @@
+{
+ "id": "protocolo",
+ "mundo": 6,
+ "tipo": "investigacao",
+ "titulo": {
+  "pt": "O protocolo com defeito",
+  "en": "The faulty protocol"
+ },
+ "resumo": {
+  "pt": "A média de temperatura às vezes sai certa e às vezes não. Reproduza o erro, encontre a causa e prove a correção com casos novos.",
+  "en": "The temperature average is sometimes right and sometimes not. Reproduce the error, find the cause and prove the fix with new cases."
+ },
+ "duracao": 8,
+ "conceitos": [
+  "depuracao",
+  "caso-teste",
+  "caso-limite"
+ ],
+ "simulado": true,
+ "abertura": [
+  {
+   "quem": "marea",
+   "texto": {
+    "pt": "Com cinco leituras, a média bate. Com três, sai um número que não faz sentido.",
+    "en": "With five readings, the average is right. With three, it comes out as nonsense."
+   }
+  },
+  {
+   "quem": "lumen",
+   "texto": {
+    "pt": "Posso reescrever o programa inteiro do zero.",
+    "en": "I can rewrite the whole program from scratch."
+   }
+  },
+  {
+   "quem": "sepia",
+   "texto": {
+    "pt": "Talvez não precise. Que caso faz o erro aparecer sempre? Começamos por ele.",
+    "en": "Maybe you don't need to. Which case makes the error appear every time? We start there."
+   }
+  }
+ ],
+ "pergunta": {
+  "pt": "Qual é a causa do erro, e que casos provam que a correção funciona?",
+  "en": "What causes the error, and which cases prove the fix works?"
+ },
+ "etapas": [
+  {
+   "id": "causa",
+   "titulo": {
+    "pt": "Reproduzir e localizar",
+    "en": "Reproduce and locate"
+   },
+   "instrucao": {
+    "pt": "Compare o esperado com o obtido e encontre a linha responsável.",
+    "en": "Compare expected with actual and find the responsible line."
+   },
+   "visuais": [
+    {
+     "tipo": "codigo",
+     "linhas": [
+      "função media(leituras):",
+      "    soma ← 0",
+      "    para cada v em leituras:",
+      "        soma ← soma + v",
+      "    devolva soma / 5"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      {
+       "pt": "Caso",
+       "en": "Case"
+      },
+      {
+       "pt": "Esperado",
+       "en": "Expected"
+      },
+      {
+       "pt": "Obtido",
+       "en": "Actual"
+      }
+     ],
+     "linhas": [
+      [
+       "[2, 4, 6, 8, 10]",
+       "6",
+       "6"
+      ],
+      [
+       "[3, 3, 3]",
+       "3",
+       "1,8"
+      ],
+      [
+       "[10, 20]",
+       "15",
+       "6"
+      ]
+     ],
+     "destaques": [
+      1,
+      2
+     ],
+     "legenda": {
+      "pt": "Casos de teste",
+      "en": "Test cases"
+     }
+    }
+   ],
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "Qual é a causa?",
+     "en": "What is the cause?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Linha 5: divide sempre por 5 em vez de dividir pela quantidade de leituras.",
+       "en": "Line 5: it always divides by 5 instead of by the number of readings."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso explica tudo: com 5 leituras acerta por coincidência. A correção é dividir por tamanho(leituras).",
+       "en": "That explains everything: with 5 readings it's right by coincidence. The fix is to divide by length(readings)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Linha 2: a soma deveria começar em 1.",
+       "en": "Line 2: the sum should start at 1."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com soma começando em 1, até o caso de 5 leituras erraria.",
+       "en": "With the sum starting at 1, even the 5-reading case would be wrong."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os sensores mandaram valores errados nos casos curtos.",
+       "en": "The sensors sent wrong values in the short cases."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "As entradas estão na tabela e estão certas. A soma de [3, 3, 3] é 9; o problema é dividir 9 por 5.",
+       "en": "The inputs are in the table and are fine. The sum of [3, 3, 3] is 9; the problem is dividing 9 by 5."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que os casos que falham têm em comum? E o que acerta?",
+     "en": "What do the failing cases have in common? And the one that works?"
+    },
+    {
+     "pt": "[3, 3, 3] soma 9. Que divisão dá 1,8?",
+     "en": "[3, 3, 3] sums to 9. Which division gives 1.8?"
+    },
+    {
+     "pt": "9 / 5 = 1,8: a linha 5 divide por 5 fixo. Deve dividir por tamanho(leituras).",
+     "en": "9 / 5 = 1.8: line 5 divides by a fixed 5. It should divide by length(readings)."
+    }
+   ]
+  },
+  {
+   "id": "casos",
+   "titulo": {
+    "pt": "Casos que revelam",
+    "en": "Cases that reveal"
+   },
+   "instrucao": {
+    "pt": "A regra pede alarme quando temperatura ≥ 30, sem limite superior. O código tem outro problema.",
+    "en": "The rule asks for an alarm when temperature ≥ 30, with no upper limit. The code has another problem."
+   },
+   "visual": {
+    "tipo": "codigo",
+    "linhas": [
+     "se temperatura > 30 e temperatura < 50:",
+     "    alarme()"
+    ]
+   },
+   "atividade": {
+    "modo": "selecionar",
+    "pergunta": {
+     "pt": "Quais temperaturas mostram que o código não segue a regra?",
+     "en": "Which temperatures show that the code doesn't follow the rule?"
+    },
+    "itens": [
+     {
+      "texto": "25",
+      "certo": false,
+      "fb": {
+       "pt": "25: nem a regra nem o código disparam. Esse caso concorda.",
+       "en": "25: neither the rule nor the code fires. This case agrees."
+      }
+     },
+     {
+      "texto": "30",
+      "certo": true,
+      "fb": {
+       "pt": "30 é a fronteira: a regra dispara (≥) e o código não (>).",
+       "en": "30 is the boundary: the rule fires (≥) and the code doesn't (>)."
+      }
+     },
+     {
+      "texto": "40",
+      "certo": false,
+      "fb": {
+       "pt": "40: regra e código disparam. Esse caso não revela nada.",
+       "en": "40: rule and code both fire. This case reveals nothing."
+      }
+     },
+     {
+      "texto": "50",
+      "certo": true,
+      "fb": {
+       "pt": "50: a regra dispara; o código exige < 50.",
+       "en": "50: the rule fires; the code requires < 50."
+      }
+     },
+     {
+      "texto": "60",
+      "certo": true,
+      "fb": {
+       "pt": "60: a regra não tem teto, mas o código ignora valores altos.",
+       "en": "60: the rule has no ceiling, but the code ignores high values."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Certo. Os casos-limite (30 e 50) e os valores além deles é que denunciam o erro; os do meio passam despercebidos.",
+     "en": "Correct. The boundary cases (30 and 50) and values beyond them expose the bug; those in the middle slip by."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Para cada valor, a regra dispara? E o código?",
+     "en": "For each value, does the rule fire? And the code?"
+    },
+    {
+     "pt": "Em 30, a regra (≥ 30) dispara e o código (> 30) não. Faça o mesmo com 50 e 60.",
+     "en": "At 30, the rule (≥ 30) fires and the code (> 30) doesn't. Do the same for 50 and 60."
+    },
+    {
+     "pt": "Revelam o erro: 30, 50 e 60.",
+     "en": "They reveal the bug: 30, 50 and 60."
+    }
+   ]
+  },
+  {
+   "id": "metodo",
+   "titulo": {
+    "pt": "Um método de depuração",
+    "en": "A debugging method"
+   },
+   "instrucao": {
+    "pt": "Ponha os passos na ordem em que você os faria.",
+    "en": "Put the steps in the order you would do them."
+   },
+   "atividade": {
+    "modo": "ordenar",
+    "itens": [
+     {
+      "id": "rep",
+      "texto": {
+       "pt": "Reproduzir o erro com um caso que falha sempre",
+       "en": "Reproduce the error with a case that always fails"
+      }
+     },
+     {
+      "id": "ras",
+      "texto": {
+       "pt": "Rastrear os valores linha a linha nesse caso",
+       "en": "Trace the values line by line in that case"
+      }
+     },
+     {
+      "id": "hip",
+      "texto": {
+       "pt": "Formular uma hipótese para a causa",
+       "en": "Form a hypothesis for the cause"
+      }
+     },
+     {
+      "id": "cor",
+      "texto": {
+       "pt": "Corrigir uma coisa de cada vez",
+       "en": "Fix one thing at a time"
+      }
+     },
+     {
+      "id": "tes",
+      "texto": {
+       "pt": "Rodar os casos antigos e casos novos",
+       "en": "Run the old cases and new ones"
+      }
+     }
+    ],
+    "embaralhado": [
+     "cor",
+     "rep",
+     "tes",
+     "hip",
+     "ras"
+    ],
+    "fb": {
+     "pt": "Isso. Sem reproduzir, você não sabe se corrigiu; sem testar casos novos, não sabe se quebrou outra coisa.",
+     "en": "Yes. Without reproducing, you don't know whether you fixed it; without new cases, you don't know whether you broke something else."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "O que você precisa ter antes de conseguir investigar qualquer erro?",
+     "en": "What do you need before you can investigate any error?"
+    },
+    {
+     "pt": "Primeiro reproduzir; o último passo confirma que a correção funcionou.",
+     "en": "First reproduce; the last step confirms the fix worked."
+    },
+    {
+     "pt": "Reproduzir → rastrear → hipótese → corrigir uma coisa → testar antigos e novos.",
+     "en": "Reproduce → trace → hypothesis → fix one thing → test old and new."
+    }
+   ]
+  }
+ ],
+ "transferencia": {
+  "id": "maximo",
+  "titulo": {
+   "pt": "O maior valor negativo",
+   "en": "The largest negative value"
+  },
+  "fala": {
+   "quem": "echo",
+   "texto": {
+    "pt": "MAIOR LEITURA NAS FOSSAS: 0 °C. (Nenhuma leitura foi 0.)",
+    "en": "LARGEST READING IN THE TRENCHES: 0 °C. (No reading was 0.)"
+   }
+  },
+  "instrucao": {
+   "pt": "Encontre a causa e escolha o caso de teste que teria pegado esse erro.",
+   "en": "Find the cause and choose the test case that would have caught this bug."
+  },
+  "partes": [
+   {
+    "visual": {
+     "tipo": "codigo",
+     "linhas": [
+      "função maior(leituras):",
+      "    m ← 0",
+      "    para cada v em leituras:",
+      "        se v > m:",
+      "            m ← v",
+      "    devolva m"
+     ]
+    },
+    "texto": {
+     "pt": "Leituras de anomalia térmica: [-5, -2, -9].",
+     "en": "Thermal anomaly readings: [-5, -2, -9]."
+    },
+    "atividade": {
+     "modo": "escolha",
+     "pergunta": {
+      "pt": "Por que a função devolve 0?",
+      "en": "Why does the function return 0?"
+     },
+     "opcoes": [
+      {
+       "texto": {
+        "pt": "m começa em 0, e nenhuma leitura negativa é maior que 0; m deveria começar com a primeira leitura.",
+        "en": "m starts at 0, and no negative reading is larger than 0; m should start with the first reading."
+       },
+       "ok": true,
+       "fb": {
+        "pt": "Exato: o valor inicial inventou uma leitura que não existia.",
+        "en": "Exactly: the initial value invented a reading that didn't exist."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O teste deveria ser v < m.",
+        "en": "The test should be v < m."
+       },
+       "ok": false,
+       "fb": {
+        "pt": "Aí a função acharia o menor, não o maior.",
+        "en": "Then the function would find the smallest, not the largest."
+       }
+      },
+      {
+       "texto": {
+        "pt": "O laço pula a última leitura.",
+        "en": "The loop skips the last reading."
+       },
+       "ok": false,
+       "fb": {
+        "pt": "O laço passa por todas; o problema está antes dele.",
+        "en": "The loop goes through all of them; the problem is before it."
+       }
+      }
+     ]
+    }
+   },
+   {
+    "atividade": {
+     "modo": "escolha",
+     "pergunta": {
+      "pt": "Que caso de teste teria revelado o defeito antes?",
+      "en": "Which test case would have revealed the bug earlier?"
+     },
+     "opcoes": [
+      {
+       "texto": {
+        "pt": "Uma lista só com negativos, como [-5, -2, -9] (esperado -2).",
+        "en": "A list of only negatives, like [-5, -2, -9] (expected -2)."
+       },
+       "ok": true,
+       "fb": {
+        "pt": "Casos nos limites do domínio (todos negativos, lista com um item) são os que pegam esse tipo de erro.",
+        "en": "Cases at the edges of the domain (all negatives, a single-item list) are the ones that catch this kind of bug."
+       }
+      },
+      {
+       "texto": {
+        "pt": "[3, 8, 5] (esperado 8).",
+        "en": "[3, 8, 5] (expected 8)."
+       },
+       "ok": false,
+       "fb": {
+        "pt": "Com positivos a função acerta; esse caso passaria e o erro ficaria escondido.",
+        "en": "With positives the function works; this case would pass and the bug would stay hidden."
+       }
+      },
+      {
+       "texto": {
+        "pt": "[10, 20, 30] (esperado 30).",
+        "en": "[10, 20, 30] (expected 30)."
+       },
+       "ok": false,
+       "fb": {
+        "pt": "Também passaria. Casos parecidos com os de sempre não revelam erros de borda.",
+        "en": "It would pass too. Cases like the usual ones don't reveal edge bugs."
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "pistas": [
+   {
+    "pt": "Rastreie m com [-5, -2, -9]. Alguma vez v > m é verdadeiro?",
+    "en": "Trace m with [-5, -2, -9]. Is v > m ever true?"
+   },
+   {
+    "pt": "-5 > 0? Não. -2 > 0? Não. O 0 inicial nunca é substituído.",
+    "en": "-5 > 0? No. -2 > 0? No. The initial 0 is never replaced."
+   },
+   {
+    "pt": "Causa: m ← 0. Começar com a primeira leitura. O caso que revela: só negativos.",
+    "en": "Cause: m ← 0. Start with the first reading. The revealing case: only negatives."
+   }
+  ]
+ },
+ "caderno": {
+  "pergunta": {
+   "pt": "Como você vai provar a próxima correção?",
+   "en": "How will you prove your next fix?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Com o caso que falhava passando, os antigos ainda passando e casos novos nas bordas.",
+     "en": "With the failing case now passing, the old ones still passing and new edge cases."
+    },
+    "ok": true,
+    "fb": {
+     "pt": "Uma correção sem casos de teste é só uma esperança.",
+     "en": "A fix without test cases is just a hope."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Reescrevendo o programa todo: se mudou, deve ter melhorado.",
+     "en": "By rewriting the whole program: if it changed, it must be better."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Reescrever pode trocar um erro por outro, e sem reproduzir você nem sabe se o original sumiu.",
+     "en": "Rewriting can swap one bug for another, and without reproducing you don't even know if the original is gone."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Testando só o caso que falhava.",
+     "en": "By testing only the failing case."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "É o começo, mas a correção pode ter quebrado outros casos.",
+     "en": "That's the start, but the fix may have broken other cases."
+    }
+   }
+  ],
+  "limites": {
+   "pt": "Testes mostram a presença de erros, não a ausência: escolha casos que tenham chance de falhar.",
+   "en": "Tests show the presence of bugs, not their absence: choose cases that have a chance of failing."
+  }
+ },
+ "fecho": {
+  "quem": "sepia",
+  "texto": {
+   "pt": "O protocolo agora calcula médias com qualquer número de leituras, e você tem os casos para provar.",
+   "en": "The protocol now averages any number of readings, and you have the cases to prove it."
+  }
+ }
+}

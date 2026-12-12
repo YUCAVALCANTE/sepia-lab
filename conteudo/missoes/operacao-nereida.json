@@ -1,0 +1,539 @@
+{
+ "id": "operacao-nereida",
+ "mundo": 18,
+ "tipo": "investigacao",
+ "titulo": {
+  "pt": "Operação Nereida",
+  "en": "Operation Nereida"
+ },
+ "resumo": {
+  "pt": "Projeto final: o detector de anomalias vai ajudar a decidir onde a pesca será suspensa. Avalie por grupo, monitore, planeje a supervisão e decida: implantar, revisar ou recusar.",
+  "en": "Final project: the anomaly detector will help decide where fishing is suspended. Evaluate by group, monitor, plan oversight and decide: deploy, revise or refuse."
+ },
+ "duracao": 12,
+ "conceitos": [
+  "vies-algoritmico",
+  "drift",
+  "supervisao-humana"
+ ],
+ "simulado": true,
+ "abertura": [
+  {
+   "quem": "marea",
+   "texto": {
+    "pt": "A prefeitura quer usar o nosso detector para suspender a pesca nas áreas com anomalias. Isso afeta o sustento de muita gente.",
+    "en": "The city wants to use our detector to suspend fishing in areas with anomalies. That affects many people's livelihoods."
+   }
+  },
+  {
+   "quem": "lumen",
+   "texto": {
+    "pt": "O detector tem 88% de recall no geral. Pode implantar!",
+    "en": "The detector has 88% recall overall. Go ahead and deploy!"
+   }
+  },
+  {
+   "quem": "sepia",
+   "texto": {
+    "pt": "No geral... e em cada região? E daqui a seis meses? E quem revisa quando ele errar? Esta é a última investigação, e a mais importante.",
+    "en": "Overall... and in each region? And six months from now? And who reviews when it's wrong? This is the last investigation, and the most important."
+   }
+  }
+ ],
+ "pergunta": {
+  "pt": "O detector deve ser implantado, revisado ou recusado? Com quais salvaguardas?",
+  "en": "Should the detector be deployed, revised or refused? With which safeguards?"
+ },
+ "etapas": [
+  {
+   "id": "grupos",
+   "titulo": {
+    "pt": "Avaliar por região",
+    "en": "Evaluate by region"
+   },
+   "instrucao": {
+    "pt": "Separe o desempenho por região antes de confiar na média.",
+    "en": "Split performance by region before trusting the average."
+   },
+   "visual": {
+    "tipo": "barras",
+    "categorias": [
+     {
+      "pt": "Norte",
+      "en": "North"
+     },
+     {
+      "pt": "Sul",
+      "en": "South"
+     }
+    ],
+    "rotuloY": {
+     "pt": "Recall (%)",
+     "en": "Recall (%)"
+    },
+    "max": 100,
+    "series": [
+     {
+      "nome": {
+       "pt": "Recall",
+       "en": "Recall"
+      },
+      "valores": [
+       92,
+       61
+      ]
+     }
+    ],
+    "legenda": {
+     "pt": "Dados simulados · Norte: 900 registros de treino; Sul: 100",
+     "en": "Simulated data · North: 900 training records; South: 100"
+    }
+   },
+   "atividade": {
+    "modo": "selecionar",
+    "pergunta": {
+     "pt": "Quais afirmações os dados sustentam?",
+     "en": "Which statements does the data support?"
+    },
+    "itens": [
+     {
+      "texto": {
+       "pt": "No Sul, o detector perde cerca de 4 em cada 10 anomalias reais.",
+       "en": "In the South, the detector misses about 4 in 10 real anomalies."
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "O Sul tinha muito menos dados de treino, o que pode explicar a diferença.",
+       "en": "The South had far fewer training records, which may explain the gap."
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "A média geral de 88% esconde a diferença entre as regiões.",
+       "en": "The 88% overall average hides the gap between regions."
+      },
+      "certo": true
+     },
+     {
+      "texto": {
+       "pt": "O detector funciona igualmente bem nas duas regiões.",
+       "en": "The detector works equally well in both regions."
+      },
+      "certo": false,
+      "fb": {
+       "pt": "92% contra 61% não é igual.",
+       "en": "92% vs 61% isn't equal."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O Sul tem menos anomalias, então o recall baixo não importa.",
+       "en": "The South has fewer anomalies, so the low recall doesn't matter."
+      },
+      "certo": false,
+      "fb": {
+       "pt": "Cada anomalia perdida no Sul é um risco real para quem vive e pesca lá.",
+       "en": "Every missed anomaly in the South is a real risk for those who live and fish there."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Certo. Um modelo pode ser bom \"em média\" e falhar justamente com um grupo, geralmente o que tem menos dados.",
+     "en": "Correct. A model can be good \"on average\" and fail precisely for one group, usually the one with less data."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Compare as duas barras. E de onde vieram os dados de treino?",
+     "en": "Compare the two bars. And where did the training data come from?"
+    },
+    {
+     "pt": "Recall de 61% quer dizer que 39% das anomalias do Sul passam batido.",
+     "en": "61% recall means 39% of the South's anomalies go unnoticed."
+    },
+    {
+     "pt": "Verdadeiras: perde ~4 em 10 no Sul; menos dados no Sul; a média esconde a diferença.",
+     "en": "True: misses ~4 in 10 in the South; less data in the South; the average hides the gap."
+    }
+   ]
+  },
+  {
+   "id": "drift",
+   "titulo": {
+    "pt": "Monitorar ao longo do tempo",
+    "en": "Monitor over time"
+   },
+   "instrucao": {
+    "pt": "Erro do detector mês a mês num piloto. No mês 8, os sensores das boias foram trocados por um modelo novo.",
+    "en": "The detector's error month by month in a pilot. In month 8, the buoys' sensors were replaced with a new model."
+   },
+   "visual": {
+    "tipo": "linha",
+    "rotulos": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12"
+    ],
+    "rotuloX": {
+     "pt": "Mês",
+     "en": "Month"
+    },
+    "rotuloY": {
+     "pt": "Taxa de erro (%)",
+     "en": "Error rate (%)"
+    },
+    "series": [
+     {
+      "nome": {
+       "pt": "Erro",
+       "en": "Error"
+      },
+      "valores": [
+       12,
+       11,
+       12,
+       13,
+       12,
+       11,
+       12,
+       19,
+       24,
+       27,
+       29,
+       31
+      ]
+     }
+    ],
+    "legenda": {
+     "pt": "Dados simulados",
+     "en": "Simulated data"
+    }
+   },
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "Qual é a resposta adequada?",
+     "en": "What's the appropriate response?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "É drift: os dados mudaram com os sensores novos. Alertar, pôr as decisões em revisão humana e retreinar com dados dos sensores novos.",
+       "en": "It's drift: the data changed with the new sensors. Raise an alert, put decisions under human review and retrain with data from the new sensors."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Um modelo bom no lançamento pode piorar quando o mundo muda; por isso se monitora.",
+       "en": "Right. A model that was good at launch can degrade when the world changes; that's why we monitor."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Continuar igual: o modelo foi validado no começo.",
+       "en": "Carry on: the model was validated at the start."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Foi validado com os sensores antigos. Desde o mês 8, o erro quase triplicou.",
+       "en": "It was validated with the old sensors. Since month 8, the error has nearly tripled."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Desligar todos os sensores novos.",
+       "en": "Switch off all the new sensors."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os sensores novos podem até ser melhores; o modelo é que não conhece seus dados.",
+       "en": "The new sensors may even be better; it's the model that doesn't know their data."
+      },
+      "parcial": true
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que acontece com o erro antes e depois do mês 8?",
+     "en": "What happens to the error before and after month 8?"
+    },
+    {
+     "pt": "Antes: estável em ~12%. Depois: subindo até 31%. O que mudou nos dados?",
+     "en": "Before: steady at ~12%. After: rising to 31%. What changed in the data?"
+    },
+    {
+     "pt": "Drift pelos sensores novos: alertar, revisão humana, retreinar.",
+     "en": "Drift from the new sensors: alert, human review, retrain."
+    }
+   ]
+  },
+  {
+   "id": "governanca",
+   "titulo": {
+    "pt": "Antes de implantar",
+    "en": "Before deploying"
+   },
+   "instrucao": {
+    "pt": "Ponha as etapas de governança na ordem.",
+    "en": "Put the governance steps in order."
+   },
+   "atividade": {
+    "modo": "ordenar",
+    "itens": [
+     {
+      "id": "prop",
+      "texto": {
+       "pt": "Definir o propósito e quem é afetado pelas decisões",
+       "en": "Define the purpose and who is affected by the decisions"
+      }
+     },
+     {
+      "id": "dados",
+      "texto": {
+       "pt": "Verificar os dados: procedência, cobertura por região e privacidade",
+       "en": "Check the data: provenance, coverage by region and privacy"
+      }
+     },
+     {
+      "id": "aval",
+      "texto": {
+       "pt": "Avaliar o desempenho por grupo, com dados não usados no treino",
+       "en": "Evaluate performance by group, on data not used in training"
+      }
+     },
+     {
+      "id": "sup",
+      "texto": {
+       "pt": "Definir supervisão humana e um canal para contestar decisões",
+       "en": "Define human oversight and a channel to contest decisions"
+      }
+     },
+     {
+      "id": "mon",
+      "texto": {
+       "pt": "Monitorar em uso e revisar periodicamente",
+       "en": "Monitor in use and review periodically"
+      }
+     }
+    ],
+    "embaralhado": [
+     "aval",
+     "mon",
+     "prop",
+     "sup",
+     "dados"
+    ],
+    "fb": {
+     "pt": "Isso. Começa pelo propósito e pelas pessoas, e não termina na implantação: o monitoramento é contínuo.",
+     "en": "Yes. It starts with the purpose and the people, and doesn't end at deployment: monitoring is ongoing."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "O que precisa estar claro antes mesmo de olhar os dados?",
+     "en": "What must be clear before even looking at the data?"
+    },
+    {
+     "pt": "Primeiro propósito e afetados; por último, o que acontece depois de implantar.",
+     "en": "First purpose and those affected; last, what happens after deployment."
+    },
+    {
+     "pt": "Propósito → dados → avaliação por grupo → supervisão e contestação → monitoramento.",
+     "en": "Purpose → data → evaluation by group → oversight and appeal → monitoring."
+    }
+   ]
+  }
+ ],
+ "transferencia": {
+  "id": "decisao-final",
+  "titulo": {
+   "pt": "A decisão final",
+   "en": "The final decision"
+  },
+  "fala": {
+   "quem": "lumen",
+   "texto": {
+    "pt": "Nova proposta da prefeitura: usar também a \"comunidade de origem\" dos pescadores como atributo, porque \"melhora a acurácia\".",
+    "en": "New proposal from the city: also use the fishers' \"community of origin\" as a feature, because it \"improves accuracy\"."
+   }
+  },
+  "instrucao": {
+   "pt": "Com tudo o que você investigou, decida.",
+   "en": "With everything you've investigated, decide."
+  },
+  "visual": {
+   "tipo": "cartoes",
+   "itens": [
+    {
+     "titulo": {
+      "pt": "O que sabemos",
+      "en": "What we know"
+     },
+     "linhas": [
+      {
+       "pt": "Recall: Norte 92%, Sul 61%",
+       "en": "Recall: North 92%, South 61%"
+      },
+      {
+       "pt": "Drift desde a troca de sensores",
+       "en": "Drift since the sensor swap"
+      },
+      {
+       "pt": "Decisões afetam o sustento de famílias",
+       "en": "Decisions affect families' livelihoods"
+      }
+     ]
+    },
+    {
+     "titulo": {
+      "pt": "Proposta nova",
+      "en": "New proposal"
+     },
+     "classe": "alerta",
+     "linhas": [
+      {
+       "pt": "Usar a comunidade de origem como atributo",
+       "en": "Use community of origin as a feature"
+      },
+      {
+       "pt": "Sem canal de contestação previsto",
+       "en": "No appeal channel planned"
+      }
+     ]
+    }
+   ]
+  },
+  "atividade": {
+   "modo": "escolha",
+   "pergunta": {
+    "pt": "Qual é a sua recomendação?",
+    "en": "What's your recommendation?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Não implantar agora. Revisar: tirar a comunidade de origem, coletar mais dados do Sul, retreinar para os sensores novos, garantir revisão humana e contestação, e reavaliar por região.",
+      "en": "Don't deploy now. Revise: remove community of origin, collect more South data, retrain for the new sensors, ensure human review and appeal, and re-evaluate by region."
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Essa é a decisão de quem cuida do sistema: nem rejeitar a ferramenta por princípio, nem implantar algo que prejudica um grupo e decide sobre pessoas sem recurso.",
+      "en": "That's the steward's decision: neither rejecting the tool on principle, nor deploying something that harms one group and decides about people without recourse."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Implantar com a comunidade de origem, já que melhora a acurácia.",
+      "en": "Deploy with community of origin, since it improves accuracy."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Usar a origem das pessoas para decidir sobre o sustento delas é discriminação, mesmo que aumente a acurácia; e os problemas do Sul e do drift continuam.",
+      "en": "Using people's origin to decide about their livelihood is discrimination, even if it raises accuracy; and the South and drift problems remain."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Implantar como está, e corrigir depois se alguém reclamar.",
+      "en": "Deploy as is, and fix it later if someone complains."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem canal de contestação, ninguém conseguiria reclamar; e já sabemos das falhas no Sul.",
+      "en": "Without an appeal channel nobody could complain; and we already know about the South's failures."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Recusar para sempre qualquer uso de IA no observatório.",
+      "en": "Refuse any use of AI at the observatory forever."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Recusar pode ser a resposta certa em alguns casos, mas aqui os problemas são identificáveis e corrigíveis.",
+      "en": "Refusing can be right in some cases, but here the problems are identifiable and fixable."
+     },
+     "parcial": true
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Quais problemas ainda estão abertos? Algum deles é corrigível?",
+    "en": "Which problems are still open? Are any of them fixable?"
+   },
+   {
+    "pt": "Sul, drift e falta de contestação são corrigíveis. E usar a origem das pessoas é aceitável?",
+    "en": "South, drift and missing appeal are fixable. And is using people's origin acceptable?"
+   },
+   {
+    "pt": "Não implantar agora; revisar com as salvaguardas e reavaliar.",
+    "en": "Don't deploy now; revise with the safeguards and re-evaluate."
+   }
+  ]
+ },
+ "caderno": {
+  "pergunta": {
+   "pt": "O que define um sistema de IA responsável, depois de tudo o que você investigou?",
+   "en": "What defines a responsible AI system, after everything you investigated?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Propósito claro, dados de procedência conhecida, avaliação por grupo, supervisão humana com contestação e monitoramento contínuo.",
+     "en": "Clear purpose, data of known provenance, evaluation by group, human oversight with appeal and continuous monitoring."
+    },
+    "ok": true,
+    "fb": {
+     "pt": "É a soma das 18 investigações: lógica, dados e IA a serviço de decisões justificáveis.",
+     "en": "It's the sum of the 18 investigations: logic, data and AI serving justifiable decisions."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Ter a maior acurácia possível.",
+     "en": "Having the highest possible accuracy."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "A proposta com a comunidade de origem tinha mais acurácia e era inaceitável.",
+     "en": "The community-of-origin proposal had higher accuracy and was unacceptable."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Ser feito por uma empresa conhecida.",
+     "en": "Being made by a well-known company."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "A procedência do sistema importa, mas não substitui avaliar como ele funciona aqui.",
+     "en": "The system's provenance matters, but doesn't replace evaluating how it works here."
+    }
+   }
+  ],
+  "limites": {
+   "pt": "Nenhuma checagem elimina todo risco: governança é decidir, registrar e continuar revisando, com as pessoas afetadas na conversa.",
+   "en": "No check removes all risk: governance means deciding, recording and continuing to review, with the affected people in the conversation."
+  }
+ },
+ "fecho": {
+  "quem": "sepia",
+  "texto": {
+   "pt": "Você começou ordenando passos para a Echo e terminou decidindo como uma IA pode afetar uma cidade. O Observatório Nereida está acordado, e em boas mãos.",
+   "en": "You started by ordering steps for Echo and ended by deciding how an AI may affect a city. The Nereida Observatory is awake, and in good hands."
+  }
+ }
+}

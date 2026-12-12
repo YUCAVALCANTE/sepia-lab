@@ -1,0 +1,710 @@
+{
+ "id": "grupos-de-sons",
+ "mundo": 15,
+ "tipo": "investigacao",
+ "titulo": {
+  "pt": "Grupos de sons",
+  "en": "Groups of sounds"
+ },
+ "resumo": {
+  "pt": "Centenas de sons sem identificação. Descubra grupos com cuidado: a escala das medidas muda quem fica perto de quem.",
+  "en": "Hundreds of unidentified sounds. Discover groups carefully: the scale of the measurements changes who is close to whom."
+ },
+ "duracao": 9,
+ "conceitos": [
+  "distancia-escala",
+  "agrupamento",
+  "limites-grupos"
+ ],
+ "simulado": true,
+ "abertura": [
+  {
+   "quem": "ada",
+   "texto": {
+    "pt": "Temos 300 sons gravados no último mês, e ninguém teve tempo de identificar.",
+    "en": "We have 300 sounds recorded last month, and nobody has had time to identify them."
+   }
+  },
+  {
+   "quem": "lumen",
+   "texto": {
+    "pt": "Vou agrupar pela distância! Sons parecidos ficam juntos.",
+    "en": "I'll group them by distance! Similar sounds stay together."
+   }
+  },
+  {
+   "quem": "sepia",
+   "texto": {
+    "pt": "Boa ideia. Mas \"parecido\" depende de como medimos. Duração em segundos e frequência em hertz pesam igual?",
+    "en": "Good idea. But \"similar\" depends on how we measure. Do duration in seconds and frequency in hertz weigh the same?"
+   }
+  }
+ ],
+ "pergunta": {
+  "pt": "Que grupos existem nos sons, e o que esses grupos podem (e não podem) dizer?",
+  "en": "What groups exist in the sounds, and what can (and can't) those groups tell us?"
+ },
+ "etapas": [
+  {
+   "id": "escala",
+   "titulo": {
+    "pt": "Quem está mais perto?",
+    "en": "Who is closest?"
+   },
+   "instrucao": {
+    "pt": "A distância soma as diferenças em cada medida. Compare o som A com B e C.",
+    "en": "Distance adds up differences in each measurement. Compare sound A with B and C."
+   },
+   "partes": [
+    {
+     "visual": {
+      "tipo": "tabela",
+      "colunas": [
+       {
+        "pt": "Som",
+        "en": "Sound"
+       },
+       {
+        "pt": "Duração (s)",
+        "en": "Duration (s)"
+       },
+       {
+        "pt": "Frequência (Hz)",
+        "en": "Frequency (Hz)"
+       }
+      ],
+      "linhas": [
+       [
+        "A",
+        "1.0",
+        "1000"
+       ],
+       [
+        "B",
+        "2.8",
+        "1010"
+       ],
+       [
+        "C",
+        "1.1",
+        "1200"
+       ]
+      ]
+     },
+     "atividade": {
+      "modo": "escolha",
+      "pergunta": {
+       "pt": "Usando os números como estão, qual som fica mais perto de A?",
+       "en": "Using the numbers as they are, which sound is closest to A?"
+      },
+      "opcoes": [
+       {
+        "texto": {
+         "pt": "B: a diferença de frequência é só 10 Hz; os 1,8 s de duração quase não pesam.",
+         "en": "B: the frequency difference is only 10 Hz; the 1.8 s of duration barely counts."
+        },
+        "ok": true,
+        "fb": {
+         "pt": "Isso. Em hertz, os números são enormes, então a frequência domina a distância.",
+         "en": "Right. In hertz the numbers are huge, so frequency dominates the distance."
+        }
+       },
+       {
+        "texto": {
+         "pt": "C: a duração é quase igual.",
+         "en": "C: the duration is almost the same."
+        },
+        "ok": false,
+        "fb": {
+         "pt": "A duração quase não conta: 0,1 s contra 200 Hz de diferença.",
+         "en": "Duration barely counts: 0.1 s versus a 200 Hz difference."
+        }
+       }
+      ]
+     }
+    },
+    {
+     "texto": {
+      "pt": "Agora padronize: divida a duração por 3 s e a frequência por 3000 Hz (os maiores valores possíveis), para as duas medidas ficarem entre 0 e 1.",
+      "en": "Now standardise: divide duration by 3 s and frequency by 3000 Hz (the largest possible values), so both measures range from 0 to 1."
+     },
+     "visual": {
+      "tipo": "tabela",
+      "colunas": [
+       {
+        "pt": "Som",
+        "en": "Sound"
+       },
+       {
+        "pt": "Duração padronizada",
+        "en": "Standardised duration"
+       },
+       {
+        "pt": "Frequência padronizada",
+        "en": "Standardised frequency"
+       }
+      ],
+      "linhas": [
+       [
+        "A",
+        "0.33",
+        "0.33"
+       ],
+       [
+        "B",
+        "0.93",
+        "0.34"
+       ],
+       [
+        "C",
+        "0.37",
+        "0.40"
+       ]
+      ]
+     },
+     "atividade": {
+      "modo": "escolha",
+      "pergunta": {
+       "pt": "Depois de padronizar, qual fica mais perto de A?",
+       "en": "After standardising, which is closest to A?"
+      },
+      "opcoes": [
+       {
+        "texto": {
+         "pt": "C: as duas medidas passam a pesar, e C difere pouco nas duas.",
+         "en": "C: both measures now count, and C differs little in both."
+        },
+        "ok": true,
+        "fb": {
+         "pt": "Exato. A resposta mudou só porque mudamos a escala: agrupar sem padronizar é deixar uma unidade decidir sozinha.",
+         "en": "Exactly. The answer changed only because we changed the scale: clustering without standardising lets one unit decide alone."
+        }
+       },
+       {
+        "texto": {
+         "pt": "B, como antes.",
+         "en": "B, as before."
+        },
+        "ok": false,
+        "fb": {
+         "pt": "Agora a diferença de duração de B (0,60) pesa bem mais que as de C (0,03 e 0,07).",
+         "en": "Now B's duration difference (0.60) weighs much more than C's (0.03 and 0.07)."
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Em qual medida os números são muito maiores? Ela pesa mais na distância?",
+     "en": "In which measure are the numbers much bigger? Does it weigh more in the distance?"
+    },
+    {
+     "pt": "Sem padronizar: 10 Hz contra 200 Hz decide tudo. Padronizado: compare 0,60 com 0,03 e 0,07.",
+     "en": "Unstandardised: 10 Hz vs 200 Hz decides everything. Standardised: compare 0.60 with 0.03 and 0.07."
+    },
+    {
+     "pt": "Sem padronizar: B. Padronizado: C.",
+     "en": "Unstandardised: B. Standardised: C."
+    }
+   ]
+  },
+  {
+   "id": "k",
+   "titulo": {
+    "pt": "Quantos grupos?",
+    "en": "How many groups?"
+   },
+   "instrucao": {
+    "pt": "O k-means divide os sons em k grupos. Mova o controle e veja quanto a soma das distâncias cai a cada grupo a mais.",
+    "en": "k-means splits the sounds into k groups. Move the control and see how much the sum of distances drops with each extra group."
+   },
+   "atividade": {
+    "modo": "controle",
+    "rotulo": {
+     "pt": "Número de grupos",
+     "en": "Number of groups"
+    },
+    "inicial": 0,
+    "minVisitas": 4,
+    "botao": {
+     "pt": "Usar este k",
+     "en": "Use this k"
+    },
+    "estados": [
+     {
+      "valor": "k = 1",
+      "leitura": {
+       "pt": "k = 1: soma das distâncias aos centros = 120 · sons por grupo: 300",
+       "en": "k = 1: sum of distances to centres = 120 · sounds per group: 300"
+      },
+      "visual": {
+       "tipo": "barras",
+       "categorias": [
+        "k = 1"
+       ],
+       "rotuloX": {
+        "pt": "Número de grupos",
+        "en": "Number of groups"
+       },
+       "rotuloY": {
+        "pt": "Soma das distâncias",
+        "en": "Sum of distances"
+       },
+       "series": [
+        {
+         "nome": {
+          "pt": "Soma das distâncias",
+          "en": "Sum of distances"
+         },
+         "valores": [
+          120
+         ]
+        }
+       ],
+       "max": 135
+      },
+      "alvo": false,
+      "fb": {
+       "pt": "Um grupo só não separa nada: a soma das distâncias ainda é enorme.",
+       "en": "A single group separates nothing: the sum of distances is still huge."
+      }
+     },
+     {
+      "valor": "k = 2",
+      "leitura": {
+       "pt": "k = 2: soma das distâncias aos centros = 52 · sons por grupo: 180, 120",
+       "en": "k = 2: sum of distances to centres = 52 · sounds per group: 180, 120"
+      },
+      "visual": {
+       "tipo": "barras",
+       "categorias": [
+        "k = 1",
+        "k = 2"
+       ],
+       "rotuloX": {
+        "pt": "Número de grupos",
+        "en": "Number of groups"
+       },
+       "rotuloY": {
+        "pt": "Soma das distâncias",
+        "en": "Sum of distances"
+       },
+       "series": [
+        {
+         "nome": {
+          "pt": "Soma das distâncias",
+          "en": "Sum of distances"
+         },
+         "valores": [
+          120,
+          52
+         ]
+        }
+       ],
+       "max": 135
+      },
+      "alvo": false,
+      "fb": {
+       "pt": "Melhorou muito, mas de 2 para 3 a queda ainda é grande.",
+       "en": "Much better, but from 2 to 3 the drop is still large."
+      }
+     },
+     {
+      "valor": "k = 3",
+      "leitura": {
+       "pt": "k = 3: soma das distâncias aos centros = 18 · sons por grupo: 120, 100, 80",
+       "en": "k = 3: sum of distances to centres = 18 · sounds per group: 120, 100, 80"
+      },
+      "visual": {
+       "tipo": "barras",
+       "categorias": [
+        "k = 1",
+        "k = 2",
+        "k = 3"
+       ],
+       "rotuloX": {
+        "pt": "Número de grupos",
+        "en": "Number of groups"
+       },
+       "rotuloY": {
+        "pt": "Soma das distâncias",
+        "en": "Sum of distances"
+       },
+       "series": [
+        {
+         "nome": {
+          "pt": "Soma das distâncias",
+          "en": "Sum of distances"
+         },
+         "valores": [
+          120,
+          52,
+          18
+         ]
+        }
+       ],
+       "max": 135
+      },
+      "alvo": true,
+      "fb": {
+       "pt": "Isso: depois de k = 3 a queda fica pequena (18 → 15 → 13). É o \"cotovelo\": grupos a mais quase não explicam nada novo.",
+       "en": "Yes: after k = 3 the drop is small (18 → 15 → 13). That's the \"elbow\": extra groups explain almost nothing new."
+      }
+     },
+     {
+      "valor": "k = 4",
+      "leitura": {
+       "pt": "k = 4: soma das distâncias aos centros = 15 · sons por grupo: 120, 100, 45, 35",
+       "en": "k = 4: sum of distances to centres = 15 · sounds per group: 120, 100, 45, 35"
+      },
+      "visual": {
+       "tipo": "barras",
+       "categorias": [
+        "k = 1",
+        "k = 2",
+        "k = 3",
+        "k = 4"
+       ],
+       "rotuloX": {
+        "pt": "Número de grupos",
+        "en": "Number of groups"
+       },
+       "rotuloY": {
+        "pt": "Soma das distâncias",
+        "en": "Sum of distances"
+       },
+       "series": [
+        {
+         "nome": {
+          "pt": "Soma das distâncias",
+          "en": "Sum of distances"
+         },
+         "valores": [
+          120,
+          52,
+          18,
+          15
+         ]
+        }
+       ],
+       "max": 135
+      },
+      "alvo": false,
+      "fb": {
+       "pt": "Caiu só 3: o novo grupo parece só dividir um grupo que já existia.",
+       "en": "It only dropped 3: the new group seems to just split an existing one."
+      }
+     },
+     {
+      "valor": "k = 5",
+      "leitura": {
+       "pt": "k = 5: soma das distâncias aos centros = 13 · sons por grupo: 120, 60, 40, 45, 35",
+       "en": "k = 5: sum of distances to centres = 13 · sounds per group: 120, 60, 40, 45, 35"
+      },
+      "visual": {
+       "tipo": "barras",
+       "categorias": [
+        "k = 1",
+        "k = 2",
+        "k = 3",
+        "k = 4",
+        "k = 5"
+       ],
+       "rotuloX": {
+        "pt": "Número de grupos",
+        "en": "Number of groups"
+       },
+       "rotuloY": {
+        "pt": "Soma das distâncias",
+        "en": "Sum of distances"
+       },
+       "series": [
+        {
+         "nome": {
+          "pt": "Soma das distâncias",
+          "en": "Sum of distances"
+         },
+         "valores": [
+          120,
+          52,
+          18,
+          15,
+          13
+         ]
+        }
+       ],
+       "max": 135
+      },
+      "alvo": false,
+      "fb": {
+       "pt": "Ganhos cada vez menores com grupos cada vez menores.",
+       "en": "Ever smaller gains with ever smaller groups."
+      }
+     },
+     {
+      "valor": "k = 6",
+      "leitura": {
+       "pt": "k = 6: soma das distâncias aos centros = 12 · sons por grupo: 70, 50, 60, 40, 45, 35",
+       "en": "k = 6: sum of distances to centres = 12 · sounds per group: 70, 50, 60, 40, 45, 35"
+      },
+      "visual": {
+       "tipo": "barras",
+       "categorias": [
+        "k = 1",
+        "k = 2",
+        "k = 3",
+        "k = 4",
+        "k = 5",
+        "k = 6"
+       ],
+       "rotuloX": {
+        "pt": "Número de grupos",
+        "en": "Number of groups"
+       },
+       "rotuloY": {
+        "pt": "Soma das distâncias",
+        "en": "Sum of distances"
+       },
+       "series": [
+        {
+         "nome": {
+          "pt": "Soma das distâncias",
+          "en": "Sum of distances"
+         },
+         "valores": [
+          120,
+          52,
+          18,
+          15,
+          13,
+          12
+         ]
+        }
+       ],
+       "max": 135
+      },
+      "alvo": false,
+      "fb": {
+       "pt": "Com muitos grupos, a soma cai sempre, até cada som virar um grupo. Isso não quer dizer estrutura real.",
+       "en": "With many groups the sum always drops, until each sound is its own group. That doesn't mean real structure."
+      }
+     }
+    ],
+    "fbErro": {
+     "pt": "Procure o ponto a partir do qual grupos a mais quase não reduzem a soma.",
+     "en": "Look for the point after which extra groups barely reduce the sum."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Quanto a soma cai de k = 1 para 2? E de 2 para 3? E de 3 para 4?",
+     "en": "How much does the sum drop from k = 1 to 2? From 2 to 3? From 3 to 4?"
+    },
+    {
+     "pt": "Quedas: 68, 34, 3, 2, 1. Onde a queda fica pequena de repente?",
+     "en": "Drops: 68, 34, 3, 2, 1. Where does the drop suddenly become small?"
+    },
+    {
+     "pt": "k = 3: o cotovelo.",
+     "en": "k = 3: the elbow."
+    }
+   ]
+  },
+  {
+   "id": "limites",
+   "titulo": {
+    "pt": "O que um grupo significa",
+    "en": "What a group means"
+   },
+   "instrucao": {
+    "pt": "Lumen já batizou os três grupos: \"baleias\", \"golfinhos\" e \"navios\".",
+    "en": "Lumen has already named the three groups: \"whales\", \"dolphins\" and \"ships\"."
+   },
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "O que dá para afirmar?",
+     "en": "What can we claim?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Os sons formam três grupos parecidos entre si; para dar nomes, é preciso ouvir exemplos de cada grupo e confirmar com especialistas.",
+       "en": "The sounds form three internally similar groups; naming them requires listening to examples from each and confirming with experts."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O agrupamento acha semelhança, não significado. Os nomes de Lumen são hipóteses.",
+       "en": "Right. Clustering finds similarity, not meaning. Lumen's names are hypotheses."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Há três espécies na área: baleias, golfinhos e navios.",
+       "en": "There are three species in the area: whales, dolphins and ships."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O algoritmo não sabe o que é baleia. E navio nem é espécie.",
+       "en": "The algorithm doesn't know what a whale is. And a ship isn't even a species."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os grupos não servem para nada, porque não têm rótulo.",
+       "en": "The groups are useless, because they have no labels."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Servem muito para organizar a investigação: indicam onde ouvir primeiro.",
+       "en": "They're very useful for organising the investigation: they show where to listen first."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O algoritmo usou alguma informação sobre espécies?",
+     "en": "Did the algorithm use any information about species?"
+    },
+    {
+     "pt": "Ele só mediu semelhança de duração e frequência. Os nomes vieram de onde?",
+     "en": "It only measured similarity of duration and frequency. Where did the names come from?"
+    },
+    {
+     "pt": "Afirme três grupos de sons semelhantes; os nomes precisam de verificação.",
+     "en": "Claim three groups of similar sounds; the names need verification."
+    }
+   ]
+  }
+ ],
+ "transferencia": {
+  "id": "estacoes",
+  "titulo": {
+   "pt": "Agrupar estações",
+   "en": "Grouping stations"
+  },
+  "fala": {
+   "quem": "lumen",
+   "texto": {
+    "pt": "Vou agrupar as estações por profundidade (0 a 4000 m) e temperatura (2 a 25 °C). Começo já!",
+    "en": "I'll group the stations by depth (0 to 4000 m) and temperature (2 to 25 °C). Starting now!"
+   }
+  },
+  "instrucao": {
+   "pt": "Escolha o que fazer antes de rodar o agrupamento.",
+   "en": "Choose what to do before running the clustering."
+  },
+  "atividade": {
+   "modo": "escolha",
+   "pergunta": {
+    "pt": "O que fazer primeiro?",
+    "en": "What should be done first?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Padronizar as duas medidas, senão a profundidade (em milhares) decide tudo e a temperatura quase não conta.",
+      "en": "Standardise both measures, otherwise depth (in thousands) decides everything and temperature barely counts."
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a mesma armadilha dos sons, com outras unidades.",
+      "en": "Yes: the same trap as the sounds, with other units."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Converter a profundidade para quilômetros e manter a temperatura como está.",
+      "en": "Convert depth to kilometres and keep temperature as is."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aí inverte: 0 a 4 km contra 2 a 25 °C, e a temperatura passa a dominar. Escolher a unidade não é padronizar.",
+      "en": "Then it flips: 0–4 km versus 2–25 °C, and temperature dominates. Picking a unit isn't standardising."
+     },
+     "parcial": true
+    },
+    {
+     "texto": {
+      "pt": "Nada: o algoritmo cuida disso.",
+      "en": "Nothing: the algorithm takes care of it."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O k-means usa as distâncias exatamente como os números chegam.",
+      "en": "k-means uses distances exactly as the numbers arrive."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Qual medida tem números muito maiores?",
+    "en": "Which measure has much bigger numbers?"
+   },
+   {
+    "pt": "0–4000 contra 2–25. Na distância, quem pesa mais?",
+    "en": "0–4000 versus 2–25. In the distance, which weighs more?"
+   },
+   {
+    "pt": "Padronizar as duas antes de agrupar.",
+    "en": "Standardise both before clustering."
+   }
+  ]
+ },
+ "caderno": {
+  "pergunta": {
+   "pt": "O que você leva desta descoberta?",
+   "en": "What do you take from this discovery?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Padronizar antes de medir distâncias, escolher k pelo cotovelo e tratar os grupos como hipóteses a verificar.",
+     "en": "Standardise before measuring distances, choose k by the elbow and treat groups as hypotheses to verify."
+    },
+    "ok": true,
+    "fb": {
+     "pt": "É assim que um agrupamento vira ponto de partida, não conclusão.",
+     "en": "That's how clustering becomes a starting point, not a conclusion."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Usar o maior k possível, porque a soma das distâncias cai sempre.",
+     "en": "Use the largest possible k, because the sum of distances always falls."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Com k = 300 a soma é 0 e nada foi descoberto.",
+     "en": "With k = 300 the sum is 0 and nothing was discovered."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Confiar nos nomes que o modelo der aos grupos.",
+     "en": "Trust the names the model gives the groups."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "O modelo não dá nomes: quem nomeou foi Lumen, sem ouvir os sons.",
+     "en": "The model gives no names: Lumen named them without listening."
+    }
+   }
+  ],
+  "limites": {
+   "pt": "O k-means procura grupos redondos e de tamanho parecido; estruturas alongadas ou aninhadas podem escapar.",
+   "en": "k-means looks for round groups of similar size; elongated or nested structures may slip through."
+  }
+ },
+ "fecho": {
+  "quem": "ada",
+  "texto": {
+   "pt": "Três grupos registrados como hipóteses, com dez exemplos de cada para os biólogos ouvirem. Ótimo ponto de partida.",
+   "en": "Three groups logged as hypotheses, with ten examples of each for the biologists to hear. A great starting point."
+  }
+ }
+}

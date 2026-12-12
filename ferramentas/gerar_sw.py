@@ -4,7 +4,7 @@ import hashlib, json, pathlib, re
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 PADROES = ["index.html", "manifest.webmanifest", "css/*.css", "js/*.js", "js/missoes/*.js",
-           "conteudo/*.json", "conteudo/missoes/*.json", "img/*.svg", "img/icone-192.png"]
+           "conteudo/*.json", "conteudo/missoes/*.json", "img/*.svg", "img/icone-192.png", "fontes/*.woff2"]
 
 def arquivos():
     lista = []
