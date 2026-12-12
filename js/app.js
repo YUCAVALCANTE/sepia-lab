@@ -60,6 +60,7 @@ function topo(ativa) {
   const link = (rota, nome, icone) => h('a', { href: `#/${rota}`, class: 'nav-link', 'aria-current': ativa === rota ? 'page' : null }, ic(icone), h('span', {}, nome));
   return h('header', { class: 'topo' },
     h('div', { class: 'topo-in' },
+      h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': t('voltarCF') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
       h('a', { class: 'marca', href: '#/mapa', 'aria-label': 'Sepia.lab' },
         h('img', { src: 'img/icone.svg', alt: '', width: 40, height: 40 }),
         h('span', {}, 'Sepia', h('b', {}, '.lab'))),
@@ -111,6 +112,7 @@ function telaAbertura() {
   limpar(app).append(h('main', { id: 'conteudo', class: 'abertura', tabindex: '-1' },
     h('div', { class: 'abertura-arte' }, h('img', { src: calmo() ? 'img/nereida-parada.svg' : 'img/nereida.svg', alt: L('O observatório submarino Nereida, com a sépia Sepia entre anéis de sonar e a sonda Echo iluminando leituras no fundo do mar.', 'The Nereida undersea observatory, with Sepia the cuttlefish among sonar rings and the Echo probe lighting up readings on the seabed.') })),
     h('div', { class: 'abertura-texto' },
+      h('a', { class: 'voltar-cf abertura-voltar', href: '/code-fauna/', 'aria-label': t('voltarCF') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { 'aria-hidden': 'true' }, ' Code Fauna')),
       h('div', { class: 'idioma claro', role: 'group', 'aria-label': t('idioma') },
         ['pt', 'en'].map(l => h('button', { 'aria-pressed': String(getLang() === l), onclick: () => trocarLang(l) }, l === 'pt' ? 'Português' : 'English'))),
       h('p', { class: 'kicker' }, t('welKicker')),
