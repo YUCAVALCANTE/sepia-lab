@@ -1,0 +1,91 @@
+{
+  "id": "alarme",
+  "mundo": 3,
+  "tipo": "alarme",
+  "titulo": { "pt": "O alarme que não dispara", "en": "The alarm that won't fire" },
+  "resumo": { "pt": "Uma regra quase certa deixou a Echo no fundo com 20% de bateria. Encontre o caso-limite e corrija.", "en": "An almost-right rule left Echo on the seabed at 20% battery. Find the edge case and fix it." },
+  "duracao": 7,
+  "conceitos": ["condicao", "limite", "e-ou"],
+  "abertura": [
+    { "quem": "marea", "texto": { "pt": "O protocolo é claro: a Echo deve voltar quando a bateria estiver em 20% ou menos, em qualquer profundidade. Ontem ela ficou lá embaixo com exatamente 20%.", "en": "The protocol is clear: Echo must return when the battery is at 20% or less, at any depth. Yesterday it stayed down there at exactly 20%." } },
+    { "quem": "sepia", "texto": { "pt": "Antes de mexer na regra, vamos ver o que ela faz de verdade. O que você espera observar em cada caso?", "en": "Before touching the rule, let's see what it actually does. What do you expect to see in each case?" } }
+  ],
+  "pergunta": { "pt": "Por que o alarme não dispara, e qual regra cumpre o protocolo em todos os casos?", "en": "Why doesn't the alarm fire, and which rule meets the protocol in every case?" },
+  "variaveis": {
+    "bateria": { "nome": { "pt": "bateria", "en": "battery" }, "unidade": "%" },
+    "profundidade": { "nome": { "pt": "profundidade", "en": "depth" }, "unidade": "m" },
+    "temperatura": { "nome": { "pt": "temperatura da água", "en": "water temperature" }, "unidade": "°C" }
+  },
+  "etapas": [
+    {
+      "id": "prever",
+      "titulo": { "pt": "O que a regra faz?", "en": "What does the rule do?" },
+      "instrucao": { "pt": "Esta é a regra atual da Echo. Para cada leitura, preveja: a regra manda voltar? Depois teste.", "en": "This is Echo's current rule. For each reading, predict: does the rule say return? Then test." },
+      "regraAtual": { "conds": [{ "v": "bateria", "op": "<", "n": 20 }], "junta": "ou" },
+      "casos": [
+        { "bateria": 19, "profundidade": 40, "temperatura": 12 },
+        { "bateria": 20, "profundidade": 120, "temperatura": 11 },
+        { "bateria": 21, "profundidade": 80, "temperatura": 12 },
+        { "bateria": 15, "profundidade": 200, "temperatura": 9 }
+      ],
+      "pistas": [
+        { "pt": "Leia a regra como a Echo leria: compare cada número de bateria com 20, usando exatamente o sinal que está escrito.", "en": "Read the rule the way Echo would: compare each battery number with 20, using exactly the sign written there." },
+        { "pt": "\"<\" quer dizer \"menor que\". 20 é menor que 20?", "en": "\"<\" means \"less than\". Is 20 less than 20?" },
+        { "pt": "Com \"bateria < 20\": 19 volta, 20 não volta, 21 não volta, 15 volta. A profundidade não entra na regra.", "en": "With \"battery < 20\": 19 returns, 20 does not, 21 does not, 15 returns. Depth isn't part of the rule." }
+      ]
+    },
+    {
+      "id": "corrigir",
+      "titulo": { "pt": "Corrigir a regra", "en": "Fix the rule" },
+      "instrucao": { "pt": "Monte uma regra que cumpra o protocolo. O rastreador de condições testa cada leitura; acrescente seus próprios casos para testar os limites.", "en": "Build a rule that meets the protocol. The condition tracker tests each reading; add your own cases to probe the boundaries." },
+      "referencia": { "conds": [{ "v": "bateria", "op": "<=", "n": 20 }], "junta": "ou" },
+      "faixas": { "bateria": [0, 100, 0.5], "profundidade": [0, 300, 50] },
+      "casos": [
+        { "bateria": 19, "profundidade": 40, "temperatura": 12 },
+        { "bateria": 20, "profundidade": 120, "temperatura": 11 },
+        { "bateria": 21, "profundidade": 80, "temperatura": 12 },
+        { "bateria": 20, "profundidade": 10, "temperatura": 14 },
+        { "bateria": 60, "profundidade": 250, "temperatura": 8 }
+      ],
+      "pistas": [
+        { "pt": "O protocolo diz \"20% ou menos\". Qual sinal inclui o próprio 20?", "en": "The protocol says \"20% or less\". Which sign includes 20 itself?" },
+        { "pt": "Teste o vizinho de cima e o de baixo do limite. A bateria também pode marcar valores como 20,5%.", "en": "Test the neighbours just above and below the limit. The battery can also read values like 20.5%." },
+        { "pt": "A regra certa é: bateria ≤ 20. \"bateria < 21\" parece igual, mas manda voltar com 20,5%.", "en": "The right rule is: battery ≤ 20. \"battery < 21\" looks the same, but returns at 20.5%." }
+      ],
+      "demonstracao": { "conds": [{ "v": "bateria", "op": "<=", "n": 20 }], "junta": "ou" }
+    }
+  ],
+  "transferencia": {
+    "id": "duas-condicoes",
+    "titulo": { "pt": "Protocolo novo", "en": "New protocol" },
+    "fala": { "quem": "marea", "texto": { "pt": "Atualizei o protocolo: a Echo também deve voltar se a temperatura da água passar de 30 °C, porque os sensores superaquecem. Qualquer um dos dois motivos basta.", "en": "I've updated the protocol: Echo must also return if the water temperature goes above 30 °C, because the sensors overheat. Either reason is enough." } },
+    "instrucao": { "pt": "Monte uma regra com duas condições que cumpra o protocolo novo. Crie casos para testar cada limite e as combinações.", "en": "Build a two-condition rule that meets the new protocol. Create cases to test each boundary and the combinations." },
+    "referencia": { "conds": [{ "v": "bateria", "op": "<=", "n": 20 }, { "v": "temperatura", "op": ">", "n": 30 }], "junta": "ou" },
+    "faixas": { "bateria": [0, 100, 0.5], "temperatura": [0, 40, 0.5] },
+    "casos": [
+      { "bateria": 50, "profundidade": 60, "temperatura": 31 },
+      { "bateria": 50, "profundidade": 60, "temperatura": 30 },
+      { "bateria": 20, "profundidade": 90, "temperatura": 12 },
+      { "bateria": 80, "profundidade": 40, "temperatura": 18 }
+    ],
+    "pistas": [
+      { "pt": "São dois motivos, e qualquer um basta. Isso é E ou OU?", "en": "There are two reasons, and either is enough. Is that AND or OR?" },
+      { "pt": "\"Passar de 30\" não inclui o 30. Teste 30 e 30,5.", "en": "\"Above 30\" doesn't include 30. Test 30 and 30.5." },
+      { "pt": "A regra certa é: bateria ≤ 20 OU temperatura > 30.", "en": "The right rule is: battery ≤ 20 OR temperature > 30." }
+    ],
+    "demonstracao": { "conds": [{ "v": "bateria", "op": "<=", "n": 20 }, { "v": "temperatura", "op": ">", "n": 30 }], "junta": "ou" }
+  },
+  "caderno": {
+    "pergunta": { "pt": "Por que o alarme original não disparava com 20%?", "en": "Why didn't the original alarm fire at 20%?" },
+    "opcoes": [
+      { "texto": { "pt": "\"<\" exclui o próprio limite; o protocolo pedia \"≤\".", "en": "\"<\" excludes the limit itself; the protocol asked for \"≤\"." }, "ok": true,
+        "fb": { "pt": "Exato. Erros assim moram nos casos-limite, por isso vale testar o limite e os vizinhos dele.", "en": "Exactly. Errors like this live in edge cases, which is why you test the limit and its neighbours." } },
+      { "texto": { "pt": "A profundidade estava interferindo na regra.", "en": "Depth was interfering with the rule." }, "ok": false,
+        "fb": { "pt": "A profundidade nem aparece na regra. Os casos com 20% falharam em profundidades diferentes.", "en": "Depth doesn't even appear in the rule. The 20% cases failed at different depths." } },
+      { "texto": { "pt": "O sensor de bateria estava com defeito.", "en": "The battery sensor was faulty." }, "ok": false,
+        "fb": { "pt": "O sensor leu 20% certinho. Quem errou foi a comparação.", "en": "The sensor read 20% correctly. The comparison was what went wrong." } }
+    ],
+    "limites": { "pt": "A regra foi testada com leituras simuladas, de meio em meio ponto. Um sensor real pode ter ruído perto do limite.", "en": "The rule was tested with simulated readings, in half-point steps. A real sensor may be noisy near the limit." }
+  },
+  "fecho": { "quem": "sepia", "texto": { "pt": "Agora a Echo volta na hora certa. Repare: você não decorou um sinal, você testou a fronteira.", "en": "Now Echo comes back at the right time. Notice: you didn't memorise a sign, you tested the boundary." } }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "prologo-echo",
+  "mundo": 1,
+  "tipo": "rota",
+  "titulo": { "pt": "Acordar a Echo", "en": "Wake up Echo" },
+  "resumo": { "pt": "Programe o primeiro mergulho da sonda e descubra por que uma regra geral vale mais que uma lista de passos.", "en": "Programme the probe's first dive and find out why a general rule beats a list of steps." },
+  "duracao": 6,
+  "conceitos": ["algoritmo", "generalizar"],
+  "abertura": [
+    { "quem": "sepia", "texto": { "pt": "Bem-vindo ao Observatório Nereida! Os sensores continuam mandando sinais, mas nós esquecemos como interpretá-los. Vamos recuperar isso juntos, uma pergunta de cada vez.", "en": "Welcome to the Nereida Observatory! The sensors still send signals, but we have forgotten how to read them. Let's get that back together, one question at a time." } },
+    { "quem": "echo", "texto": { "pt": "SONDA ECHO. ENERGIA OK. AGUARDANDO INSTRUÇÕES PRECISAS.", "en": "ECHO PROBE. POWER OK. AWAITING PRECISE INSTRUCTIONS." } },
+    { "quem": "sepia", "texto": { "pt": "A Echo faz exatamente o que mandamos. Nem mais, nem menos. O que você acha que acontece se esquecermos um passo?", "en": "Echo does exactly what we tell it. No more, no less. What do you think happens if we forget a step?" } }
+  ],
+  "pergunta": { "pt": "Como mandar a Echo medir a profundidade de todos os pontos e voltar em segurança?", "en": "How do we get Echo to measure the depth at every point and come back safely?" },
+  "cartoes": {
+    "ir": { "pt": "Ir ao ponto {n}", "en": "Go to point {n}" },
+    "registrar": { "pt": "Registrar profundidade", "en": "Record depth" },
+    "voltar": { "pt": "Voltar à base", "en": "Return to base" },
+    "para_cada": { "pt": "Para cada ponto da rota, faça:", "en": "For each point on the route, do:" },
+    "ir_atual": { "pt": "Ir ao ponto da vez", "en": "Go to the current point" },
+    "fim": { "pt": "Fim do repetir", "en": "End repeat" }
+  },
+  "etapas": [
+    {
+      "id": "sequencia",
+      "titulo": { "pt": "Primeiro mergulho", "en": "First dive" },
+      "instrucao": { "pt": "Monte o programa com os cartões: a Echo precisa registrar a profundidade nos 4 pontos e terminar na base. Antes de rodar, preveja onde ela vai terminar.", "en": "Build the programme with the cards: Echo must record the depth at all 4 points and finish at base. Before running it, predict where it will end up." },
+      "rota": [
+        { "id": 1, "x": 170, "y": 170, "prof": 42 },
+        { "id": 2, "x": 300, "y": 110, "prof": 65 },
+        { "id": 3, "x": 420, "y": 205, "prof": 88 },
+        { "id": 4, "x": 530, "y": 130, "prof": 51 }
+      ],
+      "paleta": ["ir", "registrar", "voltar"],
+      "pistas": [
+        { "pt": "O que a Echo precisa fazer em cada ponto, e o que precisa fazer no final?", "en": "What does Echo need to do at each point, and what at the end?" },
+        { "pt": "Um ponto só conta se a Echo estiver nele quando registrar. Comece assim: Ir ao ponto 1, Registrar profundidade, Ir ao ponto 2…", "en": "A point only counts if Echo is there when it records. Start like this: Go to point 1, Record depth, Go to point 2…" },
+        { "pt": "Um programa que funciona: Ir ao ponto 1, Registrar, Ir ao ponto 2, Registrar, Ir ao ponto 3, Registrar, Ir ao ponto 4, Registrar, Voltar à base.", "en": "A programme that works: Go to point 1, Record, Go to point 2, Record, Go to point 3, Record, Go to point 4, Record, Return to base." }
+      ],
+      "demonstracao": [{"op":"ir","ponto":1},{"op":"registrar"},{"op":"ir","ponto":2},{"op":"registrar"},{"op":"ir","ponto":3},{"op":"registrar"},{"op":"ir","ponto":4},{"op":"registrar"},{"op":"voltar"}]
+    }
+  ],
+  "transferencia": {
+    "id": "geral",
+    "titulo": { "pt": "Rota nova", "en": "New route" },
+    "fala": { "quem": "marea", "texto": { "pt": "Amanhã a rota terá 6 pontos, e na semana que vem, quem sabe? Não quero reescrever o programa a cada mergulho. Ele funciona para qualquer rota?", "en": "Tomorrow the route will have 6 points, and next week, who knows? I don't want to rewrite the programme for every dive. Does it work for any route?" } },
+    "instrucao": { "pt": "Seu programa continua aqui. Agora a rota tem 6 pontos, e depois de rodar a Echo vai testá-lo também em rotas que você não viu. Use o cartão de repetição para criar uma regra geral.", "en": "Your programme is still here. Now the route has 6 points, and after running it Echo will also test it on routes you haven't seen. Use the repeat card to create a general rule." },
+    "rota": [
+      { "id": 1, "x": 130, "y": 190, "prof": 38 },
+      { "id": 2, "x": 210, "y": 110, "prof": 57 },
+      { "id": 3, "x": 300, "y": 200, "prof": 74 },
+      { "id": 4, "x": 380, "y": 115, "prof": 92 },
+      { "id": 5, "x": 465, "y": 210, "prof": 66 },
+      { "id": 6, "x": 545, "y": 120, "prof": 45 }
+    ],
+    "rotasOcultas": [
+      [{ "id": 1, "x": 0, "y": 0, "prof": 30 }, { "id": 2, "x": 0, "y": 0, "prof": 31 }, { "id": 3, "x": 0, "y": 0, "prof": 32 }],
+      [{ "id": 1, "x": 0, "y": 0, "prof": 30 }, { "id": 2, "x": 0, "y": 0, "prof": 31 }, { "id": 3, "x": 0, "y": 0, "prof": 32 }, { "id": 4, "x": 0, "y": 0, "prof": 33 }, { "id": 5, "x": 0, "y": 0, "prof": 34 }, { "id": 6, "x": 0, "y": 0, "prof": 35 }, { "id": 7, "x": 0, "y": 0, "prof": 36 }, { "id": 8, "x": 0, "y": 0, "prof": 37 }]
+    ],
+    "paleta": ["ir", "registrar", "voltar", "para_cada", "ir_atual", "fim"],
+    "pistas": [
+      { "pt": "O que se repete em todos os pontos? Escreva isso uma vez só.", "en": "What repeats at every point? Write it only once." },
+      { "pt": "Dentro do bloco \"Para cada ponto\", use \"Ir ao ponto da vez\": ele vale 1 na primeira volta, 2 na segunda, e assim por diante.", "en": "Inside the \"For each point\" block, use \"Go to the current point\": it means 1 on the first pass, 2 on the second, and so on." },
+      { "pt": "Uma regra geral: Para cada ponto da rota, faça: Ir ao ponto da vez, Registrar profundidade, Fim do repetir, Voltar à base.", "en": "A general rule: For each point on the route, do: Go to the current point, Record depth, End repeat, Return to base." }
+    ],
+    "demonstracao": [{"op":"para_cada"},{"op":"ir_atual"},{"op":"registrar"},{"op":"fim"},{"op":"voltar"}]
+  },
+  "caderno": {
+    "pergunta": { "pt": "Por que a primeira versão do programa não serviu para a rota nova?", "en": "Why didn't the first version of the programme work for the new route?" },
+    "opcoes": [
+      { "texto": { "pt": "Ela listava pontos específicos; a regra com repetição descreve o que fazer em qualquer ponto.", "en": "It listed specific points; the rule with a repeat describes what to do at any point." }, "ok": true,
+        "fb": { "pt": "Isso. Uma solução que só funciona para a rota exibida não basta: a mesma regra precisa funcionar com pontos novos.", "en": "Right. A solution that only works for the route shown isn't enough: the same rule must work with new points." } },
+      { "texto": { "pt": "A Echo ficou sem energia nos pontos 5 e 6.", "en": "Echo ran out of power at points 5 and 6." }, "ok": false,
+        "fb": { "pt": "A energia estava ok. Volte ao registro de ações: o programa nem mandou a Echo aos pontos 5 e 6.", "en": "Power was fine. Look back at the action log: the programme never sent Echo to points 5 and 6." } },
+      { "texto": { "pt": "Programas mais longos sempre falham.", "en": "Longer programmes always fail." }, "ok": false,
+        "fb": { "pt": "O tamanho não é o problema: um programa longo e correto funciona. O problema é depender de quantos pontos a rota tem.", "en": "Length isn't the problem: a long, correct programme works. The problem is depending on how many points the route has." } }
+    ],
+    "limites": { "pt": "Testamos a regra em 4 rotas. Isso dá confiança, mas não prova que funcione em todas: e se uma rota tiver zero pontos?", "en": "We tested the rule on 4 routes. That builds confidence, but doesn't prove it works on all of them: what if a route has zero points?" }
+  },
+  "fecho": { "quem": "sepia", "texto": { "pt": "A Echo acordou! E os registros que ela trouxe já são dados: um algoritmo pode gerar dados, e a qualidade deles depende de como foram coletados.", "en": "Echo is awake! And the records it brought back are already data: an algorithm can generate data, and its quality depends on how it was collected." } }
+}

@@ -1,0 +1,151 @@
+{
+  "id": "lumen-causa",
+  "mundo": 10,
+  "tipo": "lumen",
+  "titulo": { "pt": "Previsão ou invenção", "en": "Prediction or invention" },
+  "resumo": { "pt": "Lumen escreveu uma conclusão fluente e segura demais. Separe o que os dados mostram do que foi inventado.", "en": "Lumen wrote a fluent, overconfident conclusion. Separate what the data shows from what was made up." },
+  "duracao": 8,
+  "conceitos": ["associacao", "causalidade", "confundimento", "reversa", "fluencia"],
+  "simulado": true,
+  "abertura": [
+    { "quem": "lumen", "texto": { "pt": "Analisei os registros da estação N-03. Conclusão: o aumento da temperatura causou a queda de oxigênio em toda a região, com certeza.", "en": "I analysed the records from station N-03. Conclusion: the rise in temperature caused the drop in oxygen across the whole region, certainly." } },
+    { "quem": "sepia", "texto": { "pt": "O gráfico parece convincente. Que outra explicação poderia produzir esse mesmo padrão?", "en": "The chart looks convincing. What other explanation could produce this same pattern?" } }
+  ],
+  "pergunta": { "pt": "O que os dados sustentam, e como reescrever a conclusão de Lumen de forma proporcional à evidência?", "en": "What does the data support, and how do we rewrite Lumen's conclusion in proportion to the evidence?" },
+  "serie": {
+    "rotuloX": { "pt": "Temperatura da água (°C)", "en": "Water temperature (°C)" },
+    "rotuloY": { "pt": "Oxigênio dissolvido (mg/L)", "en": "Dissolved oxygen (mg/L)" },
+    "semanas": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "temperatura": [14.1, 14.6, 14.4, 15.3, 15.9, 16.2, 16.8, 17.1, 17.9, 18.2, 18.6, 19.0],
+    "oxigenio": [8.2, 8.0, 8.1, 7.6, 7.5, 7.1, 7.0, 6.8, 6.5, 6.6, 6.2, 6.1],
+    "algas": [12, 14, 13, 19, 22, 27, 31, 34, 41, 43, 47, 52]
+  },
+  "etapas": [
+    {
+      "id": "fragmentos",
+      "titulo": { "pt": "Separar a afirmação", "en": "Break down the claim" },
+      "instrucao": { "pt": "A frase de Lumen foi dividida em partes. Para cada uma, decida: os dados mostram isso, ou é uma afirmação sem evidência?", "en": "Lumen's sentence has been split into parts. For each one, decide: does the data show this, or is it a claim without evidence?" },
+      "fragmentos": [
+        { "texto": { "pt": "a temperatura subiu", "en": "the temperature rose" }, "sustentado": true,
+          "fb": { "pt": "Os registros mostram de 14,1 °C a 19,0 °C em 12 semanas.", "en": "The records show 14.1 °C to 19.0 °C over 12 weeks." } },
+        { "texto": { "pt": "o oxigênio caiu", "en": "oxygen dropped" }, "sustentado": true,
+          "fb": { "pt": "De 8,2 para 6,1 mg/L no mesmo período.", "en": "From 8.2 to 6.1 mg/L over the same period." } },
+        { "texto": { "pt": "a temperatura causou a queda", "en": "temperature caused the drop" }, "sustentado": false,
+          "fb": { "pt": "O gráfico mostra associação: as duas mudaram juntas. Isso não estabelece qual causou o quê, nem se algo causou as duas.", "en": "The chart shows association: both changed together. That doesn't establish what caused what, or whether something caused both." } },
+        { "texto": { "pt": "em toda a região", "en": "across the whole region" }, "sustentado": false,
+          "fb": { "pt": "Os dados vêm de uma única estação, a N-03.", "en": "The data comes from a single station, N-03." } },
+        { "texto": { "pt": "com certeza", "en": "certainly" }, "sustentado": false,
+          "fb": { "pt": "Doze semanas de uma estação não dão certeza. Uma resposta fluente não é evidência de verdade.", "en": "Twelve weeks from one station don't give certainty. A fluent answer isn't evidence of truth." } }
+      ],
+      "pistas": [
+        { "pt": "Para cada parte, pergunte: onde no gráfico ou na tabela eu vejo isso?", "en": "For each part, ask: where in the chart or table do I see this?" },
+        { "pt": "Um gráfico de dispersão mostra se duas medidas variam juntas. Ele mostra por quê? E de quantos lugares são os dados?", "en": "A scatter plot shows whether two measures vary together. Does it show why? And how many places is the data from?" },
+        { "pt": "Sustentados: a temperatura subiu, o oxigênio caiu. Sem evidência: a causa, \"toda a região\" e \"com certeza\".", "en": "Supported: the temperature rose, oxygen dropped. Without evidence: the cause, \"the whole region\" and \"certainly\"." }
+      ]
+    },
+    {
+      "id": "evidencias",
+      "titulo": { "pt": "Pedir evidências", "en": "Ask for evidence" },
+      "instrucao": { "pt": "Ada pode abrir registros do arquivo. Consulte o que achar útil e responda: que outra explicação poderia produzir o mesmo padrão?", "en": "Ada can open records from the archive. Check whatever you find useful and answer: what other explanation could produce the same pattern?" },
+      "arquivo": [
+        { "id": "meta", "titulo": { "pt": "Procedência dos dados", "en": "Data provenance" },
+          "texto": { "pt": "Estação N-03 apenas. 12 leituras semanais, do início ao fim do verão. Sensores calibrados antes da série.", "en": "Station N-03 only. 12 weekly readings, from the start to the end of summer. Sensors calibrated before the series." } },
+        { "id": "algas", "titulo": { "pt": "Índice de floração de algas", "en": "Algal bloom index" },
+          "texto": { "pt": "O índice de algas subiu de 12 para 52 no mesmo período. A decomposição de algas consome oxigênio, e o verão favorece a floração.", "en": "The algae index rose from 12 to 52 over the same period. Decomposing algae consume oxygen, and summer favours blooms." }, "serie": "algas" },
+        { "id": "sal", "titulo": { "pt": "Salinidade", "en": "Salinity" },
+          "texto": { "pt": "Praticamente constante: entre 35,0 e 35,2 g/kg.", "en": "Practically constant: between 35.0 and 35.2 g/kg." } },
+        { "id": "outras", "titulo": { "pt": "Outras estações", "en": "Other stations" },
+          "texto": { "pt": "As estações N-01, N-02 e N-04 ainda não foram analisadas.", "en": "Stations N-01, N-02 and N-04 haven't been analysed yet." } }
+      ],
+      "opcoes": [
+        { "texto": { "pt": "A floração de algas, que cresce no verão e consome oxigênio, pode explicar parte da queda (ou toda).", "en": "The algal bloom, which grows in summer and consumes oxygen, could explain part (or all) of the drop." }, "ok": true,
+          "fb": { "pt": "Isso. O verão afeta a temperatura e as algas ao mesmo tempo: é uma possível variável de confusão. A água mais quente também guarda menos oxigênio, então as duas explicações podem atuar juntas.", "en": "Right. Summer affects temperature and algae at the same time: a possible confounder. Warmer water also holds less oxygen, so both explanations may act together." } },
+        { "texto": { "pt": "A salinidade mudou e reduziu o oxigênio.", "en": "Salinity changed and reduced oxygen." }, "ok": false,
+          "fb": { "pt": "A salinidade ficou praticamente constante. Algo que não muda não explica uma mudança.", "en": "Salinity stayed practically constant. Something that doesn't change can't explain a change." } },
+        { "texto": { "pt": "Não há outra explicação: Lumen está certa.", "en": "There's no other explanation: Lumen is right." }, "ok": false,
+          "fb": { "pt": "Abra o arquivo da Ada: outra variável subiu junto com a temperatura.", "en": "Open Ada's archive: another variable rose along with temperature." } }
+      ],
+      "pistas": [
+        { "pt": "Procure no arquivo algo que também mudou durante o verão.", "en": "Look in the archive for something that also changed during summer." },
+        { "pt": "Uma explicação alternativa precisa variar junto com o oxigênio. O que subiu enquanto ele caía?", "en": "An alternative explanation must vary along with oxygen. What rose while it fell?" },
+        { "pt": "O índice de algas subiu de 12 para 52, e algas em decomposição consomem oxigênio.", "en": "The algae index rose from 12 to 52, and decomposing algae consume oxygen." }
+      ]
+    },
+    {
+      "id": "reescrever",
+      "titulo": { "pt": "Reescrever a conclusão", "en": "Rewrite the conclusion" },
+      "instrucao": { "pt": "Monte uma conclusão proporcional aos dados, escolhendo uma opção em cada parte.", "en": "Build a conclusion in proportion to the data, picking one option for each part." },
+      "partes": [
+        { "id": "relacao", "rotulo": { "pt": "Relação", "en": "Relationship" }, "opcoes": [
+          { "texto": { "pt": "A temperatura causou a queda de oxigênio", "en": "Temperature caused the drop in oxygen" }, "ok": false },
+          { "texto": { "pt": "A temperatura mais alta esteve associada a menos oxigênio", "en": "Higher temperature was associated with less oxygen" }, "ok": true },
+          { "texto": { "pt": "A temperatura não tem relação com o oxigênio", "en": "Temperature has no relationship with oxygen" }, "ok": false } ] },
+        { "id": "escopo", "rotulo": { "pt": "Alcance", "en": "Scope" }, "opcoes": [
+          { "texto": { "pt": "em toda a região", "en": "across the whole region" }, "ok": false },
+          { "texto": { "pt": "na estação N-03, nestas 12 semanas de verão", "en": "at station N-03, over these 12 summer weeks" }, "ok": true } ] },
+        { "id": "incerteza", "rotulo": { "pt": "Incerteza", "en": "Uncertainty" }, "opcoes": [
+          { "texto": { "pt": "e isso está comprovado.", "en": "and this is proven." }, "ok": false },
+          { "texto": { "pt": "; outras explicações, como a floração de algas, ainda precisam ser testadas.", "en": "; other explanations, such as the algal bloom, still need testing." }, "ok": true } ] }
+      ],
+      "pistas": [
+        { "pt": "Uma conclusão proporcional diz o que foi observado, onde, e o que ainda não se sabe.", "en": "A proportionate conclusion says what was observed, where, and what isn't known yet." },
+        { "pt": "Troque \"causou\" por uma palavra que descreva o padrão sem explicar a causa. Limite o alcance ao que foi medido.", "en": "Replace \"caused\" with a word that describes the pattern without explaining the cause. Limit the scope to what was measured." },
+        { "pt": "\"A temperatura mais alta esteve associada a menos oxigênio na estação N-03, nestas 12 semanas de verão; outras explicações, como a floração de algas, ainda precisam ser testadas.\"", "en": "\"Higher temperature was associated with less oxygen at station N-03, over these 12 summer weeks; other explanations, such as the algal bloom, still need testing.\"" }
+      ]
+    }
+  ],
+  "transferencia": {
+    "id": "manutencao",
+    "titulo": { "pt": "Outra afirmação de Lumen", "en": "Another Lumen claim" },
+    "fala": { "quem": "lumen", "texto": { "pt": "Novo achado: as sondas que recebem mais manutenção são as que mais falham. Recomendo reduzir a manutenção para diminuir as falhas.", "en": "New finding: the probes that get the most maintenance are the ones that fail most. I recommend reducing maintenance to cut failures." } },
+    "serie": {
+      "rotuloX": { "pt": "Manutenções no ano", "en": "Maintenance visits per year" },
+      "rotuloY": { "pt": "Falhas no ano", "en": "Failures per year" },
+      "x": [1, 2, 2, 3, 4, 4, 5, 6, 7, 8],
+      "y": [0, 1, 0, 2, 2, 3, 3, 5, 5, 7],
+      "nomes": ["S-01", "S-02", "S-03", "S-04", "S-05", "S-06", "S-07", "S-08", "S-09", "S-10"]
+    },
+    "itens": [
+      {
+        "pergunta": { "pt": "Qual é o principal problema da recomendação de Lumen?", "en": "What is the main problem with Lumen's recommendation?" },
+        "opcoes": [
+          { "texto": { "pt": "A seta pode apontar ao contrário: sondas que falham mais são chamadas para manutenção mais vezes.", "en": "The arrow may point the other way: probes that fail more get called in for maintenance more often." }, "ok": true,
+            "fb": { "pt": "Isso é causalidade reversa. Reduzir a manutenção poderia piorar tudo.", "en": "That's reverse causation. Cutting maintenance could make everything worse." } },
+          { "texto": { "pt": "São poucas sondas, então o padrão não existe.", "en": "There are few probes, so the pattern doesn't exist." }, "ok": false,
+            "fb": { "pt": "O padrão existe nestes dados. O problema é a explicação que Lumen tirou dele.", "en": "The pattern exists in this data. The problem is the explanation Lumen drew from it." } },
+          { "texto": { "pt": "Nenhum: se as duas sobem juntas, uma causa a outra.", "en": "None: if both rise together, one causes the other." }, "ok": false,
+            "fb": { "pt": "Subir junto é associação. Falta saber qual veio primeiro, e se há outra causa.", "en": "Rising together is association. We still don't know which came first, or whether there's another cause." } }
+        ]
+      },
+      {
+        "pergunta": { "pt": "Qual próximo passo testaria melhor a explicação?", "en": "Which next step would best test the explanation?" },
+        "opcoes": [
+          { "texto": { "pt": "Ver, nos registros, se as falhas aconteceram antes ou depois de cada manutenção.", "en": "Check in the records whether failures happened before or after each maintenance visit." }, "ok": true,
+            "fb": { "pt": "A ordem dos eventos ajuda a separar causa de consequência.", "en": "The order of events helps separate cause from consequence." } },
+          { "texto": { "pt": "Pedir a Lumen para repetir a análise com mais confiança.", "en": "Ask Lumen to repeat the analysis with more confidence." }, "ok": false,
+            "fb": { "pt": "Mais confiança no texto não traz mais evidência.", "en": "More confidence in the text doesn't bring more evidence." } },
+          { "texto": { "pt": "Cortar a manutenção de todas as sondas e ver o que acontece.", "en": "Cut maintenance on every probe and see what happens." }, "ok": false,
+            "fb": { "pt": "Testar assim arrisca todas as sondas. Há formas mais seguras de investigar primeiro.", "en": "Testing like that risks every probe. There are safer ways to investigate first." } }
+        ]
+      }
+    ],
+    "pistas": [
+      { "pt": "Por que alguém chamaria a manutenção para uma sonda?", "en": "Why would someone call maintenance for a probe?" },
+      { "pt": "Se a falha leva à manutenção, as duas sobem juntas sem que a manutenção cause falhas.", "en": "If failure leads to maintenance, both rise together without maintenance causing failures." },
+      { "pt": "O problema é a causalidade reversa; o próximo passo é olhar a ordem dos eventos nos registros.", "en": "The problem is reverse causation; the next step is to look at the order of events in the records." }
+    ]
+  },
+  "caderno": {
+    "pergunta": { "pt": "Como você vai tratar a próxima resposta de uma IA generativa?", "en": "How will you treat the next answer from a generative AI?" },
+    "opcoes": [
+      { "texto": { "pt": "Conferir cada afirmação com os registros e pedir fontes; fluência não é evidência.", "en": "Check every claim against the records and ask for sources; fluency isn't evidence." }, "ok": true,
+        "fb": { "pt": "Lumen continua útil: ela achou um padrão real. Quem decide o que ele significa é a evidência.", "en": "Lumen is still useful: it found a real pattern. Evidence decides what it means." } },
+      { "texto": { "pt": "Nunca usar IA em investigação.", "en": "Never use AI in research." }, "ok": false,
+        "fb": { "pt": "Não usar IA é uma decisão legítima, mas aqui Lumen encontrou um padrão real. O cuidado está em verificar.", "en": "Not using AI is a legitimate choice, but here Lumen found a real pattern. The care lies in checking." } },
+      { "texto": { "pt": "Confiar quando a resposta vier com \"com certeza\".", "en": "Trust it when the answer says \"certainly\"." }, "ok": false,
+        "fb": { "pt": "O \"com certeza\" foi justamente a parte sem evidência.", "en": "The \"certainly\" was exactly the part without evidence." } }
+    ],
+    "limites": { "pt": "Dados simulados de uma única estação. Nenhum experimento controlado foi feito.", "en": "Simulated data from a single station. No controlled experiment was run." }
+  },
+  "fecho": { "quem": "sepia", "texto": { "pt": "Você não descartou Lumen: você a verificou. É assim que se trabalha com uma IA falível.", "en": "You didn't discard Lumen: you checked it. That's how you work with a fallible AI." } }
+}

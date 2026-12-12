@@ -1,0 +1,12 @@
+{
+  "sepia": { "nome": "Sepia", "papel": { "pt": "Guia do observatório", "en": "Observatory guide" },
+    "descricao": { "pt": "Curiosa e expressiva, muda de padrão conforme a etapa da investigação. Não entrega respostas prontas: pergunta o que você espera observar.", "en": "Curious and expressive, she changes pattern with each stage of the investigation. She never hands out answers: she asks what you expect to see." } },
+  "echo": { "nome": "Echo", "papel": { "pt": "Sonda autônoma", "en": "Autonomous probe" },
+    "descricao": { "pt": "Traz os registros do fundo do mar e faz exatamente o que você manda, nem mais, nem menos.", "en": "Brings records up from the seabed and does exactly what you tell it, no more, no less." } },
+  "ada": { "nome": "Ada", "papel": { "pt": "Arquivista", "en": "Archivist" },
+    "descricao": { "pt": "Cuida da procedência dos dados: de onde vieram, em que unidade estão e o que está faltando.", "en": "Looks after where data came from, what units it is in and what is missing." } },
+  "marea": { "nome": "Marea", "papel": { "pt": "Pesquisadora", "en": "Researcher" },
+    "descricao": { "pt": "Desafia conclusões apressadas e escreve os protocolos do observatório.", "en": "Challenges hasty conclusions and writes the observatory's protocols." } },
+  "lumen": { "nome": "Lumen", "papel": { "pt": "Assistente de IA experimental", "en": "Experimental AI assistant" },
+    "descricao": { "pt": "Útil e fluente, mas falível. Cada erro de Lumen é uma oportunidade de verificar.", "en": "Helpful and fluent, but fallible. Every Lumen mistake is a chance to check." } }
+}

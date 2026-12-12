@@ -1,0 +1,94 @@
+{
+  "id": "detector",
+  "mundo": 16,
+  "tipo": "detector",
+  "titulo": { "pt": "Um detector aparentemente perfeito", "en": "A seemingly perfect detector" },
+  "resumo": { "pt": "90% de acurácia e nenhuma anomalia encontrada. Descubra a métrica certa para a decisão.", "en": "90% accuracy and not a single anomaly found. Find the right metric for the decision." },
+  "duracao": 8,
+  "conceitos": ["matriz", "acuracia", "recall", "precisao", "limiar"],
+  "simulado": true,
+  "abertura": [
+    { "quem": "lumen", "texto": { "pt": "Treinei o detector Alfa para encontrar anomalias nos registros. Ele acerta 90% dos casos. Pronto para uso!", "en": "I trained the Alpha detector to find anomalies in the records. It gets 90% of cases right. Ready to use!" } },
+    { "quem": "marea", "texto": { "pt": "Antes de ligar qualquer alarme, quero ver onde ele erra. São 100 registros simulados, e já sabemos quais 10 são anomalias reais.", "en": "Before switching on any alarm, I want to see where it fails. These are 100 simulated records, and we already know which 10 are real anomalies." } }
+  ],
+  "pergunta": { "pt": "Qual detector, com qual limiar, serve para um alerta em que deixar passar uma anomalia é o erro mais caro?", "en": "Which detector, with which threshold, works for an alert where missing an anomaly is the costliest mistake?" },
+  "registros": [{"real":0,"score":0.27},{"real":0,"score":0.27},{"real":0,"score":0.18},{"real":0,"score":0.74},{"real":0,"score":0.34},{"real":0,"score":0.08},{"real":0,"score":0.43},{"real":0,"score":0.06},{"real":0,"score":0.34},{"real":0,"score":0.2},{"real":0,"score":0.15},{"real":0,"score":0.09},{"real":0,"score":0.11},{"real":0,"score":0.11},{"real":0,"score":0.51},{"real":0,"score":0.55},{"real":0,"score":0.38},{"real":0,"score":0.27},{"real":0,"score":0.12},{"real":1,"score":0.85},{"real":0,"score":0.03},{"real":0,"score":0.17},{"real":0,"score":0.37},{"real":0,"score":0.36},{"real":0,"score":0.06},{"real":1,"score":0.95},{"real":0,"score":0.27},{"real":0,"score":0.5},{"real":0,"score":0.15},{"real":0,"score":0.28},{"real":0,"score":0.23},{"real":0,"score":0.14},{"real":0,"score":0.19},{"real":0,"score":0.48},{"real":0,"score":0.04},{"real":0,"score":0.28},{"real":0,"score":0.11},{"real":0,"score":0.36},{"real":0,"score":0.08},{"real":0,"score":0.28},{"real":0,"score":0.25},{"real":1,"score":0.41},{"real":0,"score":0.18},{"real":0,"score":0.46},{"real":1,"score":0.22},{"real":0,"score":0.14},{"real":0,"score":0.42},{"real":0,"score":0.03},{"real":0,"score":0.02},{"real":0,"score":0.28},{"real":0,"score":0.29},{"real":0,"score":0.45},{"real":0,"score":0.21},{"real":0,"score":0.18},{"real":0,"score":0.08},{"real":0,"score":0.12},{"real":0,"score":0.47},{"real":0,"score":0.05},{"real":0,"score":0.56},{"real":0,"score":0.36},{"real":0,"score":0.44},{"real":0,"score":0.64},{"real":0,"score":0.39},{"real":1,"score":0.8},{"real":1,"score":0.52},{"real":0,"score":0.11},{"real":0,"score":0.31},{"real":0,"score":0.29},{"real":0,"score":0.06},{"real":0,"score":0.3},{"real":0,"score":0.31},{"real":1,"score":0.72},{"real":0,"score":0.34},{"real":0,"score":0.34},{"real":0,"score":0.3},{"real":0,"score":0.54},{"real":0,"score":0.61},{"real":0,"score":0.1},{"real":0,"score":0.14},{"real":0,"score":0.12},{"real":0,"score":0.02},{"real":0,"score":0.17},{"real":0,"score":0.16},{"real":0,"score":0.49},{"real":0,"score":0.29},{"real":0,"score":0.3},{"real":0,"score":0.11},{"real":0,"score":0.53},{"real":0,"score":0.2},{"real":1,"score":0.58},{"real":0,"score":0.1},{"real":0,"score":0.59},{"real":1,"score":0.66},{"real":0,"score":0.17},{"real":0,"score":0.23},{"real":1,"score":0.9},{"real":0,"score":0.31},{"real":0,"score":0.57},{"real":0,"score":0.05},{"real":0,"score":0.68}],
+  "etapas": [
+    {
+      "id": "contar",
+      "titulo": { "pt": "Olhar os erros", "en": "Look at the errors" },
+      "instrucao": { "pt": "Cada célula é um registro. O detector Alfa marcou todos como normais. Conte: quantas anomalias reais ele encontrou?", "en": "Each cell is a record. The Alpha detector marked all of them as normal. Count: how many real anomalies did it find?" },
+      "resposta": 0,
+      "pistas": [
+        { "pt": "As anomalias reais têm o símbolo ! e a cor coral. Quantas delas o Alfa marcou como anomalia?", "en": "Real anomalies have the ! symbol and the coral colour. How many of them did Alpha mark as anomalies?" },
+        { "pt": "O Alfa marcou todos os 100 registros como normais. Então quantas anomalias ele pode ter encontrado?", "en": "Alpha marked all 100 records as normal. So how many anomalies could it have found?" },
+        { "pt": "Zero. Ele acerta os 90 normais e perde as 10 anomalias: 90% de acurácia, recall zero.", "en": "Zero. It gets the 90 normals right and misses all 10 anomalies: 90% accuracy, zero recall." }
+      ]
+    },
+    {
+      "id": "comparar",
+      "titulo": { "pt": "Comparar dois detectores", "en": "Compare two detectors" },
+      "instrucao": { "pt": "O detector Beta dá uma pontuação a cada registro e soa o alarme a partir de 0,50. Compare as matrizes e as métricas. Neste alerta, deixar passar uma anomalia é o pior erro. Qual detector você escolhe?", "en": "The Beta detector scores every record and raises the alarm from 0.50. Compare the matrices and metrics. In this alert, missing an anomaly is the worst error. Which detector do you choose?" },
+      "limiarBeta": 0.5,
+      "opcoes": [
+        { "texto": { "pt": "Beta: encontra 8 de 10 anomalias, mesmo com acurácia menor.", "en": "Beta: finds 8 of 10 anomalies, even with lower accuracy." }, "ok": true,
+          "fb": { "pt": "Isso. A métrica precisa combinar com o custo do erro: aqui, o recall importa mais que a acurácia.", "en": "Right. The metric has to match the cost of the error: here, recall matters more than accuracy." } },
+        { "texto": { "pt": "Alfa: tem a maior acurácia.", "en": "Alpha: it has the highest accuracy." }, "ok": false,
+          "fb": { "pt": "A acurácia do Alfa vem só dos 90 normais. Para um alerta, ele nunca dispara.", "en": "Alpha's accuracy comes only from the 90 normals. As an alert, it never fires." } },
+        { "texto": { "pt": "Tanto faz: a diferença de acurácia é pequena.", "en": "It doesn't matter: the accuracy difference is small." }, "ok": false,
+          "fb": { "pt": "A acurácia é parecida, mas um encontra 8 anomalias e o outro nenhuma. Olhe o recall.", "en": "Accuracy is similar, but one finds 8 anomalies and the other none. Look at recall." } }
+      ],
+      "pistas": [
+        { "pt": "Para este alerta, qual erro custa mais: um alarme falso ou uma anomalia perdida?", "en": "For this alert, which error costs more: a false alarm or a missed anomaly?" },
+        { "pt": "O recall mede quantas das anomalias reais foram encontradas. Compare o recall dos dois.", "en": "Recall measures how many real anomalies were found. Compare both detectors' recall." },
+        { "pt": "Beta: recall de 80%. Alfa: recall de 0%. Para não perder anomalias, Beta.", "en": "Beta: 80% recall. Alpha: 0% recall. To avoid missing anomalies, Beta." }
+      ]
+    },
+    {
+      "id": "limiar",
+      "titulo": { "pt": "Ajustar o limiar", "en": "Tune the threshold" },
+      "instrucao": { "pt": "Mexa no limiar do Beta. Meta: encontrar pelo menos 9 das 10 anomalias com no máximo 20 alarmes falsos.", "en": "Move Beta's threshold. Goal: find at least 9 of the 10 anomalies with at most 20 false alarms." },
+      "meta": { "recallMin": 0.9, "fpMax": 20 },
+      "pistas": [
+        { "pt": "Baixar o limiar faz o detector soar com pontuações menores: encontra mais anomalias e dá mais alarmes falsos.", "en": "Lowering the threshold makes the detector fire at lower scores: it finds more anomalies and raises more false alarms." },
+        { "pt": "Desça aos poucos a partir de 0,50 e observe o momento em que a 9ª anomalia aparece.", "en": "Lower it gradually from 0.50 and watch for the moment the 9th anomaly appears." },
+        { "pt": "Com o limiar em 0,41, o Beta encontra 9 anomalias com 20 alarmes falsos.", "en": "With the threshold at 0.41, Beta finds 9 anomalies with 20 false alarms." }
+      ],
+      "demonstracao": 0.41
+    }
+  ],
+  "transferencia": {
+    "id": "custo-invertido",
+    "titulo": { "pt": "Quando o custo muda", "en": "When the cost changes" },
+    "fala": { "quem": "marea", "texto": { "pt": "Outro uso do mesmo detector: agora cada alarme mobiliza uma equipe de mergulho cara. Uma anomalia perdida aparece na ronda seguinte, horas depois, sem dano.", "en": "Another use of the same detector: now each alarm sends out an expensive dive team. A missed anomaly shows up on the next round, hours later, with no harm done." } },
+    "pergunta": { "pt": "Qual métrica passa a importar mais?", "en": "Which metric matters most now?" },
+    "opcoes": [
+      { "texto": { "pt": "Precisão: dos alarmes, quantos eram anomalias de verdade.", "en": "Precision: of the alarms, how many were real anomalies." }, "ok": true,
+        "fb": { "pt": "Isso. Com alarmes caros e perdas toleráveis, cada alarme precisa valer a pena.", "en": "Right. With expensive alarms and tolerable misses, every alarm needs to be worth it." } },
+      { "texto": { "pt": "Recall, como antes.", "en": "Recall, as before." }, "ok": false,
+        "fb": { "pt": "O custo mudou de lado. Agora o erro caro é o alarme falso.", "en": "The cost has switched sides. Now the expensive error is the false alarm." } },
+      { "texto": { "pt": "Acurácia.", "en": "Accuracy." }, "ok": false,
+        "fb": { "pt": "Com 90% de normais, a acurácia continua escondendo o que importa.", "en": "With 90% normals, accuracy still hides what matters." } }
+    ],
+    "meta": { "precisaoMin": 0.75, "recallMin": 0.5 },
+    "instrucaoLimiar": { "pt": "Agora ajuste o limiar: precisão de pelo menos 75%, sem deixar o recall cair abaixo de 50%.", "en": "Now tune the threshold: at least 75% precision, without letting recall drop below 50%." },
+    "pistas": [
+      { "pt": "Qual erro ficou caro neste novo uso?", "en": "Which error became expensive in this new use?" },
+      { "pt": "Subir o limiar reduz os alarmes falsos e aumenta a precisão, mas o recall cai. Procure o equilíbrio pedido.", "en": "Raising the threshold cuts false alarms and raises precision, but recall drops. Look for the requested balance." },
+      { "pt": "A métrica é a precisão. Um limiar entre 0,65 e 0,72 dá precisão de 75% ou mais com recall de 50% ou mais.", "en": "The metric is precision. A threshold between 0.65 and 0.72 gives 75%+ precision with 50%+ recall." }
+    ]
+  },
+  "caderno": {
+    "pergunta": { "pt": "Por que os 90% de acurácia enganavam?", "en": "Why was the 90% accuracy misleading?" },
+    "opcoes": [
+      { "texto": { "pt": "Com 90% de registros normais, marcar tudo como normal já dá 90%; a acurácia escondia que nenhuma anomalia foi encontrada.", "en": "With 90% normal records, marking everything normal already gives 90%; accuracy hid that no anomaly was found." }, "ok": true,
+        "fb": { "pt": "Exato. Escolha a métrica pela decisão, não pelo número mais bonito. E lembre: estes resultados ainda precisam ser confirmados em dados que o detector nunca viu.", "en": "Exactly. Choose the metric for the decision, not for the prettiest number. And remember: these results still need confirming on data the detector has never seen." } },
+      { "texto": { "pt": "Porque 90% é pouco; um bom detector precisa de 99%.", "en": "Because 90% is low; a good detector needs 99%." }, "ok": false,
+        "fb": { "pt": "Um detector com 99% de acurácia também poderia perder a maioria das anomalias, se elas fossem raras.", "en": "A 99%-accurate detector could also miss most anomalies, if they were rare." } },
+      { "texto": { "pt": "Porque Lumen calculou errado.", "en": "Because Lumen got the maths wrong." }, "ok": false,
+        "fb": { "pt": "A conta estava certa: 90 de 100. O problema era a métrica escolhida.", "en": "The maths was right: 90 out of 100. The problem was the chosen metric." } }
+    ],
+    "limites": { "pt": "Os limiares foram escolhidos olhando estes mesmos 100 registros. Para valer, a escolha precisa ser confirmada em dados separados, nunca usados no ajuste. Dados simulados.", "en": "The thresholds were chosen by looking at these same 100 records. To count, the choice must be confirmed on separate data never used for tuning. Simulated data." }
+  },
+  "fecho": { "quem": "sepia", "texto": { "pt": "Às vezes a melhor decisão é não colocar um sistema em uso ainda. Avaliar bem é o que permite decidir isso.", "en": "Sometimes the best decision is not to deploy a system yet. Evaluating well is what lets you decide that." } }
+}

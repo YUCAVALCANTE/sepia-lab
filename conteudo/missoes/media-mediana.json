@@ -1,0 +1,133 @@
+{
+  "id": "media-mediana",
+  "mundo": 9,
+  "tipo": "distribuicao",
+  "titulo": { "pt": "A média que esconde o problema", "en": "The mean that hides the problem" },
+  "resumo": { "pt": "Cinco atrasos de transmissão e um relatório para escrever. Qual número representa o atraso típico?", "en": "Five transmission delays and a report to write. Which number represents the typical delay?" },
+  "duracao": 7,
+  "conceitos": ["media", "mediana", "outlier"],
+  "simulado": true,
+  "abertura": [
+    { "quem": "ada", "texto": { "pt": "Estes são os atrasos, em minutos, das últimas cinco transmissões da Echo até a superfície. Dados simulados, preparados para esta oficina.", "en": "These are the delays, in minutes, of Echo's last five transmissions to the surface. Simulated data, prepared for this workshop." } },
+    { "quem": "marea", "texto": { "pt": "Preciso de um número para o relatório: o atraso típico. Mas não quero um número que engane ninguém.", "en": "I need one number for the report: the typical delay. But I don't want a number that misleads anyone." } }
+  ],
+  "pergunta": { "pt": "Qual medida representa melhor o atraso típico, e o que mais precisa ser comunicado?", "en": "Which measure best represents the typical delay, and what else needs to be reported?" },
+  "unidade": { "pt": "min", "en": "min" },
+  "dados": [2, 3, 3, 4, 28],
+  "etapas": [
+    {
+      "id": "prever",
+      "tipo": "escolha",
+      "titulo": { "pt": "Observar e prever", "en": "Observe and predict" },
+      "instrucao": { "pt": "Olhe a distribuição. Antes de calcular: a média vai ficar maior, menor ou igual à mediana?", "en": "Look at the distribution. Before calculating: will the mean be greater than, less than or equal to the median?" },
+      "opcoes": [
+        { "texto": { "pt": "A média vai ficar maior", "en": "The mean will be greater" }, "ok": true,
+          "fb": { "pt": "Isso. Média 8, mediana 3. O 28 puxa a média para cima; a mediana só olha o valor do meio.", "en": "Right. Mean 8, median 3. The 28 pulls the mean up; the median only looks at the middle value." } },
+        { "texto": { "pt": "A média vai ficar menor", "en": "The mean will be smaller" }, "ok": false,
+          "fb": { "pt": "Veja onde está o valor mais distante: bem à direita, no 28. Para que lado ele puxa a soma?", "en": "Look where the most distant value is: far to the right, at 28. Which way does it pull the sum?" } },
+        { "texto": { "pt": "As duas vão ficar iguais", "en": "They will be equal" }, "ok": false,
+          "fb": { "pt": "Seriam parecidas se os valores estivessem espalhados de forma simétrica. Aqui um valor está muito longe dos outros.", "en": "They'd be similar if the values were spread symmetrically. Here one value is far from the others." } }
+      ],
+      "pistas": [
+        { "pt": "A mediana é o valor do meio com os dados em ordem. A média usa todos os valores.", "en": "The median is the middle value with the data in order. The mean uses every value." },
+        { "pt": "Em ordem: 2, 3, 3, 4, 28. O do meio é o terceiro. A soma dá 40.", "en": "In order: 2, 3, 3, 4, 28. The middle one is the third. The sum is 40." },
+        { "pt": "Mediana = 3. Média = 40 ÷ 5 = 8. A média fica maior.", "en": "Median = 3. Mean = 40 ÷ 5 = 8. The mean is greater." }
+      ]
+    },
+    {
+      "id": "experimentar",
+      "tipo": "controle",
+      "titulo": { "pt": "Experimentar", "en": "Experiment" },
+      "instrucao": { "pt": "Mexa no maior atraso e observe as duas medidas. Depois responda o que você viu.", "en": "Change the largest delay and watch both measures. Then answer what you saw." },
+      "controle": { "indice": 4, "min": 4, "max": 60, "passo": 1 },
+      "opcoes": [
+        { "texto": { "pt": "A média acompanha o valor extremo; a mediana quase não muda.", "en": "The mean follows the extreme value; the median barely changes." }, "ok": true,
+          "fb": { "pt": "Isso: a média é sensível a valores extremos, a mediana é resistente.", "en": "Yes: the mean is sensitive to extreme values, the median is resistant." } },
+        { "texto": { "pt": "As duas mudam do mesmo jeito.", "en": "Both change the same way." }, "ok": false,
+          "fb": { "pt": "Leve o controle de 4 até 60 olhando só para a mediana. Ela se mexeu?", "en": "Move the control from 4 to 60 watching only the median. Did it move?" } },
+        { "texto": { "pt": "A mediana acompanha o valor extremo; a média não muda.", "en": "The median follows the extreme value; the mean doesn't change." }, "ok": false,
+          "fb": { "pt": "É o contrário. Repare no marcador da média enquanto você mexe.", "en": "It's the other way round. Watch the mean marker as you move it." } }
+      ],
+      "exigeExplorar": true,
+      "pistas": [
+        { "pt": "Arraste o controle até as pontas e compare os dois marcadores.", "en": "Move the control to both ends and compare the two markers." },
+        { "pt": "Quando o maior valor vai de 4 para 60, a soma muda muito. E o valor do meio?", "en": "When the largest value goes from 4 to 60, the sum changes a lot. What about the middle value?" },
+        { "pt": "A média vai de 3,2 a 14,4; a mediana fica em 3 o tempo todo.", "en": "The mean goes from 3.2 to 14.4; the median stays at 3 the whole time." }
+      ]
+    },
+    {
+      "id": "decidir",
+      "tipo": "escolha",
+      "titulo": { "pt": "Decidir o que comunicar", "en": "Decide what to report" },
+      "instrucao": { "pt": "Marea precisa do atraso típico para o relatório. O que você recomenda?", "en": "Marea needs the typical delay for the report. What do you recommend?" },
+      "opcoes": [
+        { "texto": { "pt": "Mediana de 3 min como atraso típico, informando também a média de 8 min e o atraso de 28 min, que precisa ser investigado.", "en": "A 3-min median as the typical delay, also reporting the 8-min mean and the 28-min delay, which needs investigating." }, "ok": true,
+          "fb": { "pt": "A mediana representa o típico, e comunicar a média e o extremo mostra o problema em vez de escondê-lo.", "en": "The median represents what's typical, and reporting the mean and the extreme shows the problem instead of hiding it." } },
+        { "texto": { "pt": "Média de 8 min.", "en": "An 8-min mean." }, "ok": false,
+          "fb": { "pt": "Quatro dos cinco atrasos ficaram entre 2 e 4 minutos. Um \"típico\" de 8 não descreve nenhum deles.", "en": "Four of the five delays were between 2 and 4 minutes. A \"typical\" 8 describes none of them." } },
+        { "texto": { "pt": "Apagar o 28 e informar a média dos outros: 3 min.", "en": "Delete the 28 and report the mean of the rest: 3 min." }, "ok": false,
+          "fb": { "pt": "Remover sem investigar apaga evidência. O 28 pode ser uma falha real de transmissão, justamente o que o relatório precisa mostrar.", "en": "Removing it without investigating erases evidence. The 28 may be a real transmission failure, exactly what the report needs to show." } },
+        { "texto": { "pt": "Mediana de 3 min, e só.", "en": "A 3-min median, nothing else." }, "ok": false, "parcial": true,
+          "fb": { "pt": "Boa medida para o típico, mas sozinha ela esconde o atraso de 28 minutos. As duas medidas devem ser comunicadas.", "en": "A good measure of what's typical, but on its own it hides the 28-minute delay. Both measures should be reported." } }
+      ],
+      "pistas": [
+        { "pt": "Um bom relatório responde à pergunta e não esconde o que é estranho.", "en": "A good report answers the question and doesn't hide what's odd." },
+        { "pt": "Qual medida descreve bem os quatro atrasos parecidos? E o que acontece com o quinto se você só der esse número?", "en": "Which measure describes the four similar delays well? And what happens to the fifth if you only give that number?" },
+        { "pt": "Recomende a mediana como típico, e comunique também a média e o valor extremo, sem apagá-lo.", "en": "Recommend the median as the typical value, and also report the mean and the extreme value, without deleting it." }
+      ]
+    }
+  ],
+  "transferencia": {
+    "id": "novos-dados",
+    "titulo": { "pt": "Outros dados, mesma pergunta", "en": "Other data, same question" },
+    "fala": { "quem": "ada", "texto": { "pt": "Tenho mais dois conjuntos simulados. Será que a resposta é sempre \"use a mediana\"?", "en": "I have two more simulated datasets. Is the answer always \"use the median\"?" } },
+    "itens": [
+      {
+        "dados": [11.8, 12.0, 12.1, 12.2, 12.3, 12.4, 12.6],
+        "unidade": { "pt": "°C", "en": "°C" },
+        "rotulo": { "pt": "Temperatura da água em 7 leituras", "en": "Water temperature over 7 readings" },
+        "pergunta": { "pt": "Qual medida representa a temperatura típica?", "en": "Which measure represents the typical temperature?" },
+        "opcoes": [
+          { "texto": { "pt": "Tanto faz: média e mediana são praticamente iguais, porque os valores estão espalhados de forma simétrica.", "en": "Either: mean and median are practically equal, because the values are spread symmetrically." }, "ok": true,
+            "fb": { "pt": "Isso. Sem valores extremos, as duas medidas contam a mesma história.", "en": "Right. With no extreme values, both measures tell the same story." } },
+          { "texto": { "pt": "Sempre a mediana.", "en": "Always the median." }, "ok": false,
+            "fb": { "pt": "A mediana não é uma regra fixa. Calcule as duas: 12,2 e 12,2. Nada aqui puxa a média.", "en": "The median isn't a fixed rule. Calculate both: 12.2 and 12.2. Nothing here pulls the mean." } },
+          { "texto": { "pt": "Sempre a média.", "en": "Always the mean." }, "ok": false,
+            "fb": { "pt": "Aqui a média funciona, mas não \"sempre\": no caso dos atrasos ela enganava.", "en": "The mean works here, but not \"always\": with the delays it was misleading." } }
+        ]
+      },
+      {
+        "dados": [6.1, 6.3, 6.2, 0.4, 6.4],
+        "unidade": { "pt": "mg/L", "en": "mg/L" },
+        "rotulo": { "pt": "Oxigênio dissolvido em 5 leituras", "en": "Dissolved oxygen over 5 readings" },
+        "pergunta": { "pt": "Uma leitura de 0,4 mg/L apareceu no meio das outras. O que fazer?", "en": "A 0.4 mg/L reading showed up among the others. What should we do?" },
+        "opcoes": [
+          { "texto": { "pt": "Verificar com a Ada se o sensor falhou naquela leitura; enquanto isso, relatar a mediana (6,2) e a média (5,1), explicando o valor suspeito.", "en": "Check with Ada whether the sensor failed on that reading; meanwhile, report the median (6.2) and the mean (5.1), explaining the suspicious value." }, "ok": true,
+            "fb": { "pt": "Investigar a procedência antes de decidir é o caminho científico. Se for falha comprovada, a exclusão é registrada, não silenciosa.", "en": "Checking provenance before deciding is the scientific path. If it's a confirmed failure, the exclusion is logged, not silent." } },
+          { "texto": { "pt": "Apagar o 0,4: é claramente um erro.", "en": "Delete the 0.4: it's clearly an error." }, "ok": false,
+            "fb": { "pt": "Pode ser erro, ou uma queda real e perigosa de oxigênio. Sem investigar, não dá para saber.", "en": "It may be an error, or a real, dangerous drop in oxygen. Without investigating, there's no way to know." } },
+          { "texto": { "pt": "Relatar só a média, 5,1 mg/L.", "en": "Report only the mean, 5.1 mg/L." }, "ok": false,
+            "fb": { "pt": "A média foi puxada para baixo por uma leitura só e não descreve nenhuma das outras quatro.", "en": "The mean was pulled down by a single reading and describes none of the other four." } }
+        ]
+      }
+    ],
+    "pistas": [
+      { "pt": "Antes de escolher, compare a média e a mediana deste conjunto.", "en": "Before choosing, compare the mean and median of this dataset." },
+      { "pt": "Quando não há valor extremo, as duas medidas ficam próximas. Quando há, pergunte de onde ele veio.", "en": "When there's no extreme value, the two measures are close. When there is one, ask where it came from." },
+      { "pt": "Temperaturas: média e mediana valem 12,2, qualquer uma serve. Oxigênio: investigue o 0,4 antes de decidir e comunique as duas medidas.", "en": "Temperatures: mean and median are both 12.2, either works. Oxygen: investigate the 0.4 before deciding and report both measures." }
+    ]
+  },
+  "caderno": {
+    "pergunta": { "pt": "O que você levaria desta investigação para a próxima?", "en": "What would you take from this investigation to the next one?" },
+    "opcoes": [
+      { "texto": { "pt": "Olhar a distribuição antes de escolher a medida, e comunicar valores extremos em vez de escondê-los.", "en": "Look at the distribution before choosing the measure, and report extreme values instead of hiding them." }, "ok": true,
+        "fb": { "pt": "É isso que separa um número de uma evidência.", "en": "That's what separates a number from evidence." } },
+      { "texto": { "pt": "A mediana é sempre melhor que a média.", "en": "The median is always better than the mean." }, "ok": false,
+        "fb": { "pt": "Nas temperaturas, as duas eram iguais. A escolha depende da distribuição.", "en": "With the temperatures, both were equal. The choice depends on the distribution." } },
+      { "texto": { "pt": "Valores extremos devem ser removidos para limpar os dados.", "en": "Extreme values should be removed to clean the data." }, "ok": false,
+        "fb": { "pt": "Limpar não é apagar o que incomoda. Primeiro investigue; se excluir, registre por quê.", "en": "Cleaning isn't deleting what's inconvenient. Investigate first; if you exclude, log why." } }
+    ],
+    "limites": { "pt": "Cinco valores são uma amostra pequena: um único atraso muda muito as medidas. Dados simulados.", "en": "Five values is a small sample: a single delay changes the measures a lot. Simulated data." }
+  },
+  "fecho": { "quem": "sepia", "texto": { "pt": "O jogo não recompensa a hipótese mais dramática. Recompensa a conclusão que os dados sustentam.", "en": "The game doesn't reward the most dramatic hypothesis. It rewards the conclusion the data supports." } }
+}

@@ -1,0 +1,28 @@
+name: Testes
+
+# Roda a cada envio e a cada pull request: confere a estrutura do conteúdo dos 18 mundos
+# e testa as regras de avaliação, para nenhuma missão ir ao ar sem solução ou com número errado.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conteudo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Sintaxe do JavaScript
+        run: for f in js/*.js js/missoes/*.js sw.js; do node --check "$f"; done
+      - name: Estrutura do conteúdo
+        run: python testes/verificar_conteudo.py
+      - name: Regras de avaliação e solubilidade das missões
+        run: node --test testes/logica.test.mjs

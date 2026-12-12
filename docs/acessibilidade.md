@@ -1,0 +1,22 @@
+# Acessibilidade
+
+Meta do GDD: WCAG 2.2 AA. **Conformidade só poderá ser afirmada depois de uma auditoria**; esta página lista o que foi construído e o que ainda falta verificar.
+
+## O que já está no protótipo
+
+- **Teclado em tudo.** Não há arrastar: cartões, regras, classificações e limiares usam botões, selects e controles deslizantes nativos. Foco visível em âmbar com 3 px.
+- **Foco gerenciado.** Ao trocar de tela ou de etapa, o foco vai para o título; ao concluir, para o botão de seguir. Link "Pular para o conteúdo".
+- **Leitores de tela.** Região viva (`aria-live`) anuncia falas, feedback e leituras do experimento. Botões de alternância usam `aria-pressed`; os ajustes usam `role="switch"`; a trilha de etapas usa `aria-current`.
+- **Gráfico nunca é a única fonte.** Toda figura tem o botão "Ver como tabela", e os SVG têm `aria-label` com os valores.
+- **Nada depende só de cor ou som.** Anomalias têm forma (triângulo com "!") além da cor; alarmes têm moldura grossa; acertos e erros têm texto e símbolo (✓/✗). Sons vêm desligados.
+- **Ajustes:** texto normal, maior ou grande; alto contraste; reduzir movimento (também segue `prefers-reduced-motion`); partículas de fundo; efeitos sonoros.
+- **Contraste.** Textos pequenos usam versões escurecidas da paleta (`--petroleo-txt`, `--ambar-txt`, `--coral-txt`) para passar de 4,5:1 sobre o marfim.
+- **Telas pequenas.** Bancada e lateral se empilham sem esconder informação; alvos de toque com pelo menos 40 px.
+- **Linguagem.** Instruções em texto, termos técnicos com definição na biblioteca, PT e EN equivalentes.
+
+## Ainda a verificar
+
+- Auditoria completa com leitores de tela (NVDA, VoiceOver, TalkBack).
+- Medição de contraste em todos os estados, inclusive no modo alto contraste.
+- Teste com pessoas usando ampliação de 200% e 400%.
+- Ordem de leitura do gráfico de dispersão e da grade 10×10 com leitor de tela.
