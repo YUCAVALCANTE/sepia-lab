@@ -1,5 +1,5 @@
 // Sepia.lab: paisagem sonora do fundo do mar, toda sintetizada no navegador (sem arquivos de áudio).
-// Ambiente: correnteza grave, bolhas, pings de sonar distantes e cantos graves de baleia.
+// Ambiente: água em ondas irregulares, acordes graves que vêm e vão, bolhas, sonar distante e baleias.
 // Efeitos: bolha (clique), sonar (acerto), batida abafada (erro), cardume de notas (conclusão), bipes da Lumen.
 // O áudio só começa depois de um gesto da pessoa (regra dos navegadores) e respeita os ajustes.
 
@@ -29,15 +29,6 @@ function impulso(seg, decai) {
     const d = b.getChannelData(c);
     for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, decai);
   }
-  return b;
-}
-
-function ruidoMarrom(seg = 6) {
-  const n = Math.floor(ctx.sampleRate * seg);
-  const b = ctx.createBuffer(1, n, ctx.sampleRate);
-  const d = b.getChannelData(0);
-  let ult = 0;
-  for (let i = 0; i < n; i++) { ult = (ult + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = ult * 3.5; }
   return b;
 }
 
@@ -88,53 +79,118 @@ export function tocar(tipo, ajustes) {
 }
 
 // ---------- ambiente ----------
-function agendar(fn, minS, maxS) {
+// A ideia: nada fica "ligado o tempo todo" do mesmo jeito. A água vem em ondas lentas e irregulares,
+// cada lado do fone com o seu ritmo; de vez em quando surge um acorde grave e some; baleia, sonar e
+// bolhas aparecem em intervalos aleatórios. Não há zumbido contínuo nem trecho curto repetido.
+function agendar(fn, minS, maxS, primeiro = 0.5) {
   const loop = () => {
     if (!ambienteLigado) return;
     try { fn(); } catch { /* ignora */ }
     timers.push(setTimeout(loop, (minS + Math.random() * (maxS - minS)) * 1000));
   };
-  timers.push(setTimeout(loop, (minS + Math.random() * (maxS - minS)) * 500));
+  timers.push(setTimeout(loop, (minS + Math.random() * (maxS - minS)) * primeiro * 1000));
 }
 
-let fonteCorrente;
+// Ruído marrom longo, com o fim misturado ao começo para o laço não ter emenda audível.
+function agua(seg = 23) {
+  const sr = ctx.sampleRate, n = Math.floor(sr * seg), x = Math.floor(sr * 2);
+  const b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0);
+  const bruto = new Float32Array(n + x);
+  let ult = 0;
+  for (let i = 0; i < n + x; i++) { ult = (ult + 0.02 * (Math.random() * 2 - 1)) / 1.02; bruto[i] = ult * 3.5; }
+  for (let i = 0; i < n; i++) d[i] = bruto[i];
+  for (let i = 0; i < x; i++) { const k = i / x; d[i] = bruto[i] * k + bruto[n + i] * (1 - k); }
+  return b;
+}
+
+let camadas = [];
+function camadaAgua(seg, pan, corte) {
+  const src = ctx.createBufferSource(); src.buffer = agua(seg); src.loop = true;
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = corte; lp.Q.value = 0.4;
+  const onda = ctx.createGain(); onda.gain.value = 0.15;
+  const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+  src.connect(lp).connect(onda);
+  if (p) { p.pan.value = pan; onda.connect(p).connect(ambiente); } else onda.connect(ambiente);
+  src.start(ctx.currentTime, Math.random() * seg);
+  camadas.push(src);
+  // ondas: a cada 5 a 13 s, sobe ou desce devagar até um novo nível, e o filtro abre junto
+  agendar(() => {
+    const t = ctx.currentTime, nivel = 0.03 + Math.random() * Math.random() * 0.5, tau = 1.6 + Math.random() * 2.5;
+    onda.gain.setTargetAtTime(nivel, t, tau);
+    lp.frequency.setTargetAtTime(corte * (0.7 + nivel * 1.6), t, tau);
+  }, 5, 13, 0.1);
+}
+
+// Acorde grave que nasce, fica um pouco e some (modo dórico em ré, sem resolver: suspenso como o fundo do mar)
+const ACORDES = [[73.4, 110, 164.8], [65.4, 98, 146.8], [58.3, 87.3, 130.8], [87.3, 130.8, 196], [73.4, 110, 146.8, 220]];
+let ultimoAcorde = -1;
+function acorde() {
+  let k; do { k = Math.floor(Math.random() * ACORDES.length); } while (k === ultimoAcorde);
+  ultimoAcorde = k;
+  const t0 = ctx.currentTime, sobe = 5 + Math.random() * 3, fica = 4 + Math.random() * 5, desce = 7 + Math.random() * 4;
+  const fim = t0 + sobe + fica + desce;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(1, t0 + sobe);
+  g.gain.setValueAtTime(1, t0 + sobe + fica);
+  g.gain.exponentialRampToValueAtTime(0.0001, fim);
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
+  g.connect(lp); lp.connect(ambiente); lp.connect(eco);
+  ACORDES[k].forEach((f, i) => [-4, 4].forEach(cents => {
+    const o = ctx.createOscillator(); o.type = i === 0 ? 'sine' : 'triangle';
+    o.frequency.value = f; o.detune.value = cents + (Math.random() - 0.5) * 3;
+    const v = ctx.createGain(); v.gain.value = i === 0 ? 0.03 : 0.012;
+    o.connect(v).connect(g); o.start(t0); o.stop(fim + 0.1);
+  }));
+}
+
+function baleia() {
+  const t0 = ctx.currentTime, dur = 3 + Math.random() * 2.5;
+  const o = ctx.createOscillator(); o.type = 'sine';
+  const base = 120 + Math.random() * 90;
+  o.frequency.setValueAtTime(base, t0);
+  o.frequency.linearRampToValueAtTime(base * (1.4 + Math.random() * 0.4), t0 + dur * 0.4);
+  o.frequency.linearRampToValueAtTime(base * 0.8, t0 + dur);
+  const vib = ctx.createOscillator(); vib.frequency.value = 4 + Math.random() * 2; const vibG = ctx.createGain(); vibG.gain.value = 3; vib.connect(vibG).connect(o.frequency);
+  const lp2 = ctx.createBiquadFilter(); lp2.type = 'lowpass'; lp2.frequency.value = 650;
+  const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.028, t0 + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+  o.connect(lp2).connect(g);
+  if (p) { p.pan.value = Math.random() * 1.4 - 0.7; g.connect(p); p.connect(ambiente); p.connect(eco); } else { g.connect(ambiente); g.connect(eco); }
+  o.start(t0); vib.start(t0); o.stop(t0 + dur + 0.1); vib.stop(t0 + dur + 0.1);
+}
+
+// Onda: um "vuuu" de água passando, que cresce e se desfaz (ruído em faixa média com envelope lento)
+let bufOnda;
+function onda() {
+  bufOnda = bufOnda || agua(9);
+  const t0 = ctx.currentTime, sobe = 2.5 + Math.random() * 2.5, desce = 4 + Math.random() * 4;
+  const src = ctx.createBufferSource(); src.buffer = bufOnda;
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.8;
+  bp.frequency.setValueAtTime(260, t0); bp.frequency.linearRampToValueAtTime(520 + Math.random() * 300, t0 + sobe); bp.frequency.linearRampToValueAtTime(220, t0 + sobe + desce);
+  const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(0.25 + Math.random() * 0.25, t0 + sobe); g.gain.exponentialRampToValueAtTime(0.0001, t0 + sobe + desce);
+  const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+  src.connect(bp).connect(g);
+  if (p) { p.pan.setValueAtTime(Math.random() * 1.6 - 0.8, t0); p.pan.linearRampToValueAtTime(Math.random() * 1.6 - 0.8, t0 + sobe + desce); g.connect(p).connect(ambiente); } else g.connect(ambiente);
+  src.start(t0, Math.random() * 4); src.stop(t0 + sobe + desce + 0.1);
+}
+
 function ligarAmbiente() {
   if (ambienteLigado) return;
   ambienteLigado = true;
-  // correnteza: ruído marrom passando por um passa-baixa que respira devagar
-  fonteCorrente = ctx.createBufferSource(); fonteCorrente.buffer = ruidoMarrom(); fonteCorrente.loop = true;
-  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260; lp.Q.value = 0.6;
-  const lfo = ctx.createOscillator(); lfo.frequency.value = 0.07;
-  const lfoG = ctx.createGain(); lfoG.gain.value = 140;
-  lfo.connect(lfoG).connect(lp.frequency);
-  const vol = ctx.createGain(); vol.gain.value = 0.55;
-  fonteCorrente.connect(lp).connect(vol).connect(ambiente);
-  fonteCorrente.start(); lfo.start();
-  fonteCorrente._lfo = lfo;
-  // zumbido grave do observatório
-  const hum = ctx.createOscillator(); hum.frequency.value = 55; hum.type = 'sine';
-  const humG = ctx.createGain(); humG.gain.value = 0.025; hum.connect(humG).connect(ambiente); hum.start();
-  fonteCorrente._hum = hum;
+  camadaAgua(23, -0.6, 300);
+  camadaAgua(29, 0.6, 340);
   ambiente.gain.cancelScheduledValues(ctx.currentTime);
-  ambiente.gain.setTargetAtTime(volAmb, ctx.currentTime, 1.5);
-  // bolhas soltas
-  agendar(() => { const k = 1 + Math.floor(Math.random() * 4); for (let i = 0; i < k; i++) nota({ f: 250 + Math.random() * 350, f2: 700 + Math.random() * 900, ini: i * 0.08, dur: 0.07, vol: 0.025, destino: ambiente }); }, 2.5, 7);
+  ambiente.gain.setValueAtTime(0.0001, ctx.currentTime);
+  ambiente.gain.setTargetAtTime(volAmb, ctx.currentTime, 2.5);
+  // bolhas soltas, às vezes
+  agendar(() => { const k = 1 + Math.floor(Math.random() * 4); for (let i = 0; i < k; i++) nota({ f: 250 + Math.random() * 350, f2: 700 + Math.random() * 900, ini: i * 0.08, dur: 0.07, vol: 0.02, destino: ambiente }); }, 6, 18);
   // ping de sonar distante (passa pela reverberação)
-  agendar(() => { const t0 = ctx.currentTime; const o = ctx.createOscillator(); o.frequency.value = 1180; const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.03, t0 + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.2); o.connect(g); g.connect(ambiente); g.connect(eco); o.start(t0); o.stop(t0 + 1.3); }, 9, 16);
-  // canto de baleia: glissando grave e lento
-  agendar(() => {
-    const t0 = ctx.currentTime, dur = 3 + Math.random() * 2;
-    const o = ctx.createOscillator(); o.type = 'sine';
-    const base = 140 + Math.random() * 90;
-    o.frequency.setValueAtTime(base, t0);
-    o.frequency.linearRampToValueAtTime(base * 1.6, t0 + dur * 0.4);
-    o.frequency.linearRampToValueAtTime(base * 0.8, t0 + dur);
-    const vib = ctx.createOscillator(); vib.frequency.value = 5; const vibG = ctx.createGain(); vibG.gain.value = 4; vib.connect(vibG).connect(o.frequency);
-    const lp2 = ctx.createBiquadFilter(); lp2.type = 'lowpass'; lp2.frequency.value = 700;
-    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.035, t0 + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    o.connect(lp2).connect(g); g.connect(ambiente); g.connect(eco);
-    o.start(t0); vib.start(t0); o.stop(t0 + dur + 0.1); vib.stop(t0 + dur + 0.1);
-  }, 22, 45);
+  agendar(() => { const t0 = ctx.currentTime; const o = ctx.createOscillator(); o.frequency.value = 1180; const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.022, t0 + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.2); o.connect(g); g.connect(ambiente); g.connect(eco); o.start(t0); o.stop(t0 + 1.3); }, 20, 45);
+  agendar(onda, 7, 16, 0.3);
+  agendar(acorde, 28, 55, 0.25);
+  agendar(baleia, 35, 75);
 }
 
 function desligarAmbiente() {
@@ -144,8 +200,8 @@ function desligarAmbiente() {
   if (!ctx) return;
   ambiente.gain.cancelScheduledValues(ctx.currentTime);
   ambiente.gain.setTargetAtTime(0, ctx.currentTime, 0.4);
-  const f = fonteCorrente;
-  setTimeout(() => { try { f.stop(); f._lfo.stop(); f._hum.stop(); } catch { /* já parou */ } }, 1500);
+  const fontes = camadas; camadas = [];
+  setTimeout(() => fontes.forEach(f => { try { f.stop(); } catch { /* já parou */ } }), 1500);
 }
 
 // Chamado ao mudar ajustes e a cada gesto (o navegador só libera o áudio depois de um gesto).
