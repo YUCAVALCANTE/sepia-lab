@@ -169,9 +169,11 @@ export function etapa(ctx, def) {
         pts.push(alvo);
         echo.setAttribute('transform', `translate(${alvo.x} ${alvo.y - (p.pos === 'base' ? 0 : 24)})`);
         caminho.setAttribute('points', pts.map(q => `${q.x},${q.y}`).join(' '));
+        ctx.som('motor');
         ctx.log(p.op === 'voltar' ? tx(cart.voltar) : tx(cart.ir).replace('{n}', p.pos));
       } else if (p.op === 'registrar') {
         marcasPontos[p.pos]?.classList.add('registrado');
+        ctx.som('sonar');
         ctx.log(`${tx(cart.registrar)}: ${rota.find(q => q.id === p.pos).prof} m`);
       }
       if (espera) await new Promise(r => setTimeout(r, espera));

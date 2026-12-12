@@ -1,6 +1,7 @@
 // Sepia.lab: peças de interface reutilizadas por todas as telas e missões.
 import { t, tx } from './i18n.js';
 import { estado } from './estado.js';
+import { tocar } from './audio.js';
 
 // Cria elementos: h('button', {class:'btn', onclick}, 'Texto', filho...)
 export function h(tag, attrs = {}, ...filhos) {
@@ -44,28 +45,8 @@ export function calmo() {
   return estado().ajustes.movimento || matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-// Sons curtos sintetizados (nada de arquivos). Desligados por padrão; nada essencial depende deles.
-let ctxAudio;
-export function som(tipo) {
-  if (!estado().ajustes.som) return;
-  try {
-    ctxAudio = ctxAudio || new (window.AudioContext || window.webkitAudioContext)();
-    const notas = { ok: [660, 880], erro: [330, 262], clique: [520], fim: [523, 659, 784] }[tipo] || [440];
-    notas.forEach((f, i) => {
-      const o = ctxAudio.createOscillator();
-      const g = ctxAudio.createGain();
-      o.type = 'sine';
-      o.frequency.value = f;
-      const t0 = ctxAudio.currentTime + i * 0.09;
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(0.08, t0 + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
-      o.connect(g).connect(ctxAudio.destination);
-      o.start(t0);
-      o.stop(t0 + 0.25);
-    });
-  } catch { /* sem áudio, sem problema */ }
-}
+// Sons: tudo sintetizado em js/audio.js (fundo do mar). Nada essencial depende deles.
+export function som(tipo) { tocar(tipo, estado().ajustes); }
 
 // Ícones simples em linha
 const IC = {
@@ -86,45 +67,105 @@ const IC = {
   mais: 'M12 5v14 M5 12h14',
   lupa: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M21 21l-4.3-4.3',
   onda: 'M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0',
+  somLig: 'M11 5L6 9H2v6h4l5 4z M15.5 8.5a5 5 0 0 1 0 7 M19 5a10 10 0 0 1 0 14',
+  somDes: 'M11 5L6 9H2v6h4l5 4z M22 9l-6 6 M16 9l6 6',
 };
 export function ic(nome, cls = 'ic') {
   return s('svg', { class: cls, viewBox: '0 0 24 24', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, s('path', { d: IC[nome] || '' }));
 }
 
-// Retratos dos personagens
-export function retrato(quem) {
-  if (quem === 'sepia') return h('img', { class: 'retrato', src: 'img/sepia-rosto.svg', alt: '', width: 72, height: 72 });
-  const svg = s('svg', { class: 'retrato', viewBox: '0 0 72 72', 'aria-hidden': 'true' });
-  svg.append(s('circle', { cx: 36, cy: 36, r: 34, fill: '#183A43', stroke: '#9CC3C0', 'stroke-width': 2 }));
-  if (quem === 'echo') {
-    svg.append(
+// Retratos dos personagens. Sepia: SVG animado (braços, barbatana, olhos); com movimento reduzido, a versão parada.
+export function srcSepia(rosto = false) {
+  return `img/sepia${rosto ? '-rosto' : ''}${calmo() ? '-parada' : ''}.svg`;
+}
+
+// Lumen: robozinho flutuante com tela-rosto. Humores: neutro, feliz, pensando, erro (classe no svg).
+function lumenSVG() {
+  const svg = s('svg', { class: 'retrato lumen-viva', viewBox: '0 0 72 72', 'aria-hidden': 'true' });
+  svg.append(
+    s('circle', { cx: 36, cy: 36, r: 34, fill: '#183A43', stroke: '#9CC3C0', 'stroke-width': 2 }),
+    s('ellipse', { class: 'l-sombra', cx: 36, cy: 61, rx: 11, ry: 2.4, fill: '#0B1F25', opacity: '.7' }),
+    s('g', { class: 'l-corpo' },
+      // jato de propulsão
+      s('path', { class: 'l-jato', d: 'M32 52 L36 60 L40 52 Z', fill: '#D9AA60' }),
+      // antena
+      s('path', { d: 'M36 18 V11', stroke: '#BFE6DF', 'stroke-width': 2, 'stroke-linecap': 'round' }),
+      s('circle', { class: 'l-luz', cx: 36, cy: 9.5, r: 3.2, fill: '#F2C879' }),
+      // aletas laterais
+      s('path', { class: 'l-aleta l-aleta-e', d: 'M16 32 L9 27 L10 40 L16 38 Z', fill: '#16605E', stroke: '#BFE6DF', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }),
+      s('path', { class: 'l-aleta l-aleta-d', d: 'M56 32 L63 27 L62 40 L56 38 Z', fill: '#16605E', stroke: '#BFE6DF', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }),
+      // corpo e tela
+      s('rect', { x: 15, y: 18, width: 42, height: 34, rx: 13, fill: '#207C79', stroke: '#BFE6DF', 'stroke-width': 2 }),
+      s('rect', { x: 20, y: 23, width: 32, height: 21, rx: 8, fill: '#0F2930' }),
+      s('path', { d: 'M23 26 q4-2 9-2', stroke: '#2E6F73', 'stroke-width': 1.6, 'stroke-linecap': 'round', fill: 'none' }),
+      // olhos (neutro)
+      s('g', { class: 'l-olhos' },
+        s('rect', { class: 'l-olho', x: 26, y: 29, width: 6, height: 8, rx: 3, fill: '#BFF3EA' }),
+        s('rect', { class: 'l-olho', x: 40, y: 29, width: 6, height: 8, rx: 3, fill: '#BFF3EA' })),
+      // olhos felizes ^ ^
+      s('path', { class: 'l-feliz', d: 'M26 35 l3-4 3 4 M40 35 l3-4 3 4', stroke: '#BFF3EA', 'stroke-width': 2.2, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
+      // erro: X X
+      s('path', { class: 'l-x', d: 'M26 30 l6 6 M32 30 l-6 6 M40 30 l6 6 M46 30 l-6 6', stroke: '#F29A80', 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
+      // pensando: três pontinhos
+      s('g', { class: 'l-pontos', fill: '#BFF3EA' },
+        s('circle', { cx: 28, cy: 33.5, r: 2.2 }), s('circle', { cx: 36, cy: 33.5, r: 2.2 }), s('circle', { cx: 44, cy: 33.5, r: 2.2 })),
+      // boca de LED
+      s('rect', { class: 'l-boca', x: 31, y: 39.5, width: 10, height: 2, rx: 1, fill: '#D9AA60' }),
+      // varredura da tela
+      s('rect', { class: 'l-scan', x: 20, y: 23, width: 32, height: 3, fill: '#BFF3EA', opacity: '.12' })));
+  return svg;
+}
+
+export function humorLumen(humor, ms = 1800) {
+  document.querySelectorAll('.lumen-viva').forEach(el => {
+    el.classList.remove('feliz', 'erro', 'pensando');
+    if (humor && humor !== 'neutro') el.classList.add(humor);
+    clearTimeout(el._t);
+    if (ms) el._t = setTimeout(() => el.classList.remove(humor), ms);
+  });
+}
+
+// Echo: sonda com lente que procura, luz da antena piscando e anéis de sonar saindo
+function echoSVG() {
+  const svg = s('svg', { class: 'retrato echo-viva', viewBox: '0 0 72 72', 'aria-hidden': 'true' });
+  svg.append(
+    s('circle', { cx: 36, cy: 36, r: 34, fill: '#183A43', stroke: '#9CC3C0', 'stroke-width': 2 }),
+    s('circle', { class: 'e-anel', cx: 36, cy: 38, r: 18, fill: 'none', stroke: '#9CC3C0', 'stroke-width': 1.5 }),
+    s('circle', { class: 'e-anel e-anel2', cx: 36, cy: 38, r: 18, fill: 'none', stroke: '#9CC3C0', 'stroke-width': 1.5 }),
+    s('g', { class: 'e-corpo' },
       s('path', { d: 'M36 14v-6', stroke: '#9CC3C0', 'stroke-width': 2.5, 'stroke-linecap': 'round' }),
-      s('circle', { cx: 36, cy: 7, r: 3, fill: '#D9AA60' }),
-      s('ellipse', { cx: 36, cy: 38, rx: 26, ry: 6, fill: 'none', stroke: '#9CC3C0', 'stroke-width': 2.5 }),
+      s('circle', { class: 'e-luz', cx: 36, cy: 7, r: 3, fill: '#D9AA60' }),
+      s('ellipse', { class: 'e-orbita', cx: 36, cy: 38, rx: 26, ry: 6, fill: 'none', stroke: '#9CC3C0', 'stroke-width': 2.5 }),
       s('circle', { cx: 36, cy: 38, r: 18, fill: '#9CC3C0', stroke: '#E4F0EC', 'stroke-width': 1.5 }),
       s('path', { d: 'M18 38a18 18 0 0 0 36 0z', fill: '#4B7F82' }),
-      s('circle', { cx: 41, cy: 41, r: 7, fill: '#0F2930', stroke: '#E4F0EC', 'stroke-width': 1.5 }),
-      s('circle', { cx: 41, cy: 41, r: 3.6, fill: '#F2C879' }));
-  } else if (quem === 'ada') {
+      s('g', { class: 'e-lente' },
+        s('circle', { cx: 39, cy: 40, r: 7, fill: '#0F2930', stroke: '#E4F0EC', 'stroke-width': 1.5 }),
+        s('circle', { class: 'e-pupila', cx: 39, cy: 40, r: 3.6, fill: '#F2C879' }),
+        s('circle', { cx: 37, cy: 38, r: 1.2, fill: '#FFF8E6' }))));
+  return svg;
+}
+
+export function retrato(quem) {
+  if (quem === 'sepia') return h('img', { class: 'retrato sepia-viva', src: srcSepia(true), alt: '', width: 72, height: 72 });
+  if (quem === 'lumen') return lumenSVG();
+  if (quem === 'echo') return echoSVG();
+  const svg = s('svg', { class: `retrato ${quem}-viva`, viewBox: '0 0 72 72', 'aria-hidden': 'true' });
+  svg.append(s('circle', { cx: 36, cy: 36, r: 34, fill: '#183A43', stroke: '#9CC3C0', 'stroke-width': 2 }));
+  if (quem === 'ada') {
     svg.append(
       s('rect', { x: 18, y: 18, width: 36, height: 38, rx: 4, fill: '#2B5A5E', stroke: '#9CC3C0', 'stroke-width': 2 }),
-      s('rect', { x: 22, y: 23, width: 28, height: 12, rx: 2, fill: '#F6F0DF' }),
+      s('rect', { class: 'a-gaveta', x: 22, y: 23, width: 28, height: 12, rx: 2, fill: '#F6F0DF' }),
       s('rect', { x: 22, y: 39, width: 28, height: 12, rx: 2, fill: '#F6F0DF' }),
-      s('path', { d: 'M32 29h8 M32 45h8', stroke: '#B9654D', 'stroke-width': 2.5, 'stroke-linecap': 'round' }),
-      s('path', { d: 'M40 12l10 4-4 9', fill: '#D9AA60' }));
+      s('path', { class: 'a-gaveta', d: 'M32 29h8', stroke: '#B9654D', 'stroke-width': 2.5, 'stroke-linecap': 'round' }),
+      s('path', { d: 'M32 45h8', stroke: '#B9654D', 'stroke-width': 2.5, 'stroke-linecap': 'round' }),
+      s('path', { class: 'a-marca', d: 'M40 12l10 4-4 9', fill: '#D9AA60' }));
   } else if (quem === 'marea') {
-    svg.append(
+    svg.append(s('g', { class: 'm-corpo' },
       s('circle', { cx: 36, cy: 34, r: 19, fill: '#D9AA60', stroke: '#F6E3B4', 'stroke-width': 2 }),
       s('circle', { cx: 36, cy: 34, r: 11, fill: '#183A43', stroke: '#6B4521', 'stroke-width': 2 }),
-      s('path', { d: 'M30 30q6-5 12 0', stroke: '#9CC3C0', 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round' }),
+      s('path', { class: 'm-reflexo', d: 'M30 30q6-5 12 0', stroke: '#9CC3C0', 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round' }),
       s('circle', { cx: 20, cy: 34, r: 3.5, fill: '#B07A40' }), s('circle', { cx: 52, cy: 34, r: 3.5, fill: '#B07A40' }),
-      s('rect', { x: 24, y: 52, width: 24, height: 7, rx: 3, fill: '#B07A40' }));
-  } else if (quem === 'lumen') {
-    svg.append(
-      s('path', { d: 'M36 12l20 12v24L36 60 16 48V24z', fill: '#207C79', stroke: '#BFE6DF', 'stroke-width': 2 }),
-      s('circle', { cx: 36, cy: 36, r: 11, fill: '#F6F0DF' }),
-      s('circle', { cx: 36, cy: 36, r: 6, fill: '#D9AA60' }),
-      s('path', { d: 'M36 18v4 M36 50v4 M21 27l3.5 2 M47.5 43l3.5 2 M21 45l3.5-2 M47.5 29l3.5-2', stroke: '#BFE6DF', 'stroke-width': 2, 'stroke-linecap': 'round' }));
+      s('rect', { x: 24, y: 52, width: 24, height: 7, rx: 3, fill: '#B07A40' })));
   }
   return svg;
 }

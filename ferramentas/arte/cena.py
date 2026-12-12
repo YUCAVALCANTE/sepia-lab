@@ -1,15 +1,16 @@
 """Gera o estudo visual do Observatório Nereida (arte conceitual do Sepia.lab).
 
-Uso: python3 cena.py saida.svg [--en] [--sem-texto]
+Uso: python3 cena.py saida.svg [--en] [--sem-texto] [--viva]
 """
 import math, random, re, sys
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 import sepia
 
 W, H = 1500, 720
+VIVA = "--viva" in sys.argv
 
 def corpo_sepia():
-    s = sepia.svg(False)
+    s = sepia.svg(False, VIVA)
     inner = s.split(">", 1)[1].rsplit("</svg>", 1)[0]
     inner = re.sub(r"<title.*?</title>|<desc.*?</desc>", "", inner, flags=re.S)
     return inner
@@ -97,7 +98,10 @@ def svg(en=False, texto=True):
     sonar = []
     for i, r in enumerate((120, 175, 235, 300, 370)):
         sonar.append(f'<circle cx="{sx}" cy="{sy}" r="{r}" fill="none" stroke="#7FC8C2" stroke-width="{1.6 - i * 0.2:.1f}" opacity="{0.42 - i * 0.07:.2f}"/>')
-    sonar.append(f'<path d="M{sx + 235 * math.cos(-0.9):.1f} {sy + 235 * math.sin(-0.9):.1f} A235 235 0 0 1 {sx + 235 * math.cos(-0.2):.1f} {sy + 235 * math.sin(-0.2):.1f}" fill="none" stroke="#BFE6DF" stroke-width="3" stroke-linecap="round" opacity=".55"/>')
+    sonar.append(f'<path d="M{sx + 235 * math.cos(-0.9):.1f} {sy + 235 * math.sin(-0.9):.1f} A235 235 0 0 1 {sx + 235 * math.cos(-0.2):.1f} {sy + 235 * math.sin(-0.2):.1f}" fill="none" stroke="#BFE6DF" stroke-width="3" stroke-linecap="round" opacity=".55">' + (f'<animateTransform attributeName="transform" type="rotate" from="0 {sx} {sy}" to="360 {sx} {sy}" dur="14s" repeatCount="indefinite"/>' if VIVA else '') + '</path>')
+    if VIVA:
+        for atraso in (0, 2):
+            sonar.append(f'<circle cx="{sx}" cy="{sy}" r="60" fill="none" stroke="#BFE6DF" stroke-width="2"><animate attributeName="r" values="60;280" dur="4s" begin="{atraso}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0" dur="4s" begin="{atraso}s" repeatCount="indefinite"/></circle>')
     # sonda Echo e seu cone de luz com leituras
     ex, ey = 1170, 210
     cone = f'<path d="M{ex - 8} {ey + 20} L{ex - 120} 590 L{ex + 110} 590 L{ex + 8} {ey + 20} Z" fill="url(#gCone)"/>'
