@@ -4,13 +4,14 @@
 
 ## Resumo
 
-Quem joga sem conta não envia nada a ninguém: não há cookies, métricas, anúncios nem chamadas a outros sites, e o progresso fica só no navegador. A conta é **opcional** (a mesma da Code Fauna, usada pelo Coral.py e pelo Silk.web): quem entra com Google, GitHub ou Microsoft tem o progresso guardado no Supabase, pode baixar os dados e apagar a conta quando quiser.
+Quem joga sem conta não tem nada pessoal enviado a ninguém: não há cookies, anúncios nem rastreadores, e o progresso fica só no navegador. O jogo grava **métricas anônimas e opcionais** (em que missão as pessoas param, que etapas mais confundem), sem nome, conta ou identificador, que podem ser desligadas nos ajustes e não saem com Não rastrear ligado; os números agregados ficam abertos em `numeros.html`. A conta é **opcional** (a mesma da Code Fauna, usada pelo Coral.py e pelo Silk.web): quem entra com Google, GitHub ou Microsoft tem o progresso guardado no Supabase, pode baixar os dados e apagar a conta quando quiser.
 
 ## O que foi verificado
 
 | Item | Resultado | Como foi verificado |
 |---|---|---|
-| Requisições a terceiros sem conta | Nenhuma | Playwright jogando com todas as requisições registradas: todas para a própria origem (`testes/e2e/conta.cjs`, caso 1) |
+| Requisições a terceiros sem conta | Só os eventos anônimos das métricas, para o Supabase da Code Fauna. No `localhost`, com o ajuste desligado ou com Não rastrear/GPC, nenhuma | `testes/e2e/conta.cjs` (caso 1) e `testes/e2e/metricas.cjs` |
+| Métricas anônimas | Cada evento leva só jogo, tipo, idioma, missão, etapa, acerto e um detalhe curto (nível de pista, placar da revisão, mensagem de erro de JavaScript). Sem identificador fixo, sem cookies; a tabela aceita só inserção pela API e os números saem agregados pela função `painel` | `js/metricas.js`, `supabase/esquema.sql`, `testes/e2e/metricas.cjs` |
 | Conta opcional | Biblioteca do Supabase servida pelo próprio site e carregada só ao abrir "Entrar" ou com sessão guardada; login com PKCE; o código sai do endereço logo após a volta | `js/conta.js`, `testes/e2e/conta.cjs` |
 | Dados na nuvem | Só o progresso (missões, caderno, notas, XP); idioma e ajustes ficam no aparelho. Regras de acesso no banco: cada pessoa só lê e grava a própria linha | `supabase/esquema.sql` |
 | Sair e apagar a conta | Sair apaga o progresso do navegador; "Apagar minha conta" remove a conta e o progresso de todos os jogos; "Baixar meus dados" exporta JSON | `js/conta.js` |
@@ -28,7 +29,7 @@ Quem joga sem conta não envia nada a ninguém: não há cookies, métricas, an�
 
 ## Pessoas menores de idade
 
-Sem conta, nada é coletado nem enviado, e o jogo pode ser usado em escolas sem cadastro. A única informação guardada (no próprio aparelho) são as respostas e anotações do caderno. Em computadores compartilhados, oriente a usar "Apagar todo o progresso" ao terminar.
+Sem conta, nada pessoal é coletado, e o jogo pode ser usado em escolas sem cadastro. As métricas anônimas não identificam ninguém; se a escola preferir, basta desligá-las nos ajustes ou ligar o Não rastrear do navegador. A única informação guardada (no próprio aparelho) são as respostas e anotações do caderno. Em computadores compartilhados, oriente a usar "Apagar todo o progresso" ao terminar.
 
 ## Limites
 

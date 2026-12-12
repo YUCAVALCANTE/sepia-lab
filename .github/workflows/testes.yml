@@ -54,3 +54,5 @@ jobs:
         run: node testes/e2e/retencao.cjs
       - name: Revisão espaçada e meta semanal
         run: node testes/e2e/revisao.cjs
+      - name: Métricas anônimas e números abertos
+        run: node testes/e2e/metricas.cjs

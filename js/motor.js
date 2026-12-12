@@ -6,6 +6,7 @@ import { h, ic, fala, retorno, escolha, anunciar, som, limpar, humorLumen, calmo
 import * as E from './estado.js';
 import { TIPOS } from './missoes/index.js';
 import { seloSVG } from './conquistas.js';
+import { ev } from './metricas.js';
 
 // Lembrete na agenda: evento às 19h do dia escolhido, com link para continuar.
 function baixarLembrete(dias, proxima) {
@@ -46,6 +47,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
   const salvo = E.estado().missoes[def.id];
   const retomando = !apenasTransferencia && salvo && !salvo.concluida && salvo.passo > 0 && salvo.passo < passos.length - 1;
   if (retomando) atual = salvo.passo;
+  ev('licao_inicio', { licao: def.id, detalhe: apenasTransferencia ? 'transferencia' : retomando ? `retomada:${atual}` : undefined });
 
   // ---------- estrutura da tela ----------
   const progresso = h('ol', { class: 'trilha', 'aria-label': t('etapa', { a: '', b: '' }).trim() });
@@ -137,10 +139,11 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
       transf: passo.fase === 'transf',
       pistas: (p, aoDemonstrar) => montarPistas(p, aoDemonstrar),
       previsao: texto => E.registrarPrevisao(def.id, texto),
-      erro: texto => E.registrarErro(def.id, idEtapa, texto),
+      erro: texto => { E.registrarErro(def.id, idEtapa, texto); ev('resposta', { licao: def.id, exercicio: `${def.mundo}.${idEtapa}`, acertou: false }); },
       retorno: (tipoR, titulo, texto) => { limpar(area).append(retorno(tipoR, titulo, texto)); if (tipoR === 'nao') { som('erro'); humorLumen('erro'); } else if (tipoR === 'quase') humorLumen('pensando'); },
       concluir: (texto) => {
         const xp = E.registrarEtapa(def.id, idEtapa, { pistaMax, demo, transf: passo.fase === 'transf' });
+        ev('resposta', { licao: def.id, exercicio: `${def.mundo}.${idEtapa}`, acertou: true, detalhe: `pistas:${pistaMax}${demo ? ':demo' : ''}` });
         xpVisita += xp;
         som('ok'); humorLumen('feliz');
         const ultimo = passos[atual + 1]?.fase === 'caderno';
@@ -247,7 +250,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
     });
     const notas = h('textarea', { id: 'notas-missao', rows: 3, placeholder: t('notasPh') }, E.estado().notas[def.id] || '');
     notas.addEventListener('input', () => E.salvarNota(def.id, notas.value));
-    const fim = h('div', { class: 'acoes', hidden: true }, h('button', { class: 'btn', onclick: () => { E.concluirMissao(def.id); som('fim'); avancar(); } }, t('concluirMissao'), ic('ok')));
+    const fim = h('div', { class: 'acoes', hidden: true }, h('button', { class: 'btn', onclick: () => { E.concluirMissao(def.id); ev('licao_fim', { licao: def.id, acertou: !Object.values(E.missao(def.id).etapas).some(e => e.demo) }); som('fim'); avancar(); } }, t('concluirMissao'), ic('ok')));
     bancada.append(
       h('section', { class: 'nota-caderno' }, h('h3', {}, tx(c.pergunta)), esc.el),
       h('section', { class: 'nota-caderno limites' }, h('h3', {}, t('limites')), h('p', {}, tx(c.limites))),

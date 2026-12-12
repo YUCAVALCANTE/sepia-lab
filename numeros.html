@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Números abertos · Sepia.lab</title>
+<meta name="description" content="Números agregados e anônimos do Sepia.lab: quantas pessoas começam e terminam cada missão e quais etapas mais confundem.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#183A43">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="css/fontes.css">
+<link rel="stylesheet" href="css/lab.css">
+<style>
+  .numeros { position: relative; z-index: 1; max-width: 900px; margin: 2rem auto; padding: 1.5rem clamp(1rem, 4vw, 2.5rem); background: var(--papel); border-radius: var(--r); box-shadow: var(--sombra); }
+  .numeros h1 { font-family: var(--serif); color: var(--abissal); margin-top: 0; }
+  .numeros h2 { font-family: var(--serif); color: var(--abissal); margin-top: 2rem; }
+  .numeros table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .numeros th, .numeros td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  .numeros td.n, .numeros th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .numeros .grandes { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .numeros .grande { flex: 1 1 10rem; background: var(--petroleo-claro); border-radius: var(--r2); padding: .8rem 1rem; }
+  .numeros .grande b { display: block; font-size: 1.8rem; font-family: var(--serif); color: var(--abissal); }
+  .numeros .barra { display: inline-block; height: .6rem; background: var(--petroleo); border-radius: 4px; vertical-align: middle; margin-left: .4rem; }
+  .numeros .topo { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .numeros select, .numeros button { font: inherit; min-height: 44px; }
+  .numeros a { color: var(--petroleo-txt); }
+</style>
+</head>
+<body>
+<main class="numeros" id="conteudo" tabindex="-1">
+  <div class="topo">
+    <a href="./">&lt; Sepia.lab</a>
+    <button type="button" id="idioma">English</button>
+  </div>
+  <h1 id="titulo">Números abertos</h1>
+  <p id="intro">Estes números são anônimos e agregados: nenhum nome, conta, e-mail, IP ou identificador é guardado. Servem para saber em que missão as pessoas param e que etapas mais confundem, e melhorar o jogo a partir disso. As métricas podem ser desligadas nos ajustes do jogo e nada é enviado com "Não rastrear" ligado.</p>
+  <p><label for="dias" id="rotulo-dias">Período</label>
+    <select id="dias"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="365">365 dias</option></select></p>
+  <div id="saida" aria-live="polite"><p>Carregando…</p></div>
+</main>
+<script type="module" src="js/numeros.js"></script>
+</body>
+</html>
