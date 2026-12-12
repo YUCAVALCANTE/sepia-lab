@@ -105,6 +105,8 @@ function telaCertificadoCurso(main, C) {
     try {
       const cert = await emitirCertificado(campo.value.trim() || nomeAtual());
       st.certificado = { codigo: cert.codigo, nome: cert.nome, url: cert.url, qr: cert.qr, em: cert.emitido_em };
+      const carga = main.querySelector('.cert-carga');
+      if (carga) carga.textContent = t('certCarga', { n: cargaHoraria() });
       E.salvar();
       mostrarCodigo(st.certificado);
       limpar(status).append(h('p', { class: 'ok' }, t('certEmitido')));
@@ -134,6 +136,7 @@ function telaCertificadoCurso(main, C) {
     h('p', { class: 'cert-texto' }, t('certCertifica'), ' ', nomeTxt, ' ', t('certCursoConcluiu', { n: total })),
     h('ul', { class: 'cert-mundos' }, C.eixos.map(eixo => h('li', {}, h('b', {}, tx(eixo.ato)), ` · ${tx(eixo.nome)}`))),
     h('div', { class: 'cert-selos' }, CONQUISTAS.map(c => h('span', { class: 'selo ganho' }, seloSVG(c), h('small', {}, tx(c.nome))))),
+    h('p', { class: 'cert-carga' }, t('certCarga', { n: cargaHoraria() })),
     h('p', { class: 'cert-data' }, dataLonga(quando)),
     validacao,
     h('p', { class: 'cert-nota' }, t('certNota')));
@@ -143,6 +146,13 @@ function telaCertificadoCurso(main, C) {
     h('h1', { tabindex: '-1' }, t('certCursoTitulo')),
     blocoEmitir, certificado,
     h('div', { class: 'acoes esq' }, h('button', { class: 'btn alt', onclick: () => window.print() }, ic('baixar'), t('certImprimir')))));
+}
+
+// Carga horária do curso completo: o número oficial fica no hub (CodeFaunaCertificado.cargaHoraria,
+// docs/certificados.md). Antes de o ajudante do hub carregar, usa a mesma estimativa daqui.
+const CARGA_HORAS = 3;
+function cargaHoraria() {
+  return window.CodeFaunaCertificado?.cargaHoraria?.('lab') || CARGA_HORAS;
 }
 
 // ---------- portfólio: uma página HTML independente com todo o percurso ----------

@@ -14,7 +14,7 @@ const feito=()=>({etapas:{},transf:{ok:true,demo:false,em:1},caderno:{ok:true,es
 const tudo=()=>Object.fromEntries(ORDEM.map(id=>[id,feito()]));
 const base=m=>JSON.stringify({versao:2,lang:'pt',viuAbertura:true,ajustes:{movimento:true,ambiente:false,efeitos:false},missoes:m,notas:{},xp:0});
 // ajudante falso com a mesma interface do hub (emitir chama a função emitir_certificado do banco)
-const AJUDANTE=`window.CodeFaunaCertificado={VALIDAR:'https://yucavalcante.com/code-fauna/validar/',
+const AJUDANTE=`window.CodeFaunaCertificado={cargaHoraria:j=>({lab:3})[j]||null,VALIDAR:'https://yucavalcante.com/code-fauna/validar/',
   urlValidacao:c=>'https://yucavalcante.com/code-fauna/validar/?c='+c,
   async emitir(sb,jogo,nome){const r=await sb.rpc('emitir_certificado',{p_jogo:jogo,p_nome:nome});
     if(r.error){const m=['precisa_entrar','curso_incompleto','nome_invalido','curso_sem_certificado'].find(x=>String(r.error.message).includes(x))||'rede';const e=Object.assign(new Error(m),{motivo:m});try{Object.assign(e,JSON.parse(r.error.details))}catch(_){}throw e}
@@ -48,6 +48,7 @@ async function abrir(b,{missoes,logado,incompleto}){
     ok(await p.getByRole('heading',{name:'Certificado do curso'}).count()===1,'mapa leva ao certificado do curso');
     ok(await p.getByText('Entre com a sua conta Code Fauna para emitir o certificado com código de validação.').count()===1,'sem conta: pede para entrar');
     ok(await p.locator('.cert-codigo').count()===0,'sem conta: nenhum código');
+    ok((await p.locator('.cert-carga').textContent())==='Carga horária: 3 horas','sem conta: mostra a carga horária');
     erros.push(...e);await ctx.close();}
   // 2
   {const {ctx,p,erros:e,ordem}=await abrir(b,{missoes:tudo(),logado:true});
@@ -57,6 +58,7 @@ async function abrir(b,{missoes,logado,incompleto}){
     await p.locator('.cert-codigo').waitFor({timeout:5000});
     ok((await p.locator('.cert-codigo').textContent())==='CF-SPL-7K3Q-92XM','mostra o código');
     ok(await p.locator('.cert-qr svg').count()===1,'mostra o QR code');
+    ok((await p.locator('.cert-carga').textContent())==='Carga horária: 3 horas','mostra a carga horária do hub');
     ok((await p.getByRole('link',{name:'yucavalcante.com/code-fauna/validar/'}).getAttribute('href')).endsWith('?c=CF-SPL-7K3Q-92XM'),'link para o validador');
     ok((await p.locator('.cert-nome').textContent())==='Marina T. Souza','nome emitido no certificado');
     await p.addScriptTag({content:fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8')});
