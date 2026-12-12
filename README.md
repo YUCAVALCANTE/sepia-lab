@@ -55,7 +55,12 @@ node --test testes/logica.test.mjs
 
 ## Licença
 
-Código sob [MIT](LICENSE). Conteúdo das missões (`conteudo/`) sob [CC BY 4.0](conteudo/LICENSE). O jogo não é uma certificação profissional.
+- Código: [AGPL-3.0](LICENSE). Pode estudar, modificar e redistribuir, mas quem publicar uma cópia ou versão modificada, mesmo só hospedando num site, precisa manter o código aberto sob a mesma licença.
+- Conteúdo (`conteudo/`) e arte original (`img/`): [CC BY-NC-SA 4.0](conteudo/LICENSE). Use em aulas e projetos sem fins lucrativos, citando a fonte. Uso comercial não é permitido.
+- Nomes e logos da Code Fauna e do Sepia.lab: [política de marca](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).
+- Versões publicadas até 12/12/2026 seguem sob MIT e CC BY 4.0 ([decisão 0009](https://github.com/YUCAVALCANTE/code-fauna/blob/main/decisoes/0009-licencas-da-colecao.md)).
+
+O jogo não é uma certificação profissional.
 
 ---
 
@@ -65,4 +70,4 @@ Código sob [MIT](LICENSE). Conteúdo das missões (`conteudo/`) sob [CC BY 4.0]
 
 This is the **prototype**: 5 playable missions (worlds 01, 03, 09, 10 and 16 of 18 planned), each with three-level hints, a transfer step and a field notebook. No account, no lives, no timer; progress stays in your browser. Keyboard-accessible, every chart has a table, and nothing depends on colour or sound alone.
 
-Run locally with `python3 -m http.server`. Code is MIT; mission content is CC BY 4.0.
+Run locally with `python3 -m http.server`. Code is AGPL-3.0; content and art are CC BY-NC-SA 4.0 (no commercial use); names and logos follow the [trademark policy](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).
