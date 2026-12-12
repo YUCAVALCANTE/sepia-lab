@@ -48,3 +48,5 @@ jobs:
         run: node testes/e2e/investigacoes.cjs
       - name: Auditoria de acessibilidade
         run: node testes/e2e/acessibilidade.cjs
+      - name: Conta opcional (Supabase simulado)
+        run: node testes/e2e/conta.cjs

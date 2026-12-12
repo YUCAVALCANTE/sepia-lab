@@ -6,7 +6,7 @@ O Sepia.lab é um site estático: HTML, CSS e JavaScript puro em módulos, sem e
 
 - **Mesma base da coleção.** Coral.py e Silk.web também são estáticos e sem build, o que mantém a manutenção simples e o custo zero.
 - **Sem Python no navegador.** Ao contrário do Coral.py, o Sepia.lab não executa código do jogador (o GDD diz que o código é representação opcional). Por isso não carrega o Pyodide e abre rápido.
-- **Sem conta no protótipo.** O GDD pede a primeira visita "sem pedir conta". O progresso fica no `localStorage`. Uma conta compartilhada da Code Fauna é uma possibilidade futura, não dependência.
+- **Conta opcional.** O GDD pede a primeira visita "sem pedir conta": o progresso fica no `localStorage` e ninguém precisa entrar. Quem quiser entra com a conta da Code Fauna (a mesma do Coral.py e do Silk.web, no Supabase) e o progresso vai para a nuvem. Veja [supabase/README.md](../supabase/README.md).
 - **Módulos ES em vez de um arquivo único.** O Silk.web tem um `jogo.js` grande e duplicado do Coral.py; aqui o motor foi separado em peças pequenas para que cada tipo de missão possa crescer sem mexer no resto.
 
 ## Estrutura
@@ -17,7 +17,10 @@ css/fontes.css             fontes servidas pelo próprio site (Atkinson Hyperleg
 css/lab.css                todo o visual (paleta do GDD, alto contraste, texto maior, movimento reduzido)
 js/app.js                  entrada: carrega o conteúdo, aplica ajustes, troca de tela pelo endereço (#/mapa, #/missao/<id>…)
 js/i18n.js                 textos fixos da interface em PT e EN; tx() lê textos {pt, en} do conteúdo
-js/estado.js               progresso e ajustes no localStorage, com versão e migração; rubrica de níveis 1 a 4
+js/estado.js               progresso e ajustes no localStorage, com versão e migração; rubrica de níveis 1 a 4;
+                           junta o progresso local com o da conta
+js/conta.js                conta opcional (Supabase): entrar, sair, sincronizar, baixar dados, apagar conta
+js/vendor/supabase.js      biblioteca do Supabase (MIT), carregada só quando alguém entra
 js/ui.js                   peças de tela: h(), ícones, retratos, falas, escolha acessível, figura com tabela
 js/grafico.js              gráficos SVG feitos à mão (pontos, dispersão, barras, linha, grade 10×10)
 js/audio.js                sons sintetizados com WebAudio: fundo do mar e efeitos, sem arquivos de áudio
@@ -34,6 +37,7 @@ fontes/                    arquivos woff2 e licenças
 ferramentas/arte/          scripts Python que desenham a Sepia e a cena do observatório
 testes/                    verificação do conteúdo (Python), das regras (node --test) e ponta a ponta (testes/e2e)
 ferramentas/gerar_sw.py    gera a lista offline do sw.js; gerar_matriz.py gera a matriz pedagógica
+supabase/                  SQL da tabela progresso_sepia e instruções
 sw.js                      funciona offline depois da primeira visita
 ```
 
@@ -79,6 +83,7 @@ XP: 10 por etapa, 20 pela transferência, 10 pelo caderno, só na primeira vez. 
 - `python testes/verificar_conteudo.py`: estrutura, as duas línguas em todo texto, 3 pistas por etapa, uma resposta certa por grupo, conceitos existentes e lista offline do `sw.js`.
 - `node --test testes/logica.test.mjs`: as regras de avaliação e a solubilidade de cada missão (as demonstrações resolvem, os números citados nos textos batem, as metas de limiar são alcançáveis).
 - `node testes/e2e/investigacoes.cjs`: joga até o fim cada missão de investigação com as respostas do próprio JSON.
+- `node testes/e2e/conta.cjs`: a conta opcional com o Supabase simulado (sem conta, nada sai; login, junção do progresso, saída).
 - `node testes/e2e/acessibilidade.cjs`: axe-core em todas as telas, em modo normal, alto contraste e celular.
 - Tudo roda no GitHub Actions a cada envio (`.github/workflows/testes.yml`).
 

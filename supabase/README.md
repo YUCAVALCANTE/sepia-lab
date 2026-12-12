@@ -1,0 +1,18 @@
+# Conta opcional (Supabase)
+
+O Sepia.lab usa a mesma conta da Code Fauna que o Coral.py e o Silk.web (mesmo projeto Supabase). Jogar sem conta continua valendo; quem entra tem o progresso salvo na nuvem.
+
+## Para ligar (uma vez, no painel do Supabase)
+
+1. **SQL Editor**: rode [`esquema.sql`](esquema.sql). Ele cria a tabela `progresso_sepia`, em que cada pessoa só lê e grava a própria linha.
+2. **Authentication → URL Configuration → Redirect URLs**: confira se `https://yucavalcante.com/sepia-lab/` é aceito (por exemplo, com `https://yucavalcante.com/**`). Sem isso, o login volta para a página inicial do site em vez do jogo.
+3. **Authentication → Sign In / Providers**: o jogo pergunta ao Supabase quais provedores estão ligados (Google, GitHub, Microsoft) e mostra só esses, os mesmos do Coral.py.
+
+## Como funciona
+
+- `js/conta.js` carrega a biblioteca do Supabase (`js/vendor/supabase.js`, versão 2.119.2, MIT, servida pelo próprio site) só quando a pessoa abre "Entrar" ou já tem uma sessão. Quem nunca entra não faz nenhuma requisição para fora.
+- Login com PKCE; a volta é para `/sepia-lab/` e o código sai do endereço logo depois.
+- A sessão fica na mesma chave do Coral.py e do Silk.web (mesmo domínio): quem já entrou num deles chega conectado.
+- Ao entrar, o progresso do navegador é juntado ao da conta (nada se perde) e enviado de volta. Idioma e ajustes ficam no aparelho.
+- Sair apaga o progresso deste navegador (pensando em computadores compartilhados). "Baixar meus dados" exporta um JSON; "Apagar minha conta" chama `apagar_minha_conta()`, que apaga a conta em todos os jogos.
+- Teste ponta a ponta com o Supabase simulado: `node testes/e2e/conta.cjs`.

@@ -534,3 +534,25 @@ html.contraste .tabela-dados tr.destaque { background: #FFF2B3; }
 .tabela-dados td { white-space: pre-wrap; }
 .codigo:focus-visible, .tabela-dados:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; }
 html { scroll-padding-top: 88px; }
+
+/* ---------- conta opcional ---------- */
+.conta-btn { width: auto; min-width: 42px; padding: 0 12px 0 8px; gap: 6px; display: inline-flex; align-items: center; border-radius: 999px; font-weight: 700; box-shadow: inset 0 0 0 2px rgba(156, 195, 192, .55); }
+.conta-btn.dentro { padding: 0; width: 42px; box-shadow: none; }
+.conta-btn .inicial { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--petroleo); color: var(--marfim); font: 700 1.05rem var(--serif); }
+@media (max-width: 560px) { .conta-btn .conta-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .conta-btn { padding: 0; width: 42px; } }
+.conta-corpo p { margin: 10px 0; }
+.provedores { display: grid; gap: 10px; margin: 16px 0; }
+.btn.provedor { justify-content: center; gap: 10px; width: 100%; }
+.marca-prov { width: 20px; height: 20px; flex: none; }
+.btn.prov-github { background: #24292F; color: #fff; box-shadow: 0 3px 0 #000; }
+.btn.prov-github:hover:not(:disabled) { background: #3A4048; }
+dialog.conta hr { border: 0; border-top: 1px solid var(--linha); margin: 18px 0 10px; }
+.aviso-apagar { color: var(--coral-txt); font-weight: 700; }
+html.contraste .conta-btn { box-shadow: inset 0 0 0 2px currentColor; }
+@media (max-width: 560px) {
+  .topo-in { gap: 6px; padding: 8px 12px; }
+  .marca { font-size: 1.12rem; gap: 8px; }
+  .marca img { width: 34px; height: 34px; }
+  .topo .icbtn, .conta-btn, .conta-btn.dentro { width: 38px; min-width: 38px; height: 38px; }
+  .idioma button { padding: 6px 8px; }
+}

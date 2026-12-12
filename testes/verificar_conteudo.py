@@ -176,8 +176,10 @@ for mid in citadas:
 sw = (RAIZ / "sw.js").read_text(encoding="utf-8")
 basico = set(re.findall(r'"([^"]+)"', sw.split("BASICO")[1].split("];")[0]))
 jogo = [p.relative_to(RAIZ).as_posix() for p in list((RAIZ / "js").rglob("*.js")) + list((RAIZ / "conteudo").rglob("*.json")) + list((RAIZ / "css").glob("*.css"))]
+# js/vendor/ (biblioteca do Supabase) fica de fora de propósito: só é baixada por quem entra na conta,
+# e o service worker a guarda na primeira vez que for usada.
 for a in jogo:
-    if a not in basico:
+    if a not in basico and not a.startswith("js/vendor/"):
         erro(f"sw.js: {a} não está em BASICO (não funcionaria offline)")
 for a in basico:
     if a != "./" and not (RAIZ / a).exists():

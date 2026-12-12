@@ -1,4 +1,5 @@
-// Sepia.lab: progresso e ajustes, guardados só no localStorage deste navegador.
+// Sepia.lab: progresso e ajustes, guardados no localStorage deste navegador.
+// Com a conta opcional da Code Fauna (js/conta.js), o progresso também vai para a nuvem; os ajustes ficam no aparelho.
 // O formato tem número de versão; ao mudar a estrutura, acrescente uma migração em migrar().
 
 const CHAVE = 'sepia-lab:v1';
@@ -29,6 +30,8 @@ function migrar(e) {
 
 let E = novo();
 let disponivel = true;
+let aoSalvar = null;
+export function quandoSalvar(fn) { aoSalvar = fn; }
 
 export function carregar() {
   try {
@@ -43,6 +46,56 @@ export function carregar() {
 export function salvar() {
   if (!disponivel) return;
   try { localStorage.setItem(CHAVE, JSON.stringify(E)); } catch { disponivel = false; }
+  aoSalvar?.();
+}
+
+// ---------- progresso na nuvem ----------
+// Só o progresso vai para a conta; idioma e ajustes são do aparelho.
+export function progresso() {
+  return { versao: VERSAO, missoes: E.missoes, notas: E.notas, xp: E.xp, viuAbertura: E.viuAbertura };
+}
+
+const melhorReg = (a, b) => !a ? b : !b ? a : (a.demo && !b.demo) ? b : (b.demo && !a.demo) ? a : (a.em || 0) <= (b.em || 0) ? a : b;
+const unir = (a = [], b = [], max, chave) => {
+  const vistos = new Set(), out = [];
+  [...a, ...b].forEach(x => { const k = chave ? chave(x) : JSON.stringify(x); if (!vistos.has(k)) { vistos.add(k); out.push(x); } });
+  return out.slice(-max);
+};
+function juntarMissao(a, b) {
+  if (!a) return b; if (!b) return a;
+  const etapas = { ...b.etapas };
+  Object.entries(a.etapas || {}).forEach(([k, v]) => { etapas[k] = melhorReg(v, etapas[k]); });
+  const cad = !a.caderno ? b.caderno : !b.caderno ? a.caderno : (b.caderno.ok && !a.caderno.ok) ? b.caderno : a.caderno;
+  const em = [a.concluidaEm, b.concluidaEm].filter(Boolean);
+  return {
+    ...b, ...a, etapas, transf: melhorReg(a.transf, b.transf), caderno: cad,
+    erros: unir(b.erros, a.erros, 40, x => `${x.etapa}|${x.texto}|${x.em}`).sort((x, y) => (x.em || 0) - (y.em || 0)),
+    previsoes: unir(b.previsoes, a.previsoes, 12, x => x),
+    concluida: !!(a.concluida || b.concluida), concluidaEm: em.length ? Math.min(...em) : undefined,
+    xp: Math.max(a.xp || 0, b.xp || 0),
+  };
+}
+
+// Junta o progresso deste navegador com o da conta: nada que foi feito em um dos dois se perde.
+export function juntarProgresso(nuvem) {
+  if (!nuvem || typeof nuvem !== 'object') return false;
+  const antes = JSON.stringify(progresso());
+  const missoes = { ...(nuvem.missoes || {}) };
+  Object.entries(E.missoes).forEach(([id, m]) => { missoes[id] = juntarMissao(m, missoes[id]); });
+  const notas = { ...(nuvem.notas || {}) };
+  Object.entries(E.notas).forEach(([id, n]) => { if (n && (!notas[id] || n.length >= notas[id].length)) notas[id] = n; });
+  E.missoes = missoes; E.notas = notas;
+  E.xp = Object.values(missoes).reduce((s, m) => s + (m.xp || 0), 0);
+  E.viuAbertura = !!(E.viuAbertura || nuvem.viuAbertura);
+  salvar();
+  return antes !== JSON.stringify(progresso());
+}
+
+// Ao sair da conta, o progresso some deste navegador (computador compartilhado); idioma e ajustes ficam.
+export function limparProgresso() {
+  const { lang, ajustes } = E;
+  E = novo(); E.lang = lang; E.ajustes = ajustes; E.viuAbertura = true;
+  salvar();
 }
 export function estado() { return E; }
 export function apagarTudo() {
