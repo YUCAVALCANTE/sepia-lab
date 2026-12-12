@@ -40,7 +40,7 @@ O protótipo passa de 3 para **5 missões**, todas com transferência e caderno,
 
 Total de ~36 minutos, dentro do formato de sessões de 5 a 15 minutos por missão (GDD, Dimensões).
 
-A mudança de escopo está registrada no hub da Code Fauna em `decisoes/0004-prototipo-do-sepia-lab.md`.
+A mudança de escopo está registrada no hub da Code Fauna em `decisoes/0007-prototipo-do-sepia-lab.md`.
 
 ## O que observar nos testes com pessoas
 
