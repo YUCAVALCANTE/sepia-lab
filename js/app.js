@@ -98,6 +98,7 @@ function trocarLang(l) {
 function rodape() {
   return h('footer', { class: 'rodape' },
     h('p', {}, h('a', { href: '#/sobre' }, t('sobre')), ' · ', h('a', { href: 'https://github.com/YUCAVALCANTE/sepia-lab' }, t('codigo')), ' · ', h('a', { href: '/code-fauna/' }, t('colecao'))),
+    h('p', { class: 'small' }, h('a', { href: '/code-fauna/privacidade/' + (getLang() === 'en' ? '#en' : '') }, t('privacidade')), ' · ', h('a', { href: '/code-fauna/termos/' + (getLang() === 'en' ? '#en' : '') }, t('termos'))),
     h('p', { class: 'small' }, 'Code Fauna · Different worlds. Different languages. One journey.'));
 }
 
