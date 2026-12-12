@@ -339,6 +339,10 @@ async function iniciar() {
   setLang(E.estado().lang || langInicial());
   aplicarAjustes();
   particulas();
+  // O topo fixo muda de altura (celular, texto maior, conta): a rolagem até um elemento focado deixa esse espaço livre.
+  const folga = () => { const tp = document.querySelector('.topo'); if (tp) document.documentElement.style.scrollPaddingTop = `${tp.offsetHeight + 12}px`; };
+  if ('ResizeObserver' in window) new ResizeObserver(folga).observe(app);
+  window.addEventListener('resize', folga);
   // o navegador só libera o áudio depois de um gesto: o primeiro clique ou tecla liga o ambiente
   const liberar = () => aplicarAudio(E.estado().ajustes, true);
   ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, liberar, { once: true }));
