@@ -98,7 +98,7 @@ def pagina_mundo(i, w):
 {extra}
 <p><a class="btn" href="../../#/missao/{m['id']}">Começar a investigação ({m['duracao']} min)</a></p>
 <nav class="mundo-nav" aria-label="Outros mundos">{nav}</nav>
-<p class="small">Sepia.lab é um curso gratuito e open source da Code Fauna para aprender lógica de programação, ciência de dados e inteligência artificial do zero, em português e inglês. <a href="../../">Ver os {len(mundos['mundos'])} mundos</a> · <a href="https://yucavalcante.com/code-fauna/">Code Fauna</a></p>
+<p class="small">Sepia.lab é um curso gratuito e open source da Code Fauna para aprender lógica de programação, ciência de dados e inteligência artificial do zero, em português e inglês. <a href="../../">Ver os {len(mundos['mundos'])} mundos</a> · <a href="https://yucavalcante.com/code-fauna/">Code Fauna</a> · <a href="https://yucavalcante.com/code-fauna/privacidade/">Privacidade</a> · <a href="https://yucavalcante.com/code-fauna/termos/">Termos de uso</a></p>
 </main>
 </body>
 </html>

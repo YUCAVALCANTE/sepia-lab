@@ -91,7 +91,7 @@ const UI = {
     sobre2: 'Esta é a versão 1.0: os 18 mundos do GDD, cada um com uma investigação completa, do primeiro algoritmo da Echo ao projeto final Operação Nereida. Todos os dados das oficinas são simulados e identificados como tal.',
     sobre3: 'Privacidade: não há cookies de rastreamento nem anúncios. As métricas são anônimas (sem nome, conta ou identificador) e podem ser desligadas nos ajustes. Sem conta, o progresso fica só no seu navegador e pode ser apagado nos ajustes. A conta é opcional (a mesma da Code Fauna): guarda só o progresso, e você pode baixar seus dados ou apagar a conta quando quiser.',
     sobre4: 'O jogo não é uma certificação profissional. As referências pedagógicas (como o marco de competências em IA da UNESCO) orientam a seleção de conteúdo, sem endosso.',
-    codigo: 'Código no GitHub', colecao: 'Conheça a Code Fauna',
+    codigo: 'Código no GitHub', colecao: 'Conheça a Code Fauna', privacidade: 'Privacidade', termos: 'Termos de uso',
     // tabelas e gráficos
     verTabela: 'Ver como tabela', verGrafico: 'Ver como gráfico', media: 'Média', mediana: 'Mediana', valor: 'Valor',
     simulado: 'Dados simulados', semana: 'Semana',
@@ -176,7 +176,7 @@ const UI = {
     sobre2: 'This is version 1.0: all 18 worlds from the GDD, each with a complete investigation, from Echo\'s first algorithm to the final project, Operation Nereida. All workshop data is simulated and labelled as such.',
     sobre3: 'Privacy: no tracking cookies or ads. Metrics are anonymous (no name, account or identifier) and can be turned off in Settings. Without an account, progress stays in your browser and can be erased in Settings. The account is optional (the same Code Fauna account): it keeps only your progress, and you can download your data or delete the account at any time.',
     sobre4: 'The game is not a professional certification. Educational references (such as UNESCO\'s AI competency framework) guide content selection, without endorsement.',
-    codigo: 'Code on GitHub', colecao: 'Discover Code Fauna',
+    codigo: 'Code on GitHub', colecao: 'Discover Code Fauna', privacidade: 'Privacy', termos: 'Terms of use',
     verTabela: 'Show as table', verGrafico: 'Show as chart', media: 'Mean', mediana: 'Median', valor: 'Value',
     simulado: 'Simulated data', semana: 'Week',
   },
