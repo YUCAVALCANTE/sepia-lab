@@ -24,6 +24,8 @@ jobs:
         run: for f in js/*.js js/missoes/*.js sw.js; do node --check "$f"; done
       - name: Estrutura do conteúdo
         run: python testes/verificar_conteudo.py
+      - name: Páginas para busca em dia (index.html e mundos/)
+        run: python ferramentas/gerar_paginas.py --verificar
       - name: Regras de avaliação e solubilidade das missões
         run: node --test testes/logica.test.mjs
 

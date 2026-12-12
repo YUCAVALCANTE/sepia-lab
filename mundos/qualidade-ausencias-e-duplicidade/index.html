@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qualidade, ausências e duplicidade: aula grátis de ciência de dados · Sepia.lab</title>
+<meta name="description" content="Aula grátis e do zero sobre qualidade, ausências e duplicidade: Dados ausentes, duplicados, tipos, chaves, unidade, filtragem, junções e agregação. Exemplo resolvido, conceitos e uma investigação para jogar no navegador.">
+<meta name="theme-color" content="#183A43">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="canonical" href="https://yucavalcante.com/sepia-lab/mundos/qualidade-ausencias-e-duplicidade/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sepia.lab">
+<meta property="og:title" content="Qualidade, ausências e duplicidade: aula grátis de ciência de dados · Sepia.lab">
+<meta property="og:description" content="Aula grátis e do zero sobre qualidade, ausências e duplicidade: Dados ausentes, duplicados, tipos, chaves, unidade, filtragem, junções e agregação. Exemplo resolvido, conceitos e uma investigação para jogar no navegador.">
+<meta property="og:url" content="https://yucavalcante.com/sepia-lab/mundos/qualidade-ausencias-e-duplicidade/">
+<meta property="og:image" content="https://yucavalcante.com/sepia-lab/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Qualidade, ausências e duplicidade: aula grátis de ciência de dados · Sepia.lab", "description": "Aula grátis e do zero sobre qualidade, ausências e duplicidade: Dados ausentes, duplicados, tipos, chaves, unidade, filtragem, junções e agregação. Exemplo resolvido, conceitos e uma investigação para jogar no navegador.", "url": "https://yucavalcante.com/sepia-lab/mundos/qualidade-ausencias-e-duplicidade/", "inLanguage": "pt-BR", "isAccessibleForFree": true, "educationalLevel": "Iniciante", "learningResourceType": "Aula interativa", "teaches": ["Qualidade de dados", "Valor ausente", "Chave e junção"], "isPartOf": {"@type": "Course", "name": "Sepia.lab: lógica de programação, dados e IA", "url": "https://yucavalcante.com/sepia-lab/"}}</script>
+</head>
+<body>
+<main class="pagina-mundo largura estreita" id="conteudo">
+<p class="kicker"><a href="../../">Sepia.lab</a> · Ato II · Observar · Mundo 08 · Cleaning</p>
+<h1>Qualidade, ausências e duplicidade</h1>
+<p class="lead">Dados ausentes, duplicados, tipos, chaves, unidade, filtragem, junções e agregação.</p>
+<p><a class="btn grande" href="../../#/missao/registros">Jogar este mundo grátis</a></p>
+<h2>A ideia em poucas palavras</h2>
+<p>Dados reais vêm com problemas: valores ausentes, duplicados, unidades trocadas. Corrigir bem é decidir caso a caso, sem apagar o que ainda vale. Uma chave identifica cada registro de forma única.</p>
+<h2>Exemplo resolvido</h2>
+<p><b>A planilha de mergulhos tem: M1 12 m; M2 vazio; M3 40 pés; M1 12 m de novo.</b></p>
+<ol><li>Duplicado: M1 aparece duas vezes com o mesmo valor. A chave M1 mostra que é o mesmo mergulho; fica um só.</li><li>Unidade: 40 pés ≈ 12,2 m. Converter em vez de apagar.</li><li>Ausente: M2 sem profundidade fica marcado como ausente, não vira 0. Zero seria um mergulho na superfície.</li></ol>
+<p>Cada correção fica anotada, para alguém conferir depois. Você vai fazer o mesmo com os registros do observatório.</p>
+<h2>Conceitos deste mundo</h2>
+<ul><li><b>Qualidade de dados</b>: Verificar ausências, duplicatas, tipos e unidades antes de analisar. Cada correção é uma decisão e deve ser registrada.</li><li><b>Valor ausente</b>: Um campo sem medida. Não é zero: deve ser marcado como ausente, tratado com método declarado e registrado.</li><li><b>Chave e junção</b>: A chave identifica cada registro e liga tabelas. Para juntar, as chaves precisam estar escritas exatamente do mesmo jeito.</li></ul>
+<h2>A investigação: Registros bagunçados</h2>
+<p>O arquivo das estações chegou com lacunas, repetições e unidades misturadas. Limpe sem apagar informação válida e registre cada decisão.</p>
+<p><b>Pergunta:</b> Que problema tem cada registro, e como corrigir sem perder informação válida?</p>
+<p><b>Você domina quando consegue:</b> Corrigir sem apagar informação válida e registrar as decisões.</p>
+
+<p><a class="btn" href="../../#/missao/registros">Começar a investigação (8 min)</a></p>
+<nav class="mundo-nav" aria-label="Outros mundos"><a href="../origem-populacao-amostra-e-vies/">← Origem, população, amostra e viés</a><a href="../media-mediana-dispersao-e-outliers/">Média, mediana, dispersão e outliers →</a></nav>
+<p class="small">Sepia.lab é um curso gratuito e open source da Code Fauna para aprender lógica de programação, ciência de dados e inteligência artificial do zero, em português e inglês. <a href="../../">Ver os 18 mundos</a> · <a href="https://yucavalcante.com/code-fauna/">Code Fauna</a></p>
+</main>
+</body>
+</html>
