@@ -59,7 +59,7 @@ Números em texto são localizados (vírgula em PT, ponto em EN). Veja [modelo-d
 
 ## Som e animação
 
-`js/audio.js` cria o ambiente (ruído marrom filtrado com oscilação lenta, cantos de baleia, sonar e bolhas, com reverberação gerada na hora) e os efeitos. Só toca depois do primeiro gesto e pausa com a aba oculta. Ambiente e efeitos têm liga/desliga e volume separados nos ajustes, e um botão de som no topo. A Sepia e a cena do observatório são SVGs com animação declarativa; Lumen, Echo, Marea e Ada são SVGs com CSS, e a Lumen muda de expressão com o retorno de cada resposta (`humorLumen`). Com movimento reduzido, entram as versões paradas.
+`js/audio.js` cria o ambiente (água em ondas irregulares, acordes graves que vêm e vão, baleias, sonar e bolhas, com reverberação gerada na hora; nada fica tocando igual o tempo todo) e os efeitos. Só toca depois do primeiro gesto e pausa com a aba oculta. Ambiente e efeitos têm liga/desliga e volume separados nos ajustes, e um botão de som no topo. A Sepia e a cena do observatório são SVGs com animação declarativa; Lumen, Echo, Marea e Ada são SVGs com CSS, e a Lumen muda de expressão com o retorno de cada resposta (`humorLumen`). Com movimento reduzido, entram as versões paradas.
 
 ## Progresso e níveis
 
