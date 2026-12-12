@@ -14,6 +14,7 @@ const feito=()=>({etapas:{},transf:{ok:true,demo:false,em:1},caderno:{ok:true},e
     await p.addInitScript(()=>{if(!localStorage.getItem('sepia-lab:v1'))localStorage.setItem('sepia-lab:v1',JSON.stringify({versao:2,lang:'pt',viuAbertura:true,ajustes:{movimento:true,ambiente:false,efeitos:false}}))});
     await p.goto(BASE+'#/missao/sensor-variaveis');
     for(let i=0;i<6;i++){const c=p.getByRole('button',{name:'Continuar',exact:true});if(await c.count()){await c.first().click();await p.waitForTimeout(80)}}
+    await p.getByRole('button',{name:'Já sei isso, pular a lição'}).click();await p.waitForTimeout(150);
     const etapa1=await p.locator('#titulo-etapa').textContent();
     await p.goto(BASE+'#/mapa');await p.waitForTimeout(300);
     ok(await p.getByRole('link',{name:/Continuar de onde parou: A leitura que dobrou/}).count()===1,'mapa oferece continuar de onde parou');

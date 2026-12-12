@@ -8,6 +8,7 @@ const T=v=>v&&typeof v==='object'&&'pt' in v?v.pt:String(v);
 const erros=[];p.on('pageerror',e=>erros.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/ERR_FAILED/.test(m.text()))erros.push(m.text())});
 await p.addInitScript(()=>{if(!localStorage.getItem('sepia-lab:v1'))localStorage.setItem('sepia-lab:v1',JSON.stringify({versao:2,lang:'pt',viuAbertura:true,ajustes:{movimento:true,ambiente:false,efeitos:false}}))});
 const mundos=JSON.parse(fs.readFileSync(RAIZ+'conteudo/mundos.json'));
+const LICOES=JSON.parse(fs.readFileSync(RAIZ+'conteudo/licoes.json')).licoes;
 const ids=process.argv[2]?[process.argv[2]]:mundos.ordemSugerida.filter(id=>JSON.parse(fs.readFileSync(RAIZ+`conteudo/missoes/${id}.json`)).tipo==='investigacao');
 const W=ms=>p.waitForTimeout(ms);
 async function avancarRetorno(){const bt=p.locator('.bancada > .area-retorno .acoes button').last();await bt.waitFor({timeout:3000});await bt.click();await W(150);}
@@ -49,6 +50,11 @@ for(const id of ids){
   try{
   await p.goto(BASE+'#/missao/'+id);await W(400);
   for(let i=0;i<d.abertura.length;i++){await p.getByRole('button',{name:'Continuar',exact:true}).click();await W(60);}
+  // lição curta: responde a pergunta rápida com a opção certa e começa a investigação
+  {const certa=LICOES[id].teste.opcoes.find(o=>o.ok);
+    await p.locator('.opcao',{hasText:T(certa.texto).slice(0,40)}).first().click();
+    await p.locator('.escolha .acoes button').first().click();await W(60);
+    await p.getByRole('button',{name:'Começar a investigação'}).click();await W(150);}
   const PARAR=process.argv[4]!==undefined?Number(process.argv[4]):-1;let ei=0;
   for(const e of [...d.etapas,d.transferencia]){
     const ps=e.partes||[e];

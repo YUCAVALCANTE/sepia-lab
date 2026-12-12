@@ -65,6 +65,7 @@ node testes/e2e/conta.cjs
 node testes/e2e/retencao.cjs
 node testes/e2e/revisao.cjs
 node testes/e2e/metricas.cjs
+node testes/e2e/licoes.cjs
 ```
 
 ## Documentação

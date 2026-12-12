@@ -9,7 +9,7 @@ import { progressoConquistas, seloSVG } from './conquistas.js';
 import { cartaoRevisao, telaRevisao } from './revisao.js';
 import { iniciarMetricas } from './metricas.js';
 
-const C = { mundos: null, eixos: null, ordem: [], missoes: {}, personagens: {}, biblioteca: [] };
+const C = { mundos: null, eixos: null, ordem: [], missoes: {}, personagens: {}, biblioteca: [], licoes: {} };
 const app = document.getElementById('app');
 
 async function json(caminho) {
@@ -19,9 +19,9 @@ async function json(caminho) {
 }
 
 async function carregarConteudo() {
-  const [m, p, b] = await Promise.all([json('conteudo/mundos.json'), json('conteudo/personagens.json'), json('conteudo/biblioteca.json')]);
+  const [m, p, b, l] = await Promise.all([json('conteudo/mundos.json'), json('conteudo/personagens.json'), json('conteudo/biblioteca.json'), json('conteudo/licoes.json')]);
   C.mundos = m.mundos; C.eixos = m.eixos; C.ordem = m.ordemSugerida;
-  C.personagens = p; C.biblioteca = b.conceitos;
+  C.personagens = p; C.biblioteca = b.conceitos; C.licoes = l.licoes;
   const ids = [...new Set(m.mundos.flatMap(w => w.missoes))];
   const lista = await Promise.all(ids.map(id => json(`conteudo/missoes/${id}.json`)));
   lista.forEach(d => { C.missoes[d.id] = d; });
@@ -356,7 +356,7 @@ function rotear() {
     limpar(app).append(topo('missao'), h('main', { id: 'conteudo', tabindex: '-1' }));
     document.title = `${tx(C.missoes[arg].titulo)} · Sepia.lab`;
     return telaMissao(app.querySelector('main'), C.missoes[arg], {
-      personagens: C.personagens, biblioteca: C.biblioteca, proxima: prox,
+      personagens: C.personagens, biblioteca: C.biblioteca, proxima: prox, licao: C.licoes[arg],
       apenasTransferencia: extra === 'transferencia' && !!E.estado().missoes[arg]?.concluida,
       aoSair: () => navegar('mapa'),
       conquistas: conquistasAtuais,

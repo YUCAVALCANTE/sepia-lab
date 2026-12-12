@@ -594,3 +594,14 @@ html.contraste .selo, html.contraste .conquistas h2 { color: #fff; }
 .revisao { color: var(--ink); background: var(--marfim); border-radius: 24px; padding: 26px; box-shadow: var(--sombra); }
 .rev-prog { font: 500 .85rem var(--mono); color: var(--petroleo-txt); margin: 0 0 6px; }
 .rev-pergunta { font-size: 1.2rem; margin: 6px 0 14px; }
+
+/* Lição curta antes de cada investigação e pausa sugerida */
+.licao-ideia { font-size: 1.08rem; }
+.exemplo-resolvido { background: var(--papel); border: 1px solid var(--linha); border-left: 6px solid var(--ambar); border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
+.exemplo-resolvido ol { margin: 8px 0; padding-left: 1.4em; }
+.exemplo-resolvido li { margin: 6px 0; }
+.licao-conclusao { color: var(--petroleo-txt); font-weight: 700; margin-bottom: 0; }
+.licao-lateral summary { cursor: pointer; font-weight: 700; min-height: 24px; }
+.licao-lateral .exemplo-resolvido { font-size: .92rem; padding: 10px 12px; }
+.aviso-pausa { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: var(--ambar-claro); color: var(--ink); }
+.aviso-pausa p { margin: 0 0 8px; }

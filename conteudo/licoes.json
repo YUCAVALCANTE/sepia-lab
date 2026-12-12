@@ -1,0 +1,1283 @@
+{
+  "versao": 1,
+  "licoes": {
+    "prologo-echo": {
+      "ideia": {
+        "pt": "Um algoritmo é uma lista de passos claros, em ordem, que qualquer executor consegue seguir. Quando os passos se repetem, vale escrever a regra geral em vez de cada caso.",
+        "en": "An algorithm is a list of clear steps, in order, that any executor can follow. When steps repeat, it pays to write the general rule instead of every case."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "Ada precisa que um robô de limpeza passe por 4 janelas do corredor e volte à base.",
+          "en": "Ada needs a cleaning robot to visit 4 corridor windows and return to base."
+        },
+        "passos": [
+          {
+            "pt": "Decompor: o que se faz em cada janela? Avançar até ela e limpar.",
+            "en": "Decompose: what happens at each window? Move to it and clean."
+          },
+          {
+            "pt": "Ordenar: limpar antes de avançar deixaria a 1ª janela de fora. Primeiro avançar, depois limpar.",
+            "en": "Order: cleaning before moving would skip window 1. First move, then clean."
+          },
+          {
+            "pt": "Generalizar: em vez de escrever 4 vezes, \"repita 4 vezes: avançar, limpar\" e, no fim, \"voltar à base\".",
+            "en": "Generalise: instead of writing it 4 times, \"repeat 4 times: move, clean\" and, at the end, \"return to base\"."
+          }
+        ],
+        "conclusao": {
+          "pt": "O mesmo algoritmo serve para 10 janelas: só muda o número. É isso que você vai fazer com a Echo.",
+          "en": "The same algorithm works for 10 windows: only the number changes. That is what you will do with Echo."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "O robô deve limpar 6 janelas e voltar. Qual algoritmo funciona?",
+          "en": "The robot must clean 6 windows and come back. Which algorithm works?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "Repita 6 vezes: avançar, limpar. Depois, voltar à base.",
+              "en": "Repeat 6 times: move, clean. Then return to base."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "Isso: a repetição cobre as 6 janelas e a volta fica fora dela.",
+              "en": "Right: the repetition covers the 6 windows and the return stays outside it."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Repita 6 vezes: avançar, limpar, voltar à base.",
+              "en": "Repeat 6 times: move, clean, return to base."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Assim o robô volta à base depois de cada janela e nunca passa da primeira.",
+              "en": "This way the robot returns to base after every window and never gets past the first."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Limpar, depois repita 6 vezes: avançar.",
+              "en": "Clean, then repeat 6 times: move."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Limpa só onde está e depois apenas anda: nenhuma janela é limpa.",
+              "en": "It only cleans where it stands and then just moves: no window gets cleaned."
+            }
+          }
+        ]
+      }
+    },
+    "sensor-variaveis": {
+      "ideia": {
+        "pt": "Uma variável é uma caixa com nome que guarda um valor. Quando você atribui de novo, o valor antigo some. A ordem das linhas e das operações decide o resultado.",
+        "en": "A variable is a named box holding a value. When you assign again, the old value is gone. The order of lines and operations decides the result."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "O termômetro da cozinha do Nereida roda estas linhas: t = 10; t = t + 5; t = t * 2.",
+          "en": "The Nereida kitchen thermometer runs these lines: t = 10; t = t + 5; t = t * 2."
+        },
+        "passos": [
+          {
+            "pt": "Linha 1: t vale 10.",
+            "en": "Line 1: t is 10."
+          },
+          {
+            "pt": "Linha 2: lê o valor atual (10), soma 5 e guarda de volta. Agora t vale 15.",
+            "en": "Line 2: reads the current value (10), adds 5 and stores it back. Now t is 15."
+          },
+          {
+            "pt": "Linha 3: 15 × 2 = 30. Se fosse t = 10 + 5 * 2 numa linha só, a multiplicação viria antes: 20.",
+            "en": "Line 3: 15 × 2 = 30. If it were t = 10 + 5 * 2 in one line, multiplication would come first: 20."
+          }
+        ],
+        "conclusao": {
+          "pt": "Acompanhar o valor linha a linha, numa tabela, evita surpresas. É assim que você vai achar o 128 do painel.",
+          "en": "Tracking the value line by line, in a table, avoids surprises. That is how you will find the panel's 128."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "x = 4; x = x * 3; x = x - 2. Quanto vale x no fim?",
+          "en": "x = 4; x = x * 3; x = x - 2. What is x at the end?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "10",
+              "en": "10"
+            },
+            "ok": true,
+            "fb": {
+              "pt": "4 × 3 = 12, e 12 − 2 = 10.",
+              "en": "4 × 3 = 12, and 12 − 2 = 10."
+            }
+          },
+          {
+            "texto": {
+              "pt": "4",
+              "en": "4"
+            },
+            "ok": false,
+            "fb": {
+              "pt": "x muda a cada atribuição; o 4 é só o valor inicial.",
+              "en": "x changes with each assignment; 4 is only the starting value."
+            }
+          },
+          {
+            "texto": {
+              "pt": "6",
+              "en": "6"
+            },
+            "ok": false,
+            "fb": {
+              "pt": "6 seria 4 + 2: a linha do × 3 ficou de fora. Siga linha a linha: 12 e depois 10.",
+              "en": "6 would be 4 + 2: the × 3 line was skipped. Go line by line: 12, then 10."
+            }
+          }
+        ]
+      }
+    },
+    "alarme": {
+      "ideia": {
+        "pt": "Uma condição é uma pergunta de sim ou não. O limite exato (maior ou maior ou igual?) muda o resultado, e E exige as duas coisas, OU basta uma.",
+        "en": "A condition is a yes-or-no question. The exact boundary (greater, or greater or equal?) changes the result, and AND needs both things, OR needs just one."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "Regra da escotilha: \"abrir se a pressão for pelo menos 3 E houver alguém na câmara\".",
+          "en": "Hatch rule: \"open if pressure is at least 3 AND someone is in the chamber\"."
+        },
+        "passos": [
+          {
+            "pt": "\"Pelo menos 3\" inclui o 3: a condição é pressão >= 3, não pressão > 3.",
+            "en": "\"At least 3\" includes 3: the condition is pressure >= 3, not pressure > 3."
+          },
+          {
+            "pt": "Testar o caso no limite: pressão 3 com alguém na câmara deve abrir.",
+            "en": "Test the boundary: pressure 3 with someone in the chamber must open."
+          },
+          {
+            "pt": "Testar o E: pressão 5 sem ninguém não abre, porque falta uma das duas partes.",
+            "en": "Test the AND: pressure 5 with nobody does not open, because one part is missing."
+          }
+        ],
+        "conclusao": {
+          "pt": "Os erros de condição quase sempre moram no limite ou no E/OU trocado. É lá que você vai procurar o defeito do alarme.",
+          "en": "Condition bugs almost always live at the boundary or in a swapped AND/OR. That is where you will look for the alarm's fault."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "\"Acender a luz se estiver escuro OU houver movimento.\" Está claro e há movimento. A luz acende?",
+          "en": "\"Turn on the light if it is dark OR there is movement.\" It is bright and there is movement. Does the light turn on?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "Sim, com OU basta uma das condições.",
+              "en": "Yes, with OR one condition is enough."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "Movimento já basta.",
+              "en": "Movement alone is enough."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Não, precisa estar escuro também.",
+              "en": "No, it must also be dark."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Isso seria um E. Com OU, uma condição verdadeira basta.",
+              "en": "That would be AND. With OR, one true condition is enough."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Depende do limite de claridade.",
+              "en": "It depends on the brightness threshold."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "O limite só importaria se a claridade decidisse sozinha. Aqui o movimento já resolve.",
+              "en": "The threshold would only matter if brightness decided alone. Here movement settles it."
+            }
+          }
+        ]
+      }
+    },
+    "escaneamento": {
+      "ideia": {
+        "pt": "Repetir \"N vezes\" serve quando você sabe quantas; repetir \"enquanto\" serve quando depende de algo mudar. Toda repetição precisa de algo que a faça terminar.",
+        "en": "Repeating \"N times\" fits when you know how many; repeating \"while\" fits when it depends on something changing. Every loop needs something that makes it end."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "Encher 5 garrafas de amostra e, depois, bombear água até o tanque ficar cheio.",
+          "en": "Fill 5 sample bottles, then pump water until the tank is full."
+        },
+        "passos": [
+          {
+            "pt": "As garrafas são sempre 5: \"repita 5 vezes: encher\". Um contador vai de 1 a 5 e para.",
+            "en": "There are always 5 bottles: \"repeat 5 times: fill\". A counter goes 1 to 5 and stops."
+          },
+          {
+            "pt": "O tanque não tem número fixo de bombeadas: \"enquanto não estiver cheio: bombear\".",
+            "en": "The tank has no fixed number of pumps: \"while not full: pump\"."
+          },
+          {
+            "pt": "Conferir o fim: cada bombeada sobe o nível, então um dia ele enche. Se o nível não subisse, a repetição nunca pararia.",
+            "en": "Check the end: each pump raises the level, so it eventually fills. If the level never rose, the loop would never stop."
+          }
+        ],
+        "conclusao": {
+          "pt": "Pergunte sempre: o que muda a cada volta que leva ao fim? É isso que salva o escaneamento da Echo.",
+          "en": "Always ask: what changes each round that leads to the end? That is what saves Echo's scan."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "\"Enquanto a bateria for menor que 100: esperar.\" Quando isso termina?",
+          "en": "\"While battery is below 100: wait.\" When does this end?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "Só se a bateria estiver carregando enquanto espera.",
+              "en": "Only if the battery is charging while it waits."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "Esperar não muda a bateria; algo fora da repetição precisa fazê-la subir.",
+              "en": "Waiting does not change the battery; something outside the loop has to raise it."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Depois de 100 voltas.",
+              "en": "After 100 rounds."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Não há contador: a condição é sobre a bateria, não sobre o número de voltas.",
+              "en": "There is no counter: the condition is about the battery, not the number of rounds."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Nunca começa.",
+              "en": "It never starts."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Começa sim, se a bateria estiver abaixo de 100.",
+              "en": "It does start, if the battery is below 100."
+            }
+          }
+        ]
+      }
+    },
+    "inventario": {
+      "ideia": {
+        "pt": "Listas guardam itens em ordem; mapas ligam um nome a um valor. Uma função dá nome a um cálculo para usá-lo de novo. Buscar num mapa pelo nome é direto; numa lista, você olha item por item.",
+        "en": "Lists keep items in order; maps link a name to a value. A function names a calculation so you can reuse it. Looking up a map by name is direct; in a list you check item by item."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "A despensa do Nereida tem: arroz 3, café 1, sal 2. Ada quer saber quanto tem de café e o total de pacotes.",
+          "en": "The Nereida pantry holds: rice 3, coffee 1, salt 2. Ada wants to know how much coffee there is and the total of packs."
+        },
+        "passos": [
+          {
+            "pt": "Guardar como mapa: {arroz: 3, café: 1, sal: 2}. Café é despensa[\"café\"] = 1, sem percorrer nada.",
+            "en": "Store as a map: {rice: 3, coffee: 1, salt: 2}. Coffee is pantry[\"coffee\"] = 1, no scanning."
+          },
+          {
+            "pt": "Criar a função total(itens) que soma todos os valores: 3 + 1 + 2 = 6.",
+            "en": "Create the function total(items) that adds every value: 3 + 1 + 2 = 6."
+          },
+          {
+            "pt": "Na semana seguinte, chamar total() de novo com os novos números, sem reescrever a soma.",
+            "en": "Next week, call total() again with the new numbers, without rewriting the sum."
+          }
+        ],
+        "conclusao": {
+          "pt": "Escolher a estrutura certa economiza passos. No inventário, você vai decidir entre lista e mapa e criar uma função.",
+          "en": "Picking the right structure saves steps. In the inventory you will choose between list and map and write a function."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Você precisa achar o preço de uma peça pelo código, centenas de vezes por dia. O que usar?",
+          "en": "You need a part's price by its code, hundreds of times a day. What should you use?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "Um mapa de código para preço.",
+              "en": "A map from code to price."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "Busca direta pelo código, sem percorrer tudo.",
+              "en": "Direct lookup by code, no full scan."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Uma lista de preços em ordem de chegada.",
+              "en": "A list of prices in arrival order."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Você teria que olhar item por item a cada busca.",
+              "en": "You would check item by item on every lookup."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Copiar o cálculo em cada lugar que precisar.",
+              "en": "Copy the calculation wherever needed."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Isso repete código; o problema aqui é buscar, e um mapa resolve.",
+              "en": "That repeats code; the problem here is lookup, and a map solves it."
+            }
+          }
+        ]
+      }
+    },
+    "protocolo": {
+      "ideia": {
+        "pt": "Depurar é investigar: reproduzir o erro, formular uma hipótese, testar e só então corrigir. Bons casos de teste incluem os limites, onde os erros se escondem.",
+        "en": "Debugging is investigating: reproduce the error, form a hypothesis, test, and only then fix. Good test cases include the edges, where bugs hide."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "A função metade(n) deveria dar a metade arredondada para cima, mas metade(5) dá 2.",
+          "en": "The function half(n) should give half rounded up, but half(5) gives 2."
+        },
+        "passos": [
+          {
+            "pt": "Reproduzir: metade(4) = 2 (certo), metade(5) = 2 (errado). Só os ímpares falham.",
+            "en": "Reproduce: half(4) = 2 (right), half(5) = 2 (wrong). Only odd numbers fail."
+          },
+          {
+            "pt": "Hipótese: a função corta a parte decimal em vez de arredondar para cima.",
+            "en": "Hypothesis: the function cuts the decimal part instead of rounding up."
+          },
+          {
+            "pt": "Corrigir e testar casos que provam: 4 → 2, 5 → 3, 1 → 1 e 0 → 0 (limites incluídos).",
+            "en": "Fix and test cases that prove it: 4 → 2, 5 → 3, 1 → 1 and 0 → 0 (edges included)."
+          }
+        ],
+        "conclusao": {
+          "pt": "Um teste só com números pares teria \"passado\" com o defeito. No protocolo, você vai escolher os casos que provam a correção.",
+          "en": "A test with only even numbers would have \"passed\" with the bug. In the protocol you will pick the cases that prove the fix."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Uma regra aceita idades de 18 a 60. Que conjunto de testes é melhor?",
+          "en": "A rule accepts ages 18 to 60. Which test set is best?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "17, 18, 60 e 61.",
+              "en": "17, 18, 60 and 61."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "Testa os dois limites dos dois lados.",
+              "en": "It tests both edges from both sides."
+            }
+          },
+          {
+            "texto": {
+              "pt": "25, 30 e 40.",
+              "en": "25, 30 and 40."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Todos no meio: um erro no limite passaria despercebido.",
+              "en": "All in the middle: an edge bug would slip through."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Só 18.",
+              "en": "Only 18."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Um caso só não prova a regra; falta o outro limite e os valores de fora.",
+              "en": "One case does not prove the rule; the other edge and the outside values are missing."
+            }
+          }
+        ]
+      }
+    },
+    "coleta": {
+      "ideia": {
+        "pt": "A população é tudo o que você quer conhecer; a amostra é a parte que você mede. Se a forma de escolher favorece um tipo, a amostra fica viesada. Metadados contam onde, quando e como cada dado foi coletado.",
+        "en": "The population is everything you want to know about; the sample is the part you measure. If the way you choose favours one kind, the sample is biased. Metadata tell where, when and how each datum was collected."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "Marea quer saber a temperatura média da água do observatório inteiro, mas só mede ao lado do aquecedor da doca.",
+          "en": "Marea wants the average water temperature of the whole observatory, but only measures next to the dock heater."
+        },
+        "passos": [
+          {
+            "pt": "População: a água de todo o observatório. Amostra: só a doca.",
+            "en": "Population: the water of the whole observatory. Sample: just the dock."
+          },
+          {
+            "pt": "Viés: o aquecedor deixa a doca mais quente que o resto. A média sairia alta demais.",
+            "en": "Bias: the heater makes the dock warmer than the rest. The average would come out too high."
+          },
+          {
+            "pt": "Plano melhor: sortear pontos em todas as alas e anotar hora, profundidade e local de cada medida.",
+            "en": "Better plan: draw random points in every wing and record time, depth and place of each reading."
+          }
+        ],
+        "conclusao": {
+          "pt": "Mais medidas no mesmo lugar não corrigem o viés; escolher bem os lugares, sim. É o que você vai planejar na baía.",
+          "en": "More readings in the same spot do not fix bias; choosing places well does. That is what you will plan in the bay."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Para saber o que os moradores da costa acham do porto, alguém entrevista só quem está no porto. Problema?",
+          "en": "To learn what coastal residents think of the port, someone interviews only people at the port. Problem?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "Sim: quem está no porto tende a usá-lo mais; a amostra é viesada.",
+              "en": "Yes: people at the port tend to use it more; the sample is biased."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "A forma de escolher favorece um grupo.",
+              "en": "The way of choosing favours one group."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Não, se entrevistar muita gente.",
+              "en": "No, if you interview many people."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Tamanho não corrige viés: mil pessoas do porto continuam sendo do porto.",
+              "en": "Size does not fix bias: a thousand people at the port are still at the port."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Não, porque o porto fica na costa.",
+              "en": "No, because the port is on the coast."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Estar na costa não basta; a amostra precisa representar todos os moradores.",
+              "en": "Being on the coast is not enough; the sample must represent all residents."
+            }
+          }
+        ]
+      }
+    },
+    "registros": {
+      "ideia": {
+        "pt": "Dados reais vêm com problemas: valores ausentes, duplicados, unidades trocadas. Corrigir bem é decidir caso a caso, sem apagar o que ainda vale. Uma chave identifica cada registro de forma única.",
+        "en": "Real data come with problems: missing values, duplicates, swapped units. Cleaning well means deciding case by case without deleting what is still valid. A key identifies each record uniquely."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "A planilha de mergulhos tem: M1 12 m; M2 vazio; M3 40 pés; M1 12 m de novo.",
+          "en": "The dive sheet has: M1 12 m; M2 empty; M3 40 ft; M1 12 m again."
+        },
+        "passos": [
+          {
+            "pt": "Duplicado: M1 aparece duas vezes com o mesmo valor. A chave M1 mostra que é o mesmo mergulho; fica um só.",
+            "en": "Duplicate: M1 appears twice with the same value. Key M1 shows it is the same dive; keep one."
+          },
+          {
+            "pt": "Unidade: 40 pés ≈ 12,2 m. Converter em vez de apagar.",
+            "en": "Unit: 40 ft ≈ 12.2 m. Convert instead of deleting."
+          },
+          {
+            "pt": "Ausente: M2 sem profundidade fica marcado como ausente, não vira 0. Zero seria um mergulho na superfície.",
+            "en": "Missing: M2 without depth stays marked as missing, not 0. Zero would be a dive at the surface."
+          }
+        ],
+        "conclusao": {
+          "pt": "Cada correção fica anotada, para alguém conferir depois. Você vai fazer o mesmo com os registros do observatório.",
+          "en": "Each fix is logged so someone can check it later. You will do the same with the observatory records."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Um registro de temperatura está vazio. O que fazer?",
+          "en": "A temperature record is empty. What should you do?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "Marcar como ausente e anotar.",
+              "en": "Mark it as missing and note it."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "Mantém o registro honesto e não inventa valor.",
+              "en": "It keeps the record honest and invents no value."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Colocar 0.",
+              "en": "Put 0."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Zero é uma temperatura real e puxaria a média para baixo.",
+              "en": "Zero is a real temperature and would drag the average down."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Apagar a linha inteira.",
+              "en": "Delete the whole row."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "A linha pode ter outras informações válidas (hora, local).",
+              "en": "The row may hold other valid information (time, place)."
+            }
+          }
+        ]
+      }
+    },
+    "media-mediana": {
+      "ideia": {
+        "pt": "A média soma tudo e divide; a mediana é o valor do meio, depois de ordenar. Um valor muito fora do padrão (outlier) puxa a média, mas quase não mexe na mediana.",
+        "en": "The mean adds everything and divides; the median is the middle value after sorting. A value far from the pattern (an outlier) pulls the mean, but barely moves the median."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "Tempos de subida do elevador do Nereida, em minutos: 2, 3, 3, 4 e 28 (num dia de pane).",
+          "en": "Nereida lift trip times, in minutes: 2, 3, 3, 4 and 28 (on a breakdown day)."
+        },
+        "passos": [
+          {
+            "pt": "Média: (2 + 3 + 3 + 4 + 28) ÷ 5 = 8 minutos.",
+            "en": "Mean: (2 + 3 + 3 + 4 + 28) ÷ 5 = 8 minutes."
+          },
+          {
+            "pt": "Mediana: em ordem, o do meio é 3 minutos.",
+            "en": "Median: in order, the middle one is 3 minutes."
+          },
+          {
+            "pt": "O típico é 3; o 8 só existe por causa da pane. Comunicar: \"normalmente 3 minutos; houve uma pane de 28\".",
+            "en": "Typical is 3; the 8 only exists because of the breakdown. Report: \"usually 3 minutes; there was a 28-minute breakdown\"."
+          }
+        ],
+        "conclusao": {
+          "pt": "Nenhuma medida sozinha conta tudo: diga o típico e mostre o fora do padrão. É o que a média do atraso vai esconder.",
+          "en": "No single measure tells it all: state the typical value and show the outlier. That is what the delay average will hide."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Salários de uma equipe: 3, 3, 4, 4 e 50 mil. Qual medida descreve melhor o salário típico?",
+          "en": "A team's salaries: 3, 3, 4, 4 and 50 thousand. Which measure best describes the typical salary?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "A mediana (4 mil).",
+              "en": "The median (4 thousand)."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "O valor de 50 puxa a média para 12,8, que ninguém da maioria recebe.",
+              "en": "The 50 pulls the mean to 12.8, which none of the majority earns."
+            }
+          },
+          {
+            "texto": {
+              "pt": "A média (12,8 mil).",
+              "en": "The mean (12.8 thousand)."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "A média foi puxada pelo outlier de 50.",
+              "en": "The mean was pulled by the 50 outlier."
+            }
+          },
+          {
+            "texto": {
+              "pt": "O maior valor.",
+              "en": "The largest value."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "O maior é justamente o fora do padrão.",
+              "en": "The largest is exactly the outlier."
+            }
+          }
+        ]
+      }
+    },
+    "lumen-causa": {
+      "ideia": {
+        "pt": "Duas coisas andarem juntas (associação) não prova que uma causa a outra. Pode haver um terceiro fator (confundimento) ou a causa pode ir ao contrário. Um texto fluente não é prova.",
+        "en": "Two things moving together (association) does not prove one causes the other. There may be a third factor (confounding) or the cause may run the other way. Fluent text is not proof."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "Nos dados do Nereida, dias com mais sorvete vendido na cantina têm mais mergulhos.",
+          "en": "In Nereida's data, days with more ice cream sold at the canteen have more dives."
+        },
+        "passos": [
+          {
+            "pt": "Associação: os dois sobem juntos. Isso é o que os dados mostram.",
+            "en": "Association: both go up together. That is what the data show."
+          },
+          {
+            "pt": "Terceiro fator: dias quentes e de mar calmo aumentam os dois. O sorvete não faz ninguém mergulhar.",
+            "en": "Third factor: warm, calm days increase both. Ice cream makes nobody dive."
+          },
+          {
+            "pt": "Conclusão proporcional: \"vendas e mergulhos andam juntos, provavelmente por causa do clima\".",
+            "en": "Proportionate conclusion: \"sales and dives move together, probably because of the weather\"."
+          }
+        ],
+        "conclusao": {
+          "pt": "Para afirmar causa, é preciso um experimento ou descartar os outros fatores. Lumen vai escrever com muita confiança; você vai medir a evidência.",
+          "en": "To claim cause you need an experiment or to rule out other factors. Lumen will write very confidently; you will weigh the evidence."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Bairros com mais bombeiros têm mais incêndios. O que dá para concluir?",
+          "en": "Neighbourhoods with more firefighters have more fires. What can you conclude?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "Provavelmente a causa vai ao contrário: mais incêndios levam a mais bombeiros.",
+              "en": "Probably the cause runs the other way: more fires lead to more firefighters."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "Causalidade reversa: os bombeiros são enviados para onde há risco.",
+              "en": "Reverse causation: firefighters are sent where there is risk."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Bombeiros causam incêndios.",
+              "en": "Firefighters cause fires."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "A associação não mostra a direção da causa.",
+              "en": "Association does not show the direction of cause."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Não há nenhuma relação.",
+              "en": "There is no relationship at all."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Há associação; o que falta é saber a causa.",
+              "en": "There is association; what is missing is the cause."
+            }
+          }
+        ]
+      }
+    },
+    "sonar-acaso": {
+      "ideia": {
+        "pt": "Probabilidade condicional é a chance de algo sabendo que outra coisa aconteceu. A chance de \"alerta, dado cardume\" é diferente de \"cardume, dado alerta\", principalmente quando o evento é raro.",
+        "en": "Conditional probability is the chance of something given that another thing happened. The chance of \"alert given school\" differs from \"school given alert\", especially when the event is rare."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "Em 100 dias, há tempestade em 10. O alarme de tempestade toca em 9 desses 10 dias e também em 9 dos 90 dias calmos.",
+          "en": "In 100 days, there is a storm on 10. The storm alarm rings on 9 of those 10 days and also on 9 of the 90 calm days."
+        },
+        "passos": [
+          {
+            "pt": "Contar os alarmes: 9 (com tempestade) + 9 (sem) = 18 dias com alarme.",
+            "en": "Count alarms: 9 (with storm) + 9 (without) = 18 alarm days."
+          },
+          {
+            "pt": "Dado que tocou, quantos tinham tempestade? 9 de 18, ou seja, 50%.",
+            "en": "Given it rang, how many had a storm? 9 of 18, that is 50%."
+          },
+          {
+            "pt": "Mesmo o alarme acertando 90% das tempestades, metade dos alarmes é falsa, porque dias calmos são muito mais comuns.",
+            "en": "Even with the alarm catching 90% of storms, half the alarms are false, because calm days are far more common."
+          }
+        ],
+        "conclusao": {
+          "pt": "Contar casos numa tabela de 100 torna isso visível. Você vai fazer a conta com o sonar.",
+          "en": "Counting cases in a table of 100 makes this visible. You will do the count with the sonar."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Um teste detecta 99% dos casos de uma condição rara, mas também dá positivo em alguns saudáveis. Um positivo significa 99% de chance de ter a condição?",
+          "en": "A test catches 99% of cases of a rare condition but also flags some healthy people. Does a positive mean a 99% chance of having it?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "Não: depende de quão rara é a condição e de quantos falsos positivos há.",
+              "en": "No: it depends on how rare the condition is and how many false positives there are."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "Com evento raro, os falsos positivos podem ser a maioria dos positivos.",
+              "en": "With a rare event, false positives can be most of the positives."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Sim, o teste acerta 99%.",
+              "en": "Yes, the test is 99% right."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "99% é a chance de positivo dado que tem a condição, não o contrário.",
+              "en": "99% is the chance of positive given the condition, not the reverse."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Sim, se o teste for caro.",
+              "en": "Yes, if the test is expensive."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "O preço não muda a conta.",
+              "en": "The price does not change the math."
+            }
+          }
+        ]
+      }
+    },
+    "filtro": {
+      "ideia": {
+        "pt": "Para testar se algo funciona, compare com um grupo que não recebeu a mudança, sorteando quem vai para cada lado. Depois, diga o tamanho do efeito, não só se houve diferença.",
+        "en": "To test whether something works, compare with a group that did not get the change, drawing lots for who goes where. Then report the size of the effect, not just whether there was a difference."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "Ada quer saber se um novo bico de mangueira economiza água. Há 20 chuveiros no Nereida.",
+          "en": "Ada wants to know whether a new nozzle saves water. Nereida has 20 showers."
+        },
+        "passos": [
+          {
+            "pt": "Hipótese: o bico novo reduz o consumo.",
+            "en": "Hypothesis: the new nozzle reduces use."
+          },
+          {
+            "pt": "Sortear 10 chuveiros para o bico novo e 10 para o antigo. O sorteio evita escolher só os chuveiros que já gastam menos.",
+            "en": "Draw 10 showers for the new nozzle and 10 for the old. The draw avoids picking only showers that already use less."
+          },
+          {
+            "pt": "Resultado: 8 L/min contra 10 L/min. Efeito: 2 L/min a menos, cerca de 20%. Dizer também quanto isso varia.",
+            "en": "Result: 8 L/min versus 10 L/min. Effect: 2 L/min less, about 20%. Also say how much it varies."
+          }
+        ],
+        "conclusao": {
+          "pt": "\"Funciona\" não basta: quanto, e com que segurança? É o que você vai responder sobre o filtro.",
+          "en": "\"It works\" is not enough: how much, and how sure? That is what you will answer about the filter."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Para testar um novo método de estudo, uma escola deixa os alunos escolherem se querem usá-lo. Problema?",
+          "en": "To test a new study method, a school lets students choose whether to use it. Problem?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "Sim: quem escolhe pode já ser mais motivado; falta sortear.",
+              "en": "Yes: those who choose may already be more motivated; it needs a random draw."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "Sem sorteio, os grupos já começam diferentes.",
+              "en": "Without a draw, the groups start out different."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Não, escolher é mais justo.",
+              "en": "No, choosing is fairer."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Pode ser justo, mas a comparação fica contaminada pela motivação.",
+              "en": "It may be fair, but the comparison is contaminated by motivation."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Não, se a turma for grande.",
+              "en": "No, if the class is big."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Tamanho não corrige grupos que começam diferentes.",
+              "en": "Size does not fix groups that start different."
+            }
+          }
+        ]
+      }
+    },
+    "regra-ou-modelo": {
+      "ideia": {
+        "pt": "Se você consegue escrever a regra, escreva a regra. Aprendizado de máquina serve quando a regra é difícil de escrever, mas há exemplos. Atributos são as entradas; o rótulo é a resposta que se quer prever.",
+        "en": "If you can write the rule, write the rule. Machine learning helps when the rule is hard to write but examples exist. Features are the inputs; the label is the answer you want to predict."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "Duas tarefas: (a) acender a luz de alerta se a pressão passar de 5; (b) reconhecer espécies de peixe em fotos.",
+          "en": "Two tasks: (a) turn on the warning light if pressure goes over 5; (b) recognise fish species in photos."
+        },
+        "passos": [
+          {
+            "pt": "(a) A regra cabe numa linha: pressão > 5. Não precisa de IA.",
+            "en": "(a) The rule fits in one line: pressure > 5. No AI needed."
+          },
+          {
+            "pt": "(b) Não dá para escrever \"se tiver tais pixels, é atum\". Mas há milhares de fotos já identificadas.",
+            "en": "(b) You cannot write \"if it has these pixels, it is tuna\". But there are thousands of labelled photos."
+          },
+          {
+            "pt": "Em (b), atributos: a foto; rótulo: a espécie. Com rótulos, é aprendizado supervisionado.",
+            "en": "In (b), features: the photo; label: the species. With labels, it is supervised learning."
+          }
+        ],
+        "conclusao": {
+          "pt": "IA não é sempre melhor: custa dados e pode errar. Você vai decidir, tarefa por tarefa, o que faz sentido.",
+          "en": "AI is not always better: it costs data and can be wrong. You will decide, task by task, what makes sense."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Calcular o troco numa máquina de café. Regra ou aprendizado?",
+          "en": "Calculate change at a coffee machine. Rule or learning?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "Regra: é uma conta exata.",
+              "en": "Rule: it is an exact calculation."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "Pago menos preço. Não há o que aprender.",
+              "en": "Paid minus price. Nothing to learn."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Aprendizado supervisionado.",
+              "en": "Supervised learning."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Daria trabalho e poderia errar uma conta que a regra faz sempre certo.",
+              "en": "It would be work and could get wrong a sum the rule always gets right."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Agrupamento.",
+              "en": "Clustering."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Não há grupos a descobrir: a resposta é uma conta.",
+              "en": "There are no groups to discover: the answer is a sum."
+            }
+          }
+        ]
+      }
+    },
+    "turbidez": {
+      "ideia": {
+        "pt": "Antes de comemorar um modelo, compare com uma referência simples (baseline), como \"prever sempre a média\". Prever um número é regressão; prever uma categoria é classificação. Uma árvore de decisão faz perguntas em sequência.",
+        "en": "Before celebrating a model, compare it with a simple reference (baseline), such as \"always predict the mean\". Predicting a number is regression; predicting a category is classification. A decision tree asks questions in sequence."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "Prever quantos visitantes o Nereida recebe por dia. A média é 50.",
+          "en": "Predict how many visitors Nereida gets per day. The average is 50."
+        },
+        "passos": [
+          {
+            "pt": "É regressão: a resposta é um número.",
+            "en": "It is regression: the answer is a number."
+          },
+          {
+            "pt": "Baseline: sempre dizer 50 erra, em média, 12 visitantes.",
+            "en": "Baseline: always saying 50 misses by 12 visitors on average."
+          },
+          {
+            "pt": "Uma árvore pergunta \"fim de semana?\" e depois \"mar calmo?\" e erra, em média, 5. Só agora dá para dizer que o modelo ajuda.",
+            "en": "A tree asks \"weekend?\" then \"calm sea?\" and misses by 5 on average. Only now can you say the model helps."
+          }
+        ],
+        "conclusao": {
+          "pt": "Sem a baseline, um erro de 5 não diz nada. Você vai comparar o modelo de turbidez com a referência.",
+          "en": "Without the baseline, an error of 5 means nothing. You will compare the turbidity model with the reference."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Um modelo prevê se vai chover amanhã (sim ou não) e acerta 80%. Na região, chove em 15% dos dias. O modelo é bom?",
+          "en": "A model predicts whether it will rain tomorrow (yes or no) and is 80% right. In the region, it rains on 15% of days. Is the model good?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "Não: dizer sempre \"não chove\" acertaria 85%.",
+              "en": "No: always saying \"no rain\" would be 85% right."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "A baseline é melhor que o modelo.",
+              "en": "The baseline beats the model."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Sim, 80% é muito.",
+              "en": "Yes, 80% is a lot."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "80% só faz sentido comparado com a referência, que dá 85%.",
+              "en": "80% only means something against the reference, which gets 85%."
+            }
+          },
+          {
+            "texto": {
+              "pt": "É regressão, então não dá para saber.",
+              "en": "It is regression, so you cannot tell."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Sim ou não é uma categoria: classificação.",
+              "en": "Yes or no is a category: classification."
+            }
+          }
+        ]
+      }
+    },
+    "grupos-de-sons": {
+      "ideia": {
+        "pt": "Agrupar é juntar itens parecidos sem ter rótulos. \"Parecido\" é medido por distância, e a escala de cada atributo muda essa distância. Os grupos são uma pista, não uma verdade.",
+        "en": "Clustering joins similar items without labels. \"Similar\" is measured by distance, and the scale of each feature changes that distance. Groups are a lead, not a truth."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "Agrupar mergulhadores por idade (20 a 60 anos) e altura (1,50 a 1,90 m).",
+          "en": "Group divers by age (20 to 60 years) and height (1.50 to 1.90 m)."
+        },
+        "passos": [
+          {
+            "pt": "Sem ajuste, a idade varia 40 e a altura só 0,4: a distância fica quase toda pela idade.",
+            "en": "Unadjusted, age varies by 40 and height by just 0.4: distance is almost all about age."
+          },
+          {
+            "pt": "Colocar os dois na mesma escala (de 0 a 1) dá peso parecido aos dois atributos.",
+            "en": "Putting both on the same scale (0 to 1) gives both features similar weight."
+          },
+          {
+            "pt": "Os grupos que aparecem precisam de interpretação: \"jovens altos\" é um padrão, não uma categoria natural.",
+            "en": "The groups that appear need interpretation: \"tall young people\" is a pattern, not a natural category."
+          }
+        ],
+        "conclusao": {
+          "pt": "Escala, número de grupos e interpretação são escolhas suas. Você vai fazer essas escolhas com os sons do mar.",
+          "en": "Scale, number of groups and interpretation are your choices. You will make them with the sounds of the sea."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Um agrupamento de clientes usa renda (em reais) e número de filhos, sem ajustar a escala. O que acontece?",
+          "en": "Customer clustering uses income (in reais) and number of children, without adjusting scale. What happens?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "A renda domina a distância; os filhos quase não contam.",
+              "en": "Income dominates distance; children barely count."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "Diferenças de milhares de reais engolem diferenças de 1 ou 2 filhos.",
+              "en": "Differences of thousands swamp differences of 1 or 2 children."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Os dois contam igual.",
+              "en": "Both count equally."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Só contariam igual depois de colocar na mesma escala.",
+              "en": "They would only count equally after rescaling."
+            }
+          },
+          {
+            "texto": {
+              "pt": "O algoritmo descobre a escala sozinho.",
+              "en": "The algorithm finds the scale on its own."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "A maioria não ajusta: essa decisão é sua.",
+              "en": "Most do not adjust: that decision is yours."
+            }
+          }
+        ]
+      }
+    },
+    "detector": {
+      "ideia": {
+        "pt": "A matriz de confusão separa acertos e dois tipos de erro: alarme falso e caso perdido. Acurácia mistura tudo; recall diz quantos casos reais foram pegos; precisão diz quantos alertas eram reais. O limiar troca um erro pelo outro.",
+        "en": "The confusion matrix separates hits from two kinds of error: false alarm and missed case. Accuracy mixes everything; recall says how many real cases were caught; precision says how many alerts were real. The threshold trades one error for the other."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "Um detector de vazamento analisa 100 válvulas; 5 vazam de verdade. Ele diz \"nenhuma vaza\" para todas.",
+          "en": "A leak detector checks 100 valves; 5 really leak. It says \"no leak\" for all of them."
+        },
+        "passos": [
+          {
+            "pt": "Acurácia: acertou 95 de 100, ou 95%. Parece ótimo.",
+            "en": "Accuracy: 95 of 100 right, or 95%. Looks great."
+          },
+          {
+            "pt": "Recall: pegou 0 dos 5 vazamentos, ou 0%. Inútil para o que importa.",
+            "en": "Recall: caught 0 of the 5 leaks, or 0%. Useless for what matters."
+          },
+          {
+            "pt": "Baixar o limiar faz ele avisar mais: pega 5 de 5, mas dá 10 alarmes falsos. Se perder vazamento é caro, vale a troca.",
+            "en": "Lowering the threshold makes it warn more: it catches 5 of 5 but raises 10 false alarms. If missing a leak is costly, the trade is worth it."
+          }
+        ],
+        "conclusao": {
+          "pt": "Escolha a métrica pelo custo do erro. É o que vai separar o detector \"perfeito\" do útil.",
+          "en": "Choose the metric by the cost of the error. That is what will separate the \"perfect\" detector from the useful one."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Num alerta de incêndio, o pior erro é não avisar quando há fogo. Que métrica priorizar?",
+          "en": "In a fire alert, the worst error is not warning when there is fire. Which metric should you prioritise?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "Recall: pegar o máximo de incêndios reais.",
+              "en": "Recall: catch as many real fires as possible."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "Alguns alarmes falsos valem a pena para não perder um incêndio.",
+              "en": "Some false alarms are worth it to not miss a fire."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Acurácia.",
+              "en": "Accuracy."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Com incêndios raros, a acurácia fica alta mesmo sem pegar nenhum.",
+              "en": "With rare fires, accuracy stays high even catching none."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Precisão.",
+              "en": "Precision."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Precisão evita alarmes falsos, mas aqui o erro caro é perder fogo.",
+              "en": "Precision avoids false alarms, but here the costly error is missing a fire."
+            }
+          }
+        ]
+      }
+    },
+    "dentro-da-lumen": {
+      "ideia": {
+        "pt": "Um neurônio artificial multiplica cada entrada por um peso, soma e decide. Aprender é ajustar os pesos aos poucos para errar menos (gradiente). Um modelo de texto escolhe a próxima palavra provável, o que não é o mesmo que a verdadeira.",
+        "en": "An artificial neuron multiplies each input by a weight, adds them up and decides. Learning is adjusting weights bit by bit to err less (gradient). A text model picks the likely next word, which is not the same as the true one."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "Um neurônio decide \"mergulho seguro?\" com corrente (peso −2) e visibilidade (peso +1). Dispara se a soma for maior que 0.",
+          "en": "A neuron decides \"safe dive?\" with current (weight −2) and visibility (weight +1). It fires if the sum is above 0."
+        },
+        "passos": [
+          {
+            "pt": "Corrente 1, visibilidade 3: (1 × −2) + (3 × 1) = 1. Maior que 0: \"seguro\".",
+            "en": "Current 1, visibility 3: (1 × −2) + (3 × 1) = 1. Above 0: \"safe\"."
+          },
+          {
+            "pt": "Um instrutor diz que, com corrente 1, era perigoso. O ajuste deixa o peso da corrente mais negativo, um pouco por vez.",
+            "en": "An instructor says that, with current 1, it was dangerous. The update makes the current weight more negative, a little at a time."
+          },
+          {
+            "pt": "Depois de muitos exemplos, os pesos refletem os dados, inclusive os erros que eles tiverem.",
+            "en": "After many examples, the weights reflect the data, including any errors in them."
+          }
+        ],
+        "conclusao": {
+          "pt": "A Lumen faz isso em escala gigante. Você vai ver por dentro por que ela soa segura mesmo quando erra.",
+          "en": "Lumen does this at huge scale. You will look inside to see why she sounds sure even when wrong."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Um modelo de texto completa \"A capital da Austrália é...\" com \"Sydney\". Por que isso pode acontecer?",
+          "en": "A text model completes \"The capital of Australia is...\" with \"Sydney\". Why can this happen?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "Porque \"Sydney\" aparece muito perto de \"Austrália\" nos textos; provável não é o mesmo que certo.",
+              "en": "Because \"Sydney\" appears often near \"Australia\" in texts; likely is not the same as correct."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "A resposta certa é Camberra; o modelo escolheu a palavra mais associada.",
+              "en": "The right answer is Canberra; the model picked the most associated word."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Porque o modelo mentiu de propósito.",
+              "en": "Because the model lied on purpose."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Não há intenção: há probabilidades aprendidas dos textos.",
+              "en": "There is no intent: there are probabilities learned from texts."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Porque faltou internet.",
+              "en": "Because the internet was down."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "O modelo não consulta nada na hora: gera a partir do que aprendeu.",
+              "en": "The model looks nothing up at that moment: it generates from what it learned."
+            }
+          }
+        ]
+      }
+    },
+    "operacao-nereida": {
+      "ideia": {
+        "pt": "Um modelo pode funcionar bem na média e mal para um grupo (viés). O mundo muda e o modelo envelhece (drift). Por isso, decisões importantes têm uma pessoa responsável, monitoramento e um plano para desligar.",
+        "en": "A model can work well on average and badly for one group (bias). The world changes and the model ages (drift). That is why important decisions have a responsible person, monitoring and a plan to switch off."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "Um modelo que aprova pedidos de manutenção foi treinado com dados da ala norte e agora vai ser usado no observatório inteiro.",
+          "en": "A model that approves maintenance requests was trained on data from the north wing and will now be used across the whole observatory."
+        },
+        "passos": [
+          {
+            "pt": "Viés: medir o acerto por ala. Na ala sul, com outro tipo de equipamento, ele erra o dobro.",
+            "en": "Bias: measure accuracy per wing. In the south wing, with other equipment, it errs twice as much."
+          },
+          {
+            "pt": "Drift: equipamentos novos chegam todo ano; o desempenho precisa ser conferido todo mês.",
+            "en": "Drift: new equipment arrives every year; performance must be checked every month."
+          },
+          {
+            "pt": "Decisão: implantar só na ala norte, com uma pessoa revisando os casos negados, e revisar antes de ampliar.",
+            "en": "Decision: deploy only in the north wing, with a person reviewing denied cases, and review before expanding."
+          }
+        ],
+        "conclusao": {
+          "pt": "\"Implantar, revisar ou recusar\" depende de quem é afetado e de como corrigir. É a decisão final da Operação Nereida.",
+          "en": "\"Deploy, review or refuse\" depends on who is affected and how to correct course. It is Operation Nereida's final decision."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Um modelo tem 92% de acurácia geral, mas 70% para um grupo pequeno de usuários. O que fazer antes de implantar?",
+          "en": "A model has 92% overall accuracy but 70% for a small group of users. What should happen before deploying?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "Investigar a diferença e definir salvaguardas para esse grupo.",
+              "en": "Investigate the gap and set safeguards for that group."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "A média esconde quem é prejudicado; a decisão precisa olhar o grupo.",
+              "en": "The average hides who is harmed; the decision must look at the group."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Implantar: 92% é alto.",
+              "en": "Deploy: 92% is high."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "O número geral esconde o grupo com 70%.",
+              "en": "The overall number hides the group at 70%."
+            }
+          },
+          {
+            "texto": {
+              "pt": "Retirar o grupo pequeno dos dados.",
+              "en": "Remove the small group from the data."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Isso some com o problema nos números, não na vida das pessoas.",
+              "en": "That hides the problem in the numbers, not in people's lives."
+            }
+          }
+        ]
+      }
+    }
+  }
+}
