@@ -630,6 +630,7 @@ html.contraste .selo, html.contraste .conquistas h2 { color: #fff; }
 .cert-selos .selo { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .cert-selos .selo-svg { width: 56px; height: 56px; }
 .cert-data { font-family: var(--serif); margin: 10px 0 4px; }
+.cert-carga { font-weight: 600; margin: 14px 0 0; }
 .cert-nota { font-size: .8rem; color: var(--mute); margin: 0; }
 @media print {
   body { background: #fff !important; }
