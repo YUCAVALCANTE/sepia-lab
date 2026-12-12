@@ -427,5 +427,12 @@
    "pt": "A Echo agora escaneia a bandeja inteira e volta para casa com bateria. Repetição boa sabe a hora de parar.",
    "en": "Echo now scans the whole tray and comes home with battery to spare. Good repetition knows when to stop."
   }
+ },
+ "gancho": {
+  "quem": "ada",
+  "texto": {
+   "pt": "O escaneamento parou na hora certa, mas o inventário virou uma bagunça de listas. Preciso achar as peças sem olhar uma por uma.",
+   "en": "The scan now stops on time, but the inventory turned into a mess of lists. I need to find parts without checking every one."
+  }
  }
 }

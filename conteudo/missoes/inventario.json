@@ -536,5 +536,12 @@
    "pt": "Agora o inventário responde na hora, e a conta de custo mora num lugar só. Obrigada!",
    "en": "Now the inventory answers instantly, and the cost calculation lives in one place. Thank you!"
   }
+ },
+ "gancho": {
+  "quem": "marea",
+  "texto": {
+   "pt": "O protocolo de mergulho falhou no teste da madrugada. Alguém precisa achar o defeito antes do próximo mergulho.",
+   "en": "The dive protocol failed the night test. Someone has to find the bug before the next dive."
+  }
  }
 }

@@ -556,3 +556,23 @@ html.contraste .conta-btn { box-shadow: inset 0 0 0 2px currentColor; }
   .topo .icbtn, .conta-btn, .conta-btn.dentro { width: 38px; min-width: 38px; height: 38px; }
   .idioma button { padding: 6px 8px; }
 }
+
+/* ---------- retomar, selos, gancho, lembrete ---------- */
+.aviso-retomada { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: var(--petroleo-claro); color: var(--petroleo-txt); font-weight: 700; }
+.eixo-prog { display: flex; align-items: center; gap: 12px; margin-top: 10px; font: 500 .8rem var(--mono); color: var(--petroleo-txt); }
+.eixo-prog progress { flex: 1; max-width: 260px; height: 10px; border-radius: 999px; overflow: hidden; appearance: none; border: 0; background: var(--linha); }
+.eixo-prog progress::-webkit-progress-bar { background: var(--linha); border-radius: 999px; }
+.eixo-prog progress::-webkit-progress-value { background: var(--petroleo); border-radius: 999px; }
+.eixo-prog progress::-moz-progress-bar { background: var(--petroleo); border-radius: 999px; }
+.conquistas { margin-bottom: 26px; color: var(--marfim); }
+.conquistas h2 { color: var(--marfim); font-size: 1.15rem; margin-bottom: 12px; }
+.selos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.selo { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(246, 240, 223, .08); border: 1px solid rgba(156, 195, 192, .25); color: #CFE2DE; }
+.selo.ganho { background: rgba(246, 240, 223, .16); border-color: rgba(217, 170, 96, .6); color: var(--marfim); }
+.selo span { display: grid; gap: 2px; }
+.selo small { font-size: .78rem; opacity: .9; }
+.selo-svg { width: 44px; height: 44px; flex: none; }
+.nota-caderno .selos .selo, .conquista-nova .selo { background: var(--papel); color: var(--ink); border-color: var(--ambar); }
+.conquista-nova { border-left: 4px solid var(--ambar); }
+.gancho .dialogo, .gancho > div { margin-top: 6px; }
+html.contraste .selo, html.contraste .conquistas h2 { color: #fff; }

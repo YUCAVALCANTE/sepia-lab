@@ -50,3 +50,5 @@ jobs:
         run: node testes/e2e/acessibilidade.cjs
       - name: Conta opcional (Supabase simulado)
         run: node testes/e2e/conta.cjs
+      - name: Retenção (retomar, selos, gancho, lembrete)
+        run: node testes/e2e/retencao.cjs

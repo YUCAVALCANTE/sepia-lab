@@ -87,5 +87,6 @@
     ],
     "limites": { "pt": "A regra foi testada com leituras simuladas, de meio em meio ponto. Um sensor real pode ter ruído perto do limite.", "en": "The rule was tested with simulated readings, in half-point steps. A real sensor may be noisy near the limit." }
   },
-  "fecho": { "quem": "sepia", "texto": { "pt": "Agora a Echo volta na hora certa. Repare: você não decorou um sinal, você testou a fronteira.", "en": "Now Echo comes back at the right time. Notice: you didn't memorise a sign, you tested the boundary." } }
+  "fecho": { "quem": "sepia", "texto": { "pt": "Agora a Echo volta na hora certa. Repare: você não decorou um sinal, você testou a fronteira.", "en": "Now Echo comes back at the right time. Notice: you didn't memorise a sign, you tested the boundary." } },
+  "gancho": { "quem": "echo", "texto": { "pt": "Bip… comecei a escanear as amostras e… não consigo parar. Bip. Bip. Bip.", "en": "Beep… I started scanning the samples and… I can’t stop. Beep. Beep. Beep." } }
 }

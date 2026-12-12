@@ -147,5 +147,6 @@
     ],
     "limites": { "pt": "Dados simulados de uma única estação. Nenhum experimento controlado foi feito.", "en": "Simulated data from a single station. No controlled experiment was run." }
   },
-  "fecho": { "quem": "sepia", "texto": { "pt": "Você não descartou Lumen: você a verificou. É assim que se trabalha com uma IA falível.", "en": "You didn't discard Lumen: you checked it. That's how you work with a fallible AI." } }
+  "fecho": { "quem": "sepia", "texto": { "pt": "Você não descartou Lumen: você a verificou. É assim que se trabalha com uma IA falível.", "en": "You didn't discard Lumen: you checked it. That's how you work with a fallible AI." } },
+  "gancho": { "quem": "echo", "texto": { "pt": "O sonar mostrou um pico estranho. Cardume ou só acaso? Melhor simular antes de comemorar.", "en": "The sonar showed a strange spike. A school of fish or just chance? Better simulate before celebrating." } }
 }

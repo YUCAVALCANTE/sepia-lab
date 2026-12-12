@@ -5,6 +5,7 @@ import { aplicarAudio } from './audio.js';
 import * as E from './estado.js';
 import { telaMissao } from './motor.js';
 import { iniciarConta, botaoConta } from './conta.js';
+import { progressoConquistas, seloSVG } from './conquistas.js';
 
 const C = { mundos: null, eixos: null, ordem: [], missoes: {}, personagens: {}, biblioteca: [] };
 const app = document.getElementById('app');
@@ -120,28 +121,56 @@ function telaAbertura() {
 }
 
 function proximaMissao() {
-  return C.ordem.map(id => C.missoes[id]).find(m => !E.estado().missoes[m.id]?.concluida);
+  const st = E.estado().missoes;
+  const lista = C.ordem.map(id => C.missoes[id]);
+  // primeiro a missão que ficou pela metade; depois a próxima não concluída
+  return lista.find(m => st[m.id]?.passo > 0 && !st[m.id]?.concluida) || lista.find(m => !st[m.id]?.concluida);
+}
+
+// Mundos cuja missão principal foi concluída
+function mundosFeitos() {
+  const st = E.estado().missoes;
+  return new Set(C.mundos.filter(w => w.missoes[0] && st[w.missoes[0]]?.concluida).map(w => w.n));
+}
+const conquistasAtuais = () => progressoConquistas(mundosFeitos()).filter(c => c.ganha);
+
+// Quantas etapas a missão tem (abertura não conta), para "etapa 2 de 4"
+const etapasDe = m => m.etapas.length + 1;
+
+function painelConquistas() {
+  const lista = progressoConquistas(mundosFeitos());
+  return h('section', { class: 'conquistas largura', 'aria-labelledby': 'cq-t' },
+    h('h2', { id: 'cq-t' }, t('conquistas')),
+    h('ul', { class: 'selos' }, lista.map(c => h('li', { class: `selo${c.ganha ? ' ganho' : ''}` },
+      seloSVG(c, c.ganha),
+      h('span', {}, h('b', {}, tx(c.nome)), h('small', {}, c.ganha ? tx(c.desc) : t('faltamMundos', { n: c.total - c.feitos, a: c.feitos, b: c.total })))))));
 }
 
 function telaMapa() {
   const st = E.estado();
   const prox = proximaMissao();
+  const passoProx = prox && st.missoes[prox.id]?.passo;
   const destaque = prox
-    ? h('a', { class: 'btn grande', href: `#/missao/${prox.id}` }, t('continuar', { m: tx(prox.titulo) }), ic('seta'))
+    ? h('a', { class: 'btn grande', href: `#/missao/${prox.id}` }, passoProx ? t('continuarDeOnde', { m: tx(prox.titulo) }) : t('continuar', { m: tx(prox.titulo) }), ic('seta'))
     : h('p', { class: 'tudo-feito' }, t('tudoFeito'));
   const secoes = C.eixos.map(eixo => {
     const mundos = C.mundos.filter(w => w.eixo === eixo.id);
+    const feitos = mundos.filter(w => st.missoes[w.missoes[0]]?.concluida).length;
     return h('section', { class: `eixo eixo-${eixo.id}`, 'aria-labelledby': `eixo-${eixo.id}` },
       h('div', { class: 'eixo-cab' },
         h('p', { class: 'kicker' }, tx(eixo.ato)),
         h('h2', { id: `eixo-${eixo.id}` }, tx(eixo.nome)),
-        h('p', {}, tx(eixo.resumo))),
+        h('p', {}, tx(eixo.resumo)),
+        h('div', { class: 'eixo-prog' },
+          h('progress', { max: mundos.length, value: feitos, 'aria-label': t('progressoEixo', { a: feitos, b: mundos.length, e: tx(eixo.nome) }) }),
+          h('span', {}, t('feitosDe', { a: feitos, b: mundos.length })))),
       h('ol', { class: 'modulos' }, mundos.map(w => cartaoMundo(w, st))));
   });
   pagina('mapa',
     h('div', { class: 'mapa-cab largura' },
       h('div', {}, h('h1', { tabindex: '-1' }, t('mapaTitulo')), h('p', {}, t('mapaIntro'))),
       h('div', { class: 'mapa-sepia' }, fala('sepia', prox ? { pt: `Próxima parada: ${prox.titulo.pt}. O que você espera encontrar lá?`, en: `Next stop: ${prox.titulo.en}. What do you expect to find there?` } : { pt: 'Você recuperou todas as capacidades do observatório. Que tal refazer uma transferência para ver o quanto ficou?', en: 'You have restored every capability of the observatory. How about redoing a transfer to see how much stuck?' }, C.personagens), destaque)),
+    painelConquistas(),
     h('div', { class: 'largura' }, secoes));
 }
 
@@ -151,7 +180,9 @@ function cartaoMundo(w, st) {
   const m = ms[0];
   const niv = m ? E.nivel(m.id, m) : 0;
   const concl = m && st.missoes[m.id]?.concluida;
-  const estadoTxt = concl ? t('concluida') : jogavel ? t('jogavel') : t('planejado');
+  const passo = m && !concl && st.missoes[m.id]?.passo;
+  const etapaAtual = passo ? Math.max(1, Math.min(etapasDe(m), passo)) : 0;
+  const estadoTxt = concl ? t('concluida') : passo ? t('emAndamento', { a: etapaAtual, b: etapasDe(m) }) : jogavel ? t('jogavel') : t('planejado');
   return h('li', { class: `modulo ${jogavel ? 'jogavel' : 'planejado'} ${concl ? 'concluido' : ''}` },
     h('a', { href: jogavel ? `#/missao/${m.id}` : `#/mundo/${w.id}`, class: 'modulo-link' },
       h('span', { class: 'mod-num', 'aria-hidden': 'true' }, String(w.n).padStart(2, '0')),
@@ -322,6 +353,7 @@ function rotear() {
       personagens: C.personagens, biblioteca: C.biblioteca, proxima: prox,
       apenasTransferencia: extra === 'transferencia' && !!E.estado().missoes[arg]?.concluida,
       aoSair: () => navegar('mapa'),
+      conquistas: conquistasAtuais,
     });
   }
   return telaMapa();

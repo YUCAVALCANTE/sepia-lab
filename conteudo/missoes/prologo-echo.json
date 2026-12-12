@@ -77,5 +77,6 @@
     ],
     "limites": { "pt": "Testamos a regra em 4 rotas. Isso dá confiança, mas não prova que funcione em todas: e se uma rota tiver zero pontos?", "en": "We tested the rule on 4 routes. That builds confidence, but doesn't prove it works on all of them: what if a route has zero points?" }
   },
-  "fecho": { "quem": "sepia", "texto": { "pt": "A Echo acordou! E os registros que ela trouxe já são dados: um algoritmo pode gerar dados, e a qualidade deles depende de como foram coletados.", "en": "Echo is awake! And the records it brought back are already data: an algorithm can generate data, and its quality depends on how it was collected." } }
+  "fecho": { "quem": "sepia", "texto": { "pt": "A Echo acordou! E os registros que ela trouxe já são dados: um algoritmo pode gerar dados, e a qualidade deles depende de como foram coletados.", "en": "Echo is awake! And the records it brought back are already data: an algorithm can generate data, and its quality depends on how it was collected." } },
+  "gancho": { "quem": "marea", "texto": { "pt": "A Echo acordou, mas o sensor de temperatura do casco está mostrando o dobro do normal. Alguma variável guardou o valor errado.", "en": "Echo is awake, but the hull temperature sensor shows double the normal value. Some variable stored the wrong number." } }
 }

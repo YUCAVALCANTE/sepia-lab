@@ -481,5 +481,12 @@
    "pt": "Recalibrando: \"alerta de sonar; nesta área, cerca de 7 em cada 10 alertas são cardumes reais\". Obrigada pela correção!",
    "en": "Recalibrating: \"sonar alert; in this area, about 7 out of 10 alerts are real shoals\". Thanks for the correction!"
   }
+ },
+ "gancho": {
+  "quem": "ada",
+  "texto": {
+   "pt": "Instalamos um filtro novo e a água parece mais limpa. Parece. Como provar que foi o filtro?",
+   "en": "We installed a new filter and the water looks cleaner. Looks. How do we prove it was the filter?"
+  }
  }
 }

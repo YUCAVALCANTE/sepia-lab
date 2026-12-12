@@ -549,5 +549,12 @@
    "pt": "Agora vocês sabem: eu sou boa em continuar textos. Para fatos, me peçam a fonte. Combinado?",
    "en": "Now you know: I'm good at continuing text. For facts, ask me for the source. Deal?"
   }
+ },
+ "gancho": {
+  "quem": "sepia",
+  "texto": {
+   "pt": "Chegou a hora. O observatório precisa decidir se o sistema de alerta pode ir para uso. A decisão é sua.",
+   "en": "The time has come. The observatory must decide whether the alert system can be used. The decision is yours."
+  }
  }
 }
