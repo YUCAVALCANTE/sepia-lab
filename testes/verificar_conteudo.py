@@ -6,6 +6,9 @@
 - cada etapa e cada transferência tem exatamente 3 pistas (pergunta, exemplo parcial, demonstração);
 - cada grupo de opções tem exatamente uma resposta certa;
 - todo conceito citado por uma missão existe na biblioteca;
+- missões do tipo "investigacao": cada atividade é coerente (uma opção certa; campos com resposta;
+  ordem embaralhada diferente da certa; ao menos um item certo; ao menos um estado-alvo no controle);
+  tabelas com o mesmo número de colunas em todas as linhas;
 - todo arquivo do jogo está na lista BASICO do sw.js (para funcionar offline).
 
 Uso: python testes/verificar_conteudo.py
@@ -105,6 +108,70 @@ for mid, n in citadas.items():
     for i, it in enumerate(t.get("itens", [])):
         opcoes(it["opcoes"], f"{c}:transferencia.itens[{i}]")
     opcoes(d.get("caderno", {}).get("opcoes", []), f"{c}:caderno")
+
+def atividade(a, c):
+    if a is None:
+        erro(f"{c}: parte sem atividade"); return
+    modo = a.get("modo")
+    if modo == "escolha":
+        if not a.get("previsao"):
+            opcoes(a.get("opcoes", []), c)
+        elif len(a.get("opcoes", [])) < 2:
+            erro(f"{c}: previsão com menos de 2 opções")
+    elif modo == "valores":
+        for i, campo in enumerate(a.get("campos", [])):
+            if "resposta" not in campo:
+                erro(f"{c}.campos[{i}]: sem resposta")
+            elif "opcoes" in campo and not (0 <= campo["resposta"] < len(campo["opcoes"])):
+                erro(f"{c}.campos[{i}]: resposta fora das opções")
+        if not a.get("campos"):
+            erro(f"{c}: valores sem campos")
+    elif modo == "ordenar":
+        ids = [it["id"] for it in a.get("itens", [])]
+        emb = a.get("embaralhado", list(reversed(ids)))
+        if len(ids) < 3 or sorted(emb) != sorted(ids) or emb == ids:
+            erro(f"{c}: ordenar precisa de 3+ itens e ordem inicial diferente da certa")
+    elif modo == "selecionar":
+        if not any(it.get("certo") for it in a.get("itens", [])):
+            erro(f"{c}: selecionar sem item certo")
+    elif modo == "controle":
+        est = a.get("estados", [])
+        if not any(e.get("alvo") for e in est):
+            erro(f"{c}: controle sem estado-alvo")
+        if est and est[a.get("inicial", 0)].get("alvo"):
+            erro(f"{c}: controle começa já no alvo")
+        for e in est:
+            if e.get("visual"):
+                visual(e["visual"], c)
+    else:
+        erro(f"{c}: modo desconhecido {modo}")
+
+def visual(v, c):
+    if v.get("tipo") == "tabela":
+        n = len(v.get("colunas", []))
+        for i, l in enumerate(v.get("linhas", [])):
+            if len(l) != n:
+                erro(f"{c}: tabela linha {i} tem {len(l)} colunas (esperado {n})")
+
+def etapa_investigacao(e, c):
+    for k, p in enumerate(e.get("partes", [e])):
+        for v in p.get("visuais", [p["visual"]] if "visual" in p else []):
+            visual(v, f"{c}.partes[{k}]")
+        atividade(p.get("atividade"), f"{c}.partes[{k}]")
+
+for mid in citadas:
+    try:
+        d = ler(f"conteudo/missoes/{mid}.json")
+    except FileNotFoundError:
+        continue
+    if d.get("tipo") != "investigacao":
+        continue
+    for e in d.get("etapas", []):
+        etapa_investigacao(e, f"missoes/{mid}.json:{e.get('id')}")
+    etapa_investigacao(d.get("transferencia", {}), f"missoes/{mid}.json:transferencia")
+    for e in d.get("etapas", []) + [d.get("transferencia", {})]:
+        if e.get("fala") and e["fala"].get("quem") not in personagens:
+            erro(f"missoes/{mid}.json: personagem desconhecido {e['fala'].get('quem')}")
 
 sw = (RAIZ / "sw.js").read_text(encoding="utf-8")
 basico = set(re.findall(r'"([^"]+)"', sw.split("BASICO")[1].split("];")[0]))

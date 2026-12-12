@@ -1,101 +1,456 @@
 {
-  "versao": 1,
-  "eixos": [
-    { "id": "logica", "nome": { "pt": "Lógica de programação", "en": "Programming logic" }, "ato": { "pt": "Ato I · Acordar", "en": "Act I · Wake" }, "resumo": { "pt": "Reativar as sondas e organizar instruções verificáveis.", "en": "Reactivate the probes and organise verifiable instructions." } },
-    { "id": "dados", "nome": { "pt": "Ciência de dados", "en": "Data science" }, "ato": { "pt": "Ato II · Observar", "en": "Act II · Observe" }, "resumo": { "pt": "Recuperar registros e investigar padrões com evidência.", "en": "Recover records and investigate patterns with evidence." } },
-    { "id": "ia", "nome": { "pt": "Inteligência artificial", "en": "Artificial intelligence" }, "ato": { "pt": "Atos III e IV · Aprender e Decidir", "en": "Acts III and IV · Learn and Decide" }, "resumo": { "pt": "Construir e avaliar sistemas preditivos, e reconhecer limites.", "en": "Build and evaluate predictive systems, and recognise limits." } }
-  ],
-  "mundos": [
-    { "n": 1, "id": "signal", "nome": "Signal", "eixo": "logica", "mvp": true,
-      "competencia": { "pt": "Decomposição e algoritmos", "en": "Decomposition and algorithms" },
-      "conteudos": { "pt": "Decomposição, sequência, fluxograma e pseudocódigo. Programar a rota de uma sonda.", "en": "Decomposition, sequence, flowcharts and pseudocode. Programme a probe's route." },
-      "dominio": { "pt": "Ordenar passos e prever o resultado.", "en": "Order steps and predict the result." },
-      "missoes": ["prologo-echo"] },
-    { "n": 2, "id": "variables", "nome": "Variables", "eixo": "logica",
-      "competencia": { "pt": "Estados, tipos e expressões", "en": "States, types and expressions" },
-      "conteudos": { "pt": "Tipos, variáveis, atribuição, estado, operadores e precedência. Ajustar a leitura de um sensor.", "en": "Types, variables, assignment, state, operators and precedence. Adjust a sensor reading." },
-      "dominio": { "pt": "Rastrear mudanças e distinguir texto de número.", "en": "Trace changes and tell text from numbers." },
-      "missoes": [] },
-    { "n": 3, "id": "gates", "nome": "Gates", "eixo": "logica", "mvp": true,
-      "competencia": { "pt": "Condições e lógica booleana", "en": "Conditions and Boolean logic" },
-      "conteudos": { "pt": "Comparações, E/OU/NÃO, tabelas-verdade e decisões encadeadas. Criar um alarme.", "en": "Comparisons, AND/OR/NOT, truth tables and chained decisions. Build an alarm." },
-      "dominio": { "pt": "Testar limites e combinações de condições.", "en": "Test boundaries and combinations of conditions." },
-      "missoes": ["alarme"] },
-    { "n": 4, "id": "loops", "nome": "Loops", "eixo": "logica",
-      "competencia": { "pt": "Repetição e término", "en": "Repetition and termination" },
-      "conteudos": { "pt": "Contadores, repetição por condição e por coleção, término. Escanear amostras.", "en": "Counters, repetition by condition and by collection, termination. Scan samples." },
-      "dominio": { "pt": "Escolher a repetição apropriada e evitar laços infinitos.", "en": "Choose the right repetition and avoid infinite loops." },
-      "missoes": [] },
-    { "n": 5, "id": "structures", "nome": "Structures", "eixo": "logica",
-      "competencia": { "pt": "Coleções, funções e busca", "en": "Collections, functions and search" },
-      "conteudos": { "pt": "Listas, mapas, funções, parâmetros, retorno, busca linear e ordenação. Organizar um inventário.", "en": "Lists, maps, functions, parameters, return values, linear search and sorting. Organise an inventory." },
-      "dominio": { "pt": "Reutilizar procedimentos e explicar resultados.", "en": "Reuse procedures and explain results." },
-      "missoes": [] },
-    { "n": 6, "id": "debug", "nome": "Debug", "eixo": "logica",
-      "competencia": { "pt": "Testes, casos-limite e depuração", "en": "Tests, edge cases and debugging" },
-      "conteudos": { "pt": "Erros lógicos, rastreamento, casos de teste, invariantes e noção de eficiência. Reparar um protocolo.", "en": "Logic errors, tracing, test cases, invariants and a sense of efficiency. Repair a protocol." },
-      "dominio": { "pt": "Encontrar a causa e validar a correção em casos novos.", "en": "Find the cause and validate the fix on new cases." },
-      "missoes": [] },
-    { "n": 7, "id": "sampling", "nome": "Sampling", "eixo": "dados",
-      "competencia": { "pt": "Origem, população, amostra e viés", "en": "Origin, population, sample and bias" },
-      "conteudos": { "pt": "População, amostra, unidades, metadados, seleção e representatividade. Planejar a coleta em regiões.", "en": "Population, sample, units, metadata, selection and representativeness. Plan collection across regions." },
-      "dominio": { "pt": "Detectar cobertura insuficiente e justificar a amostragem.", "en": "Spot insufficient coverage and justify the sampling." },
-      "missoes": [] },
-    { "n": 8, "id": "cleaning", "nome": "Cleaning", "eixo": "dados", "mvp": true,
-      "competencia": { "pt": "Qualidade, ausências e duplicidade", "en": "Quality, missing values and duplicates" },
-      "conteudos": { "pt": "Dados ausentes, duplicados, tipos, chaves, unidade, filtragem, junções e agregação.", "en": "Missing and duplicate data, types, keys, units, filtering, joins and aggregation." },
-      "dominio": { "pt": "Corrigir sem apagar informação válida e registrar as decisões.", "en": "Fix without deleting valid information, and log the decisions." },
-      "missoes": [] },
-    { "n": 9, "id": "distribution", "nome": "Distribution", "eixo": "dados", "mvp": true,
-      "competencia": { "pt": "Média, mediana, dispersão e outliers", "en": "Mean, median, spread and outliers" },
-      "conteudos": { "pt": "Média, mediana, quantis, amplitude, desvio-padrão, histogramas e outliers.", "en": "Mean, median, quantiles, range, standard deviation, histograms and outliers." },
-      "dominio": { "pt": "Escolher a medida adequada e explicar a variabilidade.", "en": "Choose the right measure and explain variability." },
-      "missoes": ["media-mediana"] },
-    { "n": 10, "id": "patterns", "nome": "Patterns", "eixo": "dados",
-      "competencia": { "pt": "Visualização, correlação e causalidade", "en": "Visualisation, correlation and causation" },
-      "conteudos": { "pt": "Gráficos, dispersão, associação, confundimento, escalas e séries temporais.", "en": "Charts, scatter plots, association, confounding, scales and time series." },
-      "dominio": { "pt": "Descrever um padrão sem concluir causalidade indevida.", "en": "Describe a pattern without drawing unwarranted causal conclusions." },
-      "missoes": ["lumen-causa"] },
-    { "n": 11, "id": "chance", "nome": "Chance", "eixo": "dados",
-      "competencia": { "pt": "Probabilidade e incerteza", "en": "Probability and uncertainty" },
-      "conteudos": { "pt": "Probabilidade, independência, condicionais, simulação e noção de intervalo de confiança.", "en": "Probability, independence, conditionals, simulation and a sense of confidence intervals." },
-      "dominio": { "pt": "Distinguir probabilidade, estimativa e certeza.", "en": "Tell probability, estimate and certainty apart." },
-      "missoes": [] },
-    { "n": 12, "id": "evidence", "nome": "Evidence", "eixo": "dados",
-      "competencia": { "pt": "Experimentos, hipóteses e comunicação", "en": "Experiments, hypotheses and communication" },
-      "conteudos": { "pt": "Hipóteses, grupo de comparação, randomização, teste, tamanho de efeito e comunicação.", "en": "Hypotheses, comparison groups, randomisation, testing, effect size and communication." },
-      "dominio": { "pt": "Defender uma conclusão com limites e evidência.", "en": "Defend a conclusion with limits and evidence." },
-      "missoes": [] },
-    { "n": 13, "id": "learning", "nome": "Learning", "eixo": "ia", "mvp": true,
-      "competencia": { "pt": "Regras, aprendizado e tipos de modelos", "en": "Rules, learning and kinds of models" },
-      "conteudos": { "pt": "Regras fixas x aprendizado; atributos, rótulos, supervisão, agrupamento e introdução a reforço.", "en": "Fixed rules vs learning; features, labels, supervision, clustering and an introduction to reinforcement." },
-      "dominio": { "pt": "Decidir se a IA é necessária e qual abordagem faz sentido.", "en": "Decide whether AI is needed and which approach makes sense." },
-      "missoes": [] },
-    { "n": 14, "id": "prediction", "nome": "Prediction", "eixo": "ia",
-      "competencia": { "pt": "Regressão, classificação e baseline", "en": "Regression, classification and baselines" },
-      "conteudos": { "pt": "Regressão, classificação, árvore de decisão, baseline, limiar e função de perda.", "en": "Regression, classification, decision trees, baselines, thresholds and loss functions." },
-      "dominio": { "pt": "Comparar o modelo com uma referência simples e interpretar o erro.", "en": "Compare the model with a simple reference and interpret the error." },
-      "missoes": [] },
-    { "n": 15, "id": "discovery", "nome": "Discovery", "eixo": "ia",
-      "competencia": { "pt": "Agrupamentos, distância e redução dimensional", "en": "Clustering, distance and dimensionality reduction" },
-      "conteudos": { "pt": "Distância, escala, clustering, k-means, vetores e visualização de dimensões.", "en": "Distance, scale, clustering, k-means, vectors and visualising dimensions." },
-      "dominio": { "pt": "Explicar o efeito da escala e os limites dos agrupamentos.", "en": "Explain the effect of scale and the limits of clustering." },
-      "missoes": [] },
-    { "n": 16, "id": "validation", "nome": "Validation", "eixo": "ia", "mvp": true,
-      "competencia": { "pt": "Treino, validação, teste, métricas e leakage", "en": "Training, validation, testing, metrics and leakage" },
-      "conteudos": { "pt": "Treino/validação/teste, overfitting, leakage, matriz de confusão, precisão, recall e MAE.", "en": "Train/validation/test, overfitting, leakage, confusion matrix, precision, recall and MAE." },
-      "dominio": { "pt": "Avaliar em dados não usados no ajuste e escolher a métrica.", "en": "Evaluate on data not used for fitting and choose the metric." },
-      "missoes": ["detector"] },
-    { "n": 17, "id": "neural", "nome": "Neural", "eixo": "ia",
-      "competencia": { "pt": "Redes neurais, embeddings e IA generativa", "en": "Neural networks, embeddings and generative AI" },
-      "conteudos": { "pt": "Neurônios, pesos, camadas, perda, gradiente, embeddings, tokens, atenção e geração.", "en": "Neurons, weights, layers, loss, gradients, embeddings, tokens, attention and generation." },
-      "dominio": { "pt": "Distinguir o mecanismo de geração da verificação factual.", "en": "Tell the generation mechanism apart from fact-checking." },
-      "missoes": [] },
-    { "n": 18, "id": "stewardship", "nome": "Stewardship", "eixo": "ia",
-      "competencia": { "pt": "Ética, limites, monitoramento e projeto final", "en": "Ethics, limits, monitoring and final project" },
-      "conteudos": { "pt": "Viés, privacidade, justiça, explicabilidade, drift, monitoramento e supervisão humana. Operação Nereida.", "en": "Bias, privacy, fairness, explainability, drift, monitoring and human oversight. Operation Nereida." },
-      "dominio": { "pt": "Justificar a implantação, a revisão ou a recusa do modelo.", "en": "Justify deploying, revising or rejecting the model." },
-      "missoes": [] }
-  ],
-  "ordemSugerida": ["prologo-echo", "alarme", "media-mediana", "lumen-causa", "detector"]
+ "versao": 1,
+ "eixos": [
+  {
+   "id": "logica",
+   "nome": {
+    "pt": "Lógica de programação",
+    "en": "Programming logic"
+   },
+   "ato": {
+    "pt": "Ato I · Acordar",
+    "en": "Act I · Wake"
+   },
+   "resumo": {
+    "pt": "Reativar as sondas e organizar instruções verificáveis.",
+    "en": "Reactivate the probes and organise verifiable instructions."
+   }
+  },
+  {
+   "id": "dados",
+   "nome": {
+    "pt": "Ciência de dados",
+    "en": "Data science"
+   },
+   "ato": {
+    "pt": "Ato II · Observar",
+    "en": "Act II · Observe"
+   },
+   "resumo": {
+    "pt": "Recuperar registros e investigar padrões com evidência.",
+    "en": "Recover records and investigate patterns with evidence."
+   }
+  },
+  {
+   "id": "ia",
+   "nome": {
+    "pt": "Inteligência artificial",
+    "en": "Artificial intelligence"
+   },
+   "ato": {
+    "pt": "Atos III e IV · Aprender e Decidir",
+    "en": "Acts III and IV · Learn and Decide"
+   },
+   "resumo": {
+    "pt": "Construir e avaliar sistemas preditivos, e reconhecer limites.",
+    "en": "Build and evaluate predictive systems, and recognise limits."
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "id": "signal",
+   "nome": "Signal",
+   "eixo": "logica",
+   "mvp": true,
+   "competencia": {
+    "pt": "Decomposição e algoritmos",
+    "en": "Decomposition and algorithms"
+   },
+   "conteudos": {
+    "pt": "Decomposição, sequência, fluxograma e pseudocódigo. Programar a rota de uma sonda.",
+    "en": "Decomposition, sequence, flowcharts and pseudocode. Programme a probe's route."
+   },
+   "dominio": {
+    "pt": "Ordenar passos e prever o resultado.",
+    "en": "Order steps and predict the result."
+   },
+   "missoes": [
+    "prologo-echo"
+   ]
+  },
+  {
+   "n": 2,
+   "id": "variables",
+   "nome": "Variables",
+   "eixo": "logica",
+   "competencia": {
+    "pt": "Estados, tipos e expressões",
+    "en": "States, types and expressions"
+   },
+   "conteudos": {
+    "pt": "Tipos, variáveis, atribuição, estado, operadores e precedência. Ajustar a leitura de um sensor.",
+    "en": "Types, variables, assignment, state, operators and precedence. Adjust a sensor reading."
+   },
+   "dominio": {
+    "pt": "Rastrear mudanças e distinguir texto de número.",
+    "en": "Trace changes and tell text from numbers."
+   },
+   "missoes": [
+    "sensor-variaveis"
+   ]
+  },
+  {
+   "n": 3,
+   "id": "gates",
+   "nome": "Gates",
+   "eixo": "logica",
+   "mvp": true,
+   "competencia": {
+    "pt": "Condições e lógica booleana",
+    "en": "Conditions and Boolean logic"
+   },
+   "conteudos": {
+    "pt": "Comparações, E/OU/NÃO, tabelas-verdade e decisões encadeadas. Criar um alarme.",
+    "en": "Comparisons, AND/OR/NOT, truth tables and chained decisions. Build an alarm."
+   },
+   "dominio": {
+    "pt": "Testar limites e combinações de condições.",
+    "en": "Test boundaries and combinations of conditions."
+   },
+   "missoes": [
+    "alarme"
+   ]
+  },
+  {
+   "n": 4,
+   "id": "loops",
+   "nome": "Loops",
+   "eixo": "logica",
+   "competencia": {
+    "pt": "Repetição e término",
+    "en": "Repetition and termination"
+   },
+   "conteudos": {
+    "pt": "Contadores, repetição por condição e por coleção, término. Escanear amostras.",
+    "en": "Counters, repetition by condition and by collection, termination. Scan samples."
+   },
+   "dominio": {
+    "pt": "Escolher a repetição apropriada e evitar laços infinitos.",
+    "en": "Choose the right repetition and avoid infinite loops."
+   },
+   "missoes": [
+    "escaneamento"
+   ]
+  },
+  {
+   "n": 5,
+   "id": "structures",
+   "nome": "Structures",
+   "eixo": "logica",
+   "competencia": {
+    "pt": "Coleções, funções e busca",
+    "en": "Collections, functions and search"
+   },
+   "conteudos": {
+    "pt": "Listas, mapas, funções, parâmetros, retorno, busca linear e ordenação. Organizar um inventário.",
+    "en": "Lists, maps, functions, parameters, return values, linear search and sorting. Organise an inventory."
+   },
+   "dominio": {
+    "pt": "Reutilizar procedimentos e explicar resultados.",
+    "en": "Reuse procedures and explain results."
+   },
+   "missoes": [
+    "inventario"
+   ]
+  },
+  {
+   "n": 6,
+   "id": "debug",
+   "nome": "Debug",
+   "eixo": "logica",
+   "competencia": {
+    "pt": "Testes, casos-limite e depuração",
+    "en": "Tests, edge cases and debugging"
+   },
+   "conteudos": {
+    "pt": "Erros lógicos, rastreamento, casos de teste, invariantes e noção de eficiência. Reparar um protocolo.",
+    "en": "Logic errors, tracing, test cases, invariants and a sense of efficiency. Repair a protocol."
+   },
+   "dominio": {
+    "pt": "Encontrar a causa e validar a correção em casos novos.",
+    "en": "Find the cause and validate the fix on new cases."
+   },
+   "missoes": [
+    "protocolo"
+   ]
+  },
+  {
+   "n": 7,
+   "id": "sampling",
+   "nome": "Sampling",
+   "eixo": "dados",
+   "competencia": {
+    "pt": "Origem, população, amostra e viés",
+    "en": "Origin, population, sample and bias"
+   },
+   "conteudos": {
+    "pt": "População, amostra, unidades, metadados, seleção e representatividade. Planejar a coleta em regiões.",
+    "en": "Population, sample, units, metadata, selection and representativeness. Plan collection across regions."
+   },
+   "dominio": {
+    "pt": "Detectar cobertura insuficiente e justificar a amostragem.",
+    "en": "Spot insufficient coverage and justify the sampling."
+   },
+   "missoes": [
+    "coleta"
+   ]
+  },
+  {
+   "n": 8,
+   "id": "cleaning",
+   "nome": "Cleaning",
+   "eixo": "dados",
+   "mvp": true,
+   "competencia": {
+    "pt": "Qualidade, ausências e duplicidade",
+    "en": "Quality, missing values and duplicates"
+   },
+   "conteudos": {
+    "pt": "Dados ausentes, duplicados, tipos, chaves, unidade, filtragem, junções e agregação.",
+    "en": "Missing and duplicate data, types, keys, units, filtering, joins and aggregation."
+   },
+   "dominio": {
+    "pt": "Corrigir sem apagar informação válida e registrar as decisões.",
+    "en": "Fix without deleting valid information, and log the decisions."
+   },
+   "missoes": [
+    "registros"
+   ]
+  },
+  {
+   "n": 9,
+   "id": "distribution",
+   "nome": "Distribution",
+   "eixo": "dados",
+   "mvp": true,
+   "competencia": {
+    "pt": "Média, mediana, dispersão e outliers",
+    "en": "Mean, median, spread and outliers"
+   },
+   "conteudos": {
+    "pt": "Média, mediana, quantis, amplitude, desvio-padrão, histogramas e outliers.",
+    "en": "Mean, median, quantiles, range, standard deviation, histograms and outliers."
+   },
+   "dominio": {
+    "pt": "Escolher a medida adequada e explicar a variabilidade.",
+    "en": "Choose the right measure and explain variability."
+   },
+   "missoes": [
+    "media-mediana"
+   ]
+  },
+  {
+   "n": 10,
+   "id": "patterns",
+   "nome": "Patterns",
+   "eixo": "dados",
+   "competencia": {
+    "pt": "Visualização, correlação e causalidade",
+    "en": "Visualisation, correlation and causation"
+   },
+   "conteudos": {
+    "pt": "Gráficos, dispersão, associação, confundimento, escalas e séries temporais.",
+    "en": "Charts, scatter plots, association, confounding, scales and time series."
+   },
+   "dominio": {
+    "pt": "Descrever um padrão sem concluir causalidade indevida.",
+    "en": "Describe a pattern without drawing unwarranted causal conclusions."
+   },
+   "missoes": [
+    "lumen-causa"
+   ]
+  },
+  {
+   "n": 11,
+   "id": "chance",
+   "nome": "Chance",
+   "eixo": "dados",
+   "competencia": {
+    "pt": "Probabilidade e incerteza",
+    "en": "Probability and uncertainty"
+   },
+   "conteudos": {
+    "pt": "Probabilidade, independência, condicionais, simulação e noção de intervalo de confiança.",
+    "en": "Probability, independence, conditionals, simulation and a sense of confidence intervals."
+   },
+   "dominio": {
+    "pt": "Distinguir probabilidade, estimativa e certeza.",
+    "en": "Tell probability, estimate and certainty apart."
+   },
+   "missoes": [
+    "sonar-acaso"
+   ]
+  },
+  {
+   "n": 12,
+   "id": "evidence",
+   "nome": "Evidence",
+   "eixo": "dados",
+   "competencia": {
+    "pt": "Experimentos, hipóteses e comunicação",
+    "en": "Experiments, hypotheses and communication"
+   },
+   "conteudos": {
+    "pt": "Hipóteses, grupo de comparação, randomização, teste, tamanho de efeito e comunicação.",
+    "en": "Hypotheses, comparison groups, randomisation, testing, effect size and communication."
+   },
+   "dominio": {
+    "pt": "Defender uma conclusão com limites e evidência.",
+    "en": "Defend a conclusion with limits and evidence."
+   },
+   "missoes": [
+    "filtro"
+   ]
+  },
+  {
+   "n": 13,
+   "id": "learning",
+   "nome": "Learning",
+   "eixo": "ia",
+   "mvp": true,
+   "competencia": {
+    "pt": "Regras, aprendizado e tipos de modelos",
+    "en": "Rules, learning and kinds of models"
+   },
+   "conteudos": {
+    "pt": "Regras fixas x aprendizado; atributos, rótulos, supervisão, agrupamento e introdução a reforço.",
+    "en": "Fixed rules vs learning; features, labels, supervision, clustering and an introduction to reinforcement."
+   },
+   "dominio": {
+    "pt": "Decidir se a IA é necessária e qual abordagem faz sentido.",
+    "en": "Decide whether AI is needed and which approach makes sense."
+   },
+   "missoes": [
+    "regra-ou-modelo"
+   ]
+  },
+  {
+   "n": 14,
+   "id": "prediction",
+   "nome": "Prediction",
+   "eixo": "ia",
+   "competencia": {
+    "pt": "Regressão, classificação e baseline",
+    "en": "Regression, classification and baselines"
+   },
+   "conteudos": {
+    "pt": "Regressão, classificação, árvore de decisão, baseline, limiar e função de perda.",
+    "en": "Regression, classification, decision trees, baselines, thresholds and loss functions."
+   },
+   "dominio": {
+    "pt": "Comparar o modelo com uma referência simples e interpretar o erro.",
+    "en": "Compare the model with a simple reference and interpret the error."
+   },
+   "missoes": [
+    "turbidez"
+   ]
+  },
+  {
+   "n": 15,
+   "id": "discovery",
+   "nome": "Discovery",
+   "eixo": "ia",
+   "competencia": {
+    "pt": "Agrupamentos, distância e redução dimensional",
+    "en": "Clustering, distance and dimensionality reduction"
+   },
+   "conteudos": {
+    "pt": "Distância, escala, clustering, k-means, vetores e visualização de dimensões.",
+    "en": "Distance, scale, clustering, k-means, vectors and visualising dimensions."
+   },
+   "dominio": {
+    "pt": "Explicar o efeito da escala e os limites dos agrupamentos.",
+    "en": "Explain the effect of scale and the limits of clustering."
+   },
+   "missoes": [
+    "grupos-de-sons"
+   ]
+  },
+  {
+   "n": 16,
+   "id": "validation",
+   "nome": "Validation",
+   "eixo": "ia",
+   "mvp": true,
+   "competencia": {
+    "pt": "Treino, validação, teste, métricas e leakage",
+    "en": "Training, validation, testing, metrics and leakage"
+   },
+   "conteudos": {
+    "pt": "Treino/validação/teste, overfitting, leakage, matriz de confusão, precisão, recall e MAE.",
+    "en": "Train/validation/test, overfitting, leakage, confusion matrix, precision, recall and MAE."
+   },
+   "dominio": {
+    "pt": "Avaliar em dados não usados no ajuste e escolher a métrica.",
+    "en": "Evaluate on data not used for fitting and choose the metric."
+   },
+   "missoes": [
+    "detector"
+   ]
+  },
+  {
+   "n": 17,
+   "id": "neural",
+   "nome": "Neural",
+   "eixo": "ia",
+   "competencia": {
+    "pt": "Redes neurais, embeddings e IA generativa",
+    "en": "Neural networks, embeddings and generative AI"
+   },
+   "conteudos": {
+    "pt": "Neurônios, pesos, camadas, perda, gradiente, embeddings, tokens, atenção e geração.",
+    "en": "Neurons, weights, layers, loss, gradients, embeddings, tokens, attention and generation."
+   },
+   "dominio": {
+    "pt": "Distinguir o mecanismo de geração da verificação factual.",
+    "en": "Tell the generation mechanism apart from fact-checking."
+   },
+   "missoes": [
+    "dentro-da-lumen"
+   ]
+  },
+  {
+   "n": 18,
+   "id": "stewardship",
+   "nome": "Stewardship",
+   "eixo": "ia",
+   "competencia": {
+    "pt": "Ética, limites, monitoramento e projeto final",
+    "en": "Ethics, limits, monitoring and final project"
+   },
+   "conteudos": {
+    "pt": "Viés, privacidade, justiça, explicabilidade, drift, monitoramento e supervisão humana. Operação Nereida.",
+    "en": "Bias, privacy, fairness, explainability, drift, monitoring and human oversight. Operation Nereida."
+   },
+   "dominio": {
+    "pt": "Justificar a implantação, a revisão ou a recusa do modelo.",
+    "en": "Justify deploying, revising or rejecting the model."
+   },
+   "missoes": [
+    "operacao-nereida"
+   ]
+  }
+ ],
+ "ordemSugerida": [
+  "prologo-echo",
+  "sensor-variaveis",
+  "alarme",
+  "escaneamento",
+  "inventario",
+  "protocolo",
+  "coleta",
+  "registros",
+  "media-mediana",
+  "lumen-causa",
+  "sonar-acaso",
+  "filtro",
+  "regra-ou-modelo",
+  "turbidez",
+  "grupos-de-sons",
+  "detector",
+  "dentro-da-lumen",
+  "operacao-nereida"
+ ]
 }

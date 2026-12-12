@@ -1,0 +1,571 @@
+{
+ "id": "coleta",
+ "mundo": 7,
+ "tipo": "investigacao",
+ "titulo": {
+  "pt": "Onde coletar",
+  "en": "Where to sample"
+ },
+ "resumo": {
+  "pt": "Lumen concluiu algo sobre a baía inteira a partir de amostras quase todas do mesmo lugar. Planeje uma coleta que represente a baía.",
+  "en": "Lumen drew a conclusion about the whole bay from samples taken almost all in one place. Plan a collection that represents the bay."
+ },
+ "duracao": 8,
+ "conceitos": [
+  "populacao-amostra",
+  "vies-selecao",
+  "metadados"
+ ],
+ "simulado": true,
+ "abertura": [
+  {
+   "quem": "lumen",
+   "texto": {
+    "pt": "Analisei 50 amostras: a baía inteira tem água clara e pouca vida. Relatório pronto!",
+    "en": "I analysed 50 samples: the whole bay has clear water and little life. Report done!"
+   }
+  },
+  {
+   "quem": "ada",
+   "texto": {
+    "pt": "As 50 amostras vieram de onde? O arquivo diz que 46 foram coletadas perto do observatório.",
+    "en": "Where did the 50 samples come from? The archive says 46 were collected near the observatory."
+   }
+  },
+  {
+   "quem": "sepia",
+   "texto": {
+    "pt": "Antes da conclusão, a pergunta: essas amostras representam a baía, ou só o nosso quintal?",
+    "en": "Before the conclusion, the question: do these samples represent the bay, or just our backyard?"
+   }
+  }
+ ],
+ "pergunta": {
+  "pt": "As amostras representam a baía? Como planejar uma coleta que represente?",
+  "en": "Do the samples represent the bay? How do we plan a collection that does?"
+ },
+ "etapas": [
+  {
+   "id": "cobertura",
+   "titulo": {
+    "pt": "De onde vieram as amostras",
+    "en": "Where the samples came from"
+   },
+   "instrucao": {
+    "pt": "Compare onde as amostras foram coletadas com o tamanho de cada região.",
+    "en": "Compare where samples were collected with the size of each region."
+   },
+   "visuais": [
+    {
+     "tipo": "barras",
+     "categorias": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "rotuloX": {
+      "pt": "Região",
+      "en": "Region"
+     },
+     "rotuloY": {
+      "pt": "Amostras coletadas",
+      "en": "Samples collected"
+     },
+     "series": [
+      {
+       "nome": {
+        "pt": "Amostras",
+        "en": "Samples"
+       },
+       "valores": [
+        46,
+        3,
+        1,
+        0
+       ]
+      }
+     ],
+     "legenda": {
+      "pt": "Dados simulados · 50 amostras",
+      "en": "Simulated data · 50 samples"
+     }
+    },
+    {
+     "tipo": "tabela",
+     "colunas": [
+      {
+       "pt": "Região",
+       "en": "Region"
+      },
+      {
+       "pt": "Parte da área da baía",
+       "en": "Share of bay area"
+      },
+      {
+       "pt": "Acesso",
+       "en": "Access"
+      }
+     ],
+     "linhas": [
+      [
+       {
+        "pt": "Região A (perto do observatório)",
+        "en": "Region A (near the observatory)"
+       },
+       "10%",
+       {
+        "pt": "fácil",
+        "en": "easy"
+       }
+      ],
+      [
+       {
+        "pt": "Região B",
+        "en": "Region B"
+       },
+       "30%",
+       {
+        "pt": "médio",
+        "en": "medium"
+       }
+      ],
+      [
+       {
+        "pt": "Região C",
+        "en": "Region C"
+       },
+       "40%",
+       {
+        "pt": "difícil",
+        "en": "hard"
+       }
+      ],
+      [
+       {
+        "pt": "Região D (fossa)",
+        "en": "Region D (trench)"
+       },
+       "20%",
+       {
+        "pt": "muito difícil",
+        "en": "very hard"
+       }
+      ]
+     ]
+    }
+   ],
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "O que os dados permitem dizer?",
+     "en": "What does the data allow us to say?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Só descrevem a região A; a baía não está representada, porque B, C e D quase não foram amostradas.",
+       "en": "They only describe region A; the bay isn't represented, because B, C and D were barely sampled."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. 90% da área da baía tem 4 amostras de 50. Coletar onde é fácil é um viés de seleção.",
+       "en": "Right. 90% of the bay's area has 4 of 50 samples. Sampling where it's easy is selection bias."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A baía inteira tem água clara: 50 amostras é bastante.",
+       "en": "The whole bay has clear water: 50 samples is plenty."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O tamanho não compensa a cobertura: 50 amostras do mesmo lugar descrevem bem esse lugar.",
+       "en": "Size doesn't make up for coverage: 50 samples from one place describe that place well."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada: amostras nunca dizem algo sobre a população.",
+       "en": "Nothing: samples never tell us about the population."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Amostras bem planejadas dizem muito. O problema aqui é como estas foram escolhidas.",
+       "en": "Well-planned samples say a lot. The problem here is how these were chosen."
+      },
+      "parcial": true
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Qual é a população que Lumen quer descrever? E de onde veio a amostra?",
+     "en": "Which population does Lumen want to describe? And where did the sample come from?"
+    },
+    {
+     "pt": "A região A é 10% da baía e tem 46 das 50 amostras. O que isso diz sobre C, que é 40%?",
+     "en": "Region A is 10% of the bay and holds 46 of the 50 samples. What does that say about C, which is 40%?"
+    },
+    {
+     "pt": "As amostras só descrevem a região A: há viés de seleção por facilidade de acesso.",
+     "en": "The samples only describe region A: there's selection bias from ease of access."
+    }
+   ]
+  },
+  {
+   "id": "plano",
+   "titulo": {
+    "pt": "Distribuir 40 amostras",
+    "en": "Allocate 40 samples"
+   },
+   "instrucao": {
+    "pt": "O orçamento dá para 40 amostras. Distribua em proporção à área de cada região (amostragem estratificada).",
+    "en": "The budget covers 40 samples. Allocate them in proportion to each region's area (stratified sampling)."
+   },
+   "atividade": {
+    "modo": "valores",
+    "campos": [
+     {
+      "rotulo": {
+       "pt": "Região A (10%)",
+       "en": "Region A (10%)"
+      },
+      "resposta": 4,
+      "unidade": {
+       "pt": "amostras",
+       "en": "samples"
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "Região B (30%)",
+       "en": "Region B (30%)"
+      },
+      "resposta": 12,
+      "unidade": {
+       "pt": "amostras",
+       "en": "samples"
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "Região C (40%)",
+       "en": "Region C (40%)"
+      },
+      "resposta": 16,
+      "unidade": {
+       "pt": "amostras",
+       "en": "samples"
+      },
+      "fb": {
+       "pt": "40% de 40.",
+       "en": "40% of 40."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "Região D (20%)",
+       "en": "Region D (20%)"
+      },
+      "resposta": 8,
+      "unidade": {
+       "pt": "amostras",
+       "en": "samples"
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Certo: 4 + 12 + 16 + 8 = 40. Cada região pesa o quanto ocupa da baía, inclusive as de acesso difícil.",
+     "en": "Correct: 4 + 12 + 16 + 8 = 40. Each region weighs as much as it covers, including the hard-to-reach ones."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Quanto é 10% de 40?",
+     "en": "What is 10% of 40?"
+    },
+    {
+     "pt": "A recebe 4. B tem três vezes a área de A.",
+     "en": "A gets 4. B has three times A's area."
+    },
+    {
+     "pt": "A 4, B 12, C 16, D 8.",
+     "en": "A 4, B 12, C 16, D 8."
+    }
+   ]
+  },
+  {
+   "id": "metadados",
+   "titulo": {
+    "pt": "O que anotar em cada amostra",
+    "en": "What to record for each sample"
+   },
+   "instrucao": {
+    "pt": "Sem contexto, uma amostra vira só um número. Marque o que precisa ir junto com cada medida.",
+    "en": "Without context, a sample is just a number. Select what must travel with each measurement."
+   },
+   "atividade": {
+    "modo": "selecionar",
+    "pergunta": {
+     "pt": "Metadados necessários",
+     "en": "Required metadata"
+    },
+    "itens": [
+     {
+      "texto": {
+       "pt": "Local (região e coordenadas)",
+       "en": "Location (region and coordinates)"
+      },
+      "certo": true,
+      "fb": {
+       "pt": "Sem o local, não dá para saber que região a amostra representa.",
+       "en": "Without location, you can't tell which region the sample represents."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Data e hora",
+       "en": "Date and time"
+      },
+      "certo": true,
+      "fb": {
+       "pt": "Temperatura e luz mudam ao longo do dia e do ano.",
+       "en": "Temperature and light change through the day and the year."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Profundidade",
+       "en": "Depth"
+      },
+      "certo": true,
+      "fb": {
+       "pt": "Água rasa e funda são populações diferentes.",
+       "en": "Shallow and deep water are different populations."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Instrumento e unidade de medida",
+       "en": "Instrument and unit of measurement"
+      },
+      "certo": true,
+      "fb": {
+       "pt": "Sem unidade, 26 pode ser °C ou °F.",
+       "en": "Without a unit, 26 could be °C or °F."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O resultado que a equipe esperava encontrar",
+       "en": "The result the team expected to find"
+      },
+      "certo": false,
+      "fb": {
+       "pt": "A expectativa da equipe não descreve a amostra; e anotá-la junto pode influenciar a leitura.",
+       "en": "The team's expectation doesn't describe the sample; recording it alongside may even bias the reading."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A cor do barco usado na coleta",
+       "en": "The colour of the boat used"
+      },
+      "certo": false,
+      "fb": {
+       "pt": "Não muda nada na medida. Metadado bom é o que ajuda a interpretar o dado.",
+       "en": "It changes nothing about the measurement. Good metadata helps interpret the data."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Isso. Local, momento, profundidade, instrumento e unidade: sem eles, ninguém consegue reaproveitar a amostra.",
+     "en": "Yes. Location, time, depth, instrument and unit: without them, nobody can reuse the sample."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Se outra pessoa receber só o número, o que ela precisaria saber para interpretá-lo?",
+     "en": "If someone else got only the number, what would they need to interpret it?"
+    },
+    {
+     "pt": "Onde, quando, a que profundidade e medido como. O resto ajuda a interpretar?",
+     "en": "Where, when, at what depth and measured how. Does the rest help interpret it?"
+    },
+    {
+     "pt": "Marque: local, data e hora, profundidade, instrumento e unidade.",
+     "en": "Select: location, date and time, depth, instrument and unit."
+    }
+   ]
+  }
+ ],
+ "transferencia": {
+  "id": "meio-dia",
+  "titulo": {
+   "pt": "A baía está mais quente?",
+   "en": "Is the bay warmer?"
+  },
+  "fala": {
+   "quem": "lumen",
+   "texto": {
+    "pt": "Novas 30 amostras: a baía inteira está 2 °C mais quente que no ano passado!",
+    "en": "30 new samples: the whole bay is 2 °C warmer than last year!"
+   }
+  },
+  "instrucao": {
+   "pt": "Leia como as amostras foram coletadas e decida o que a conclusão pode dizer.",
+   "en": "Read how the samples were collected and decide what the conclusion can say."
+  },
+  "visual": {
+   "tipo": "cartoes",
+   "itens": [
+    {
+     "titulo": {
+      "pt": "Como foi a coleta",
+      "en": "How it was collected"
+     },
+     "linhas": [
+      {
+       "pt": "30 amostras, todas ao meio-dia",
+       "en": "30 samples, all at noon"
+      },
+      {
+       "pt": "Todas a menos de 5 m de profundidade",
+       "en": "All shallower than 5 m"
+      },
+      {
+       "pt": "Distribuídas nas 4 regiões",
+       "en": "Spread across the 4 regions"
+      }
+     ]
+    },
+    {
+     "titulo": {
+      "pt": "Ano passado",
+      "en": "Last year"
+     },
+     "classe": "ambar",
+     "linhas": [
+      {
+       "pt": "Coleta às 6 h da manhã",
+       "en": "Collected at 6 a.m."
+      },
+      {
+       "pt": "Profundidades de 2 a 40 m",
+       "en": "Depths from 2 to 40 m"
+      }
+     ]
+    }
+   ]
+  },
+  "atividade": {
+   "modo": "escolha",
+   "pergunta": {
+    "pt": "Qual conclusão os dados sustentam?",
+    "en": "Which conclusion does the data support?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A água rasa ao meio-dia está mais quente que a água da manhã do ano passado; a comparação com a baía inteira não se sustenta.",
+      "en": "Shallow water at noon is warmer than last year's morning water; the comparison for the whole bay doesn't hold."
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. As regiões estão cobertas, mas hora e profundidade mudaram entre os anos: a diferença pode ser só do horário e da profundidade.",
+      "en": "Right. The regions are covered, but time and depth changed between years: the difference may come only from timing and depth."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A baía inteira esquentou 2 °C, porque as 4 regiões foram amostradas.",
+      "en": "The whole bay warmed 2 °C, because all 4 regions were sampled."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Cobrir as regiões ajuda, mas a água rasa ao meio-dia é mais quente que a funda de manhã. As duas coletas não são comparáveis.",
+      "en": "Covering the regions helps, but shallow water at noon is warmer than deep water in the morning. The two collections aren't comparable."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A baía esfriou.",
+      "en": "The bay cooled down."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nada nos dados aponta para isso.",
+      "en": "Nothing in the data points to that."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "O que mudou entre a coleta deste ano e a do ano passado, além do ano?",
+    "en": "What changed between this year's and last year's collection, besides the year?"
+   },
+   {
+    "pt": "Meio-dia e menos de 5 m de um lado; 6 h e até 40 m do outro.",
+    "en": "Noon and under 5 m on one side; 6 a.m. and down to 40 m on the other."
+   },
+   {
+    "pt": "As coletas não são comparáveis: dá para falar da água rasa ao meio-dia, não da baía inteira.",
+    "en": "The collections aren't comparable: we can talk about shallow water at noon, not the whole bay."
+   }
+  ]
+ },
+ "caderno": {
+  "pergunta": {
+   "pt": "O que você confere antes de generalizar a partir de uma amostra?",
+   "en": "What do you check before generalising from a sample?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Se a amostra cobre a população (regiões, horários, profundidades) e se foi coletada do mesmo jeito que aquilo com que vou comparar.",
+     "en": "Whether the sample covers the population (regions, times, depths) and was collected the same way as what I'll compare it with."
+    },
+    "ok": true,
+    "fb": {
+     "pt": "É isso que deixa uma conclusão do tamanho certo.",
+     "en": "That's what makes a conclusion the right size."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Se a amostra é grande.",
+     "en": "Whether the sample is large."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "50 amostras do mesmo lugar continuam descrevendo só aquele lugar.",
+     "en": "50 samples from one place still describe only that place."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Se o resultado confirma o que eu esperava.",
+     "en": "Whether the result confirms what I expected."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Isso é viés de confirmação. A amostra vale pelo jeito como foi coletada.",
+     "en": "That's confirmation bias. A sample is worth how it was collected."
+    }
+   }
+  ],
+  "limites": {
+   "pt": "Sem metadados, nem a melhor coleta pode ser comparada depois.",
+   "en": "Without metadata, even the best collection can't be compared later."
+  }
+ },
+ "fecho": {
+  "quem": "ada",
+  "texto": {
+   "pt": "Plano registrado: 40 amostras por área, com local, hora, profundidade e instrumento. Assim o arquivo vai servir para o ano que vem.",
+   "en": "Plan recorded: 40 samples by area, with location, time, depth and instrument. That way the archive will serve next year."
+  }
+ }
+}

@@ -1,7 +1,7 @@
 // Deixa o Sepia.lab jogável sem internet depois da primeira visita.
 // Arquivos do jogo: rede primeiro (para as atualizações chegarem), cópia guardada se estiver offline.
 // Fontes do Google: cópia guardada primeiro, atualizada por trás.
-const VERSAO = 'sepia-lab-64bf3d81a3';
+const VERSAO = 'sepia-lab-0a6fb7f6f0';
 const BASICO = [
   "./",
   "index.html",
@@ -19,16 +19,30 @@ const BASICO = [
   "js/missoes/detector.js",
   "js/missoes/distribuicao.js",
   "js/missoes/index.js",
+  "js/missoes/investigacao.js",
   "js/missoes/lumen.js",
   "js/missoes/rota.js",
   "conteudo/biblioteca.json",
   "conteudo/mundos.json",
   "conteudo/personagens.json",
   "conteudo/missoes/alarme.json",
+  "conteudo/missoes/coleta.json",
+  "conteudo/missoes/dentro-da-lumen.json",
   "conteudo/missoes/detector.json",
+  "conteudo/missoes/escaneamento.json",
+  "conteudo/missoes/filtro.json",
+  "conteudo/missoes/grupos-de-sons.json",
+  "conteudo/missoes/inventario.json",
   "conteudo/missoes/lumen-causa.json",
   "conteudo/missoes/media-mediana.json",
+  "conteudo/missoes/operacao-nereida.json",
   "conteudo/missoes/prologo-echo.json",
+  "conteudo/missoes/protocolo.json",
+  "conteudo/missoes/registros.json",
+  "conteudo/missoes/regra-ou-modelo.json",
+  "conteudo/missoes/sensor-variaveis.json",
+  "conteudo/missoes/sonar-acaso.json",
+  "conteudo/missoes/turbidez.json",
   "img/icone.svg",
   "img/nereida-parada.svg",
   "img/nereida.svg",

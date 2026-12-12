@@ -139,7 +139,7 @@ function telaMapa() {
   pagina('mapa',
     h('div', { class: 'mapa-cab largura' },
       h('div', {}, h('h1', { tabindex: '-1' }, t('mapaTitulo')), h('p', {}, t('mapaIntro'))),
-      h('div', { class: 'mapa-sepia' }, fala('sepia', prox ? { pt: `Próxima parada: ${prox.titulo.pt}. O que você espera encontrar lá?`, en: `Next stop: ${prox.titulo.en}. What do you expect to find there?` } : { pt: 'Você recuperou todas as capacidades do protótipo. Os próximos módulos estão sendo construídos.', en: 'You have restored every prototype capability. The next modules are being built.' }, C.personagens), destaque)),
+      h('div', { class: 'mapa-sepia' }, fala('sepia', prox ? { pt: `Próxima parada: ${prox.titulo.pt}. O que você espera encontrar lá?`, en: `Next stop: ${prox.titulo.en}. What do you expect to find there?` } : { pt: 'Você recuperou todas as capacidades do observatório. Que tal refazer uma transferência para ver o quanto ficou?', en: 'You have restored every capability of the observatory. How about redoing a transfer to see how much stuck?' }, C.personagens), destaque)),
     h('div', { class: 'largura' }, secoes));
 }
 

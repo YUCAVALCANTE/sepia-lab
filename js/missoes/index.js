@@ -5,5 +5,6 @@ import * as alarme from './alarme.js';
 import * as distribuicao from './distribuicao.js';
 import * as lumen from './lumen.js';
 import * as detector from './detector.js';
+import * as investigacao from './investigacao.js';
 
-export const TIPOS = { rota, alarme, distribuicao, lumen, detector };
+export const TIPOS = { rota, alarme, distribuicao, lumen, detector, investigacao };

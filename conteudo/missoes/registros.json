@@ -1,0 +1,651 @@
+{
+ "id": "registros",
+ "mundo": 8,
+ "tipo": "investigacao",
+ "titulo": {
+  "pt": "Registros bagunçados",
+  "en": "Messy records"
+ },
+ "resumo": {
+  "pt": "O arquivo das estações chegou com lacunas, repetições e unidades misturadas. Limpe sem apagar informação válida e registre cada decisão.",
+  "en": "The station archive arrived with gaps, repeats and mixed units. Clean it without deleting valid information and record every decision."
+ },
+ "duracao": 8,
+ "conceitos": [
+  "qualidade-dados",
+  "ausente",
+  "chave"
+ ],
+ "simulado": true,
+ "abertura": [
+  {
+   "quem": "ada",
+   "texto": {
+    "pt": "Seis registros, e já vejo problemas. Se eu calcular a média assim, o resultado vai ser lixo.",
+    "en": "Six records, and I already see problems. If I average them like this, the result will be garbage."
+   }
+  },
+  {
+   "quem": "lumen",
+   "texto": {
+    "pt": "Fácil: apago toda linha estranha e pronto.",
+    "en": "Easy: I delete every strange row and that's it."
+   }
+  },
+  {
+   "quem": "marea",
+   "texto": {
+    "pt": "Apagar também é uma decisão, e pode jogar fora informação boa. Primeiro vamos entender cada problema.",
+    "en": "Deleting is a decision too, and it can throw away good information. First let's understand each problem."
+   }
+  }
+ ],
+ "pergunta": {
+  "pt": "Que problema tem cada registro, e como corrigir sem perder informação válida?",
+  "en": "What problem does each record have, and how do we fix it without losing valid information?"
+ },
+ "etapas": [
+  {
+   "id": "diagnostico",
+   "titulo": {
+    "pt": "Diagnosticar cada linha",
+    "en": "Diagnose each row"
+   },
+   "instrucao": {
+    "pt": "Classifique cada registro.",
+    "en": "Classify each record."
+   },
+   "visual": {
+    "tipo": "tabela",
+    "colunas": [
+     "id",
+     {
+      "pt": "Estação",
+      "en": "Station"
+     },
+     {
+      "pt": "Temperatura",
+      "en": "Temperature"
+     },
+     {
+      "pt": "Unidade",
+      "en": "Unit"
+     }
+    ],
+    "linhas": [
+     [
+      "101",
+      "B-2",
+      "21.5",
+      "°C"
+     ],
+     [
+      "102",
+      "B-2",
+      "",
+      "°C"
+     ],
+     [
+      "103",
+      "C-1",
+      "78.8",
+      "°F"
+     ],
+     [
+      "101",
+      "B-2",
+      "21.5",
+      "°C"
+     ],
+     [
+      "104",
+      "C-4",
+      {
+       "pt": "vinte",
+       "en": "twenty"
+      },
+      "°C"
+     ],
+     [
+      "105",
+      "D-1",
+      "4.2",
+      "°C"
+     ]
+    ],
+    "legenda": {
+     "pt": "Registros das estações (simulados)",
+     "en": "Station records (simulated)"
+    }
+   },
+   "atividade": {
+    "modo": "valores",
+    "campos": [
+     {
+      "rotulo": {
+       "pt": "Linha 2 (id 102)",
+       "en": "Row 2 (id 102)"
+      },
+      "opcoes": [
+       {
+        "pt": "ok",
+        "en": "ok"
+       },
+       {
+        "pt": "valor ausente",
+        "en": "missing value"
+       },
+       {
+        "pt": "duplicado",
+        "en": "duplicate"
+       },
+       {
+        "pt": "unidade diferente",
+        "en": "different unit"
+       },
+       {
+        "pt": "tipo errado (texto)",
+        "en": "wrong type (text)"
+       }
+      ],
+      "resposta": 1
+     },
+     {
+      "rotulo": {
+       "pt": "Linha 3 (id 103)",
+       "en": "Row 3 (id 103)"
+      },
+      "opcoes": [
+       {
+        "pt": "ok",
+        "en": "ok"
+       },
+       {
+        "pt": "valor ausente",
+        "en": "missing value"
+       },
+       {
+        "pt": "duplicado",
+        "en": "duplicate"
+       },
+       {
+        "pt": "unidade diferente",
+        "en": "different unit"
+       },
+       {
+        "pt": "tipo errado (texto)",
+        "en": "wrong type (text)"
+       }
+      ],
+      "resposta": 3,
+      "fb": {
+       "pt": "Olhe a coluna de unidade da linha 3.",
+       "en": "Look at row 3's unit column."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "Linha 4 (id 101)",
+       "en": "Row 4 (id 101)"
+      },
+      "opcoes": [
+       {
+        "pt": "ok",
+        "en": "ok"
+       },
+       {
+        "pt": "valor ausente",
+        "en": "missing value"
+       },
+       {
+        "pt": "duplicado",
+        "en": "duplicate"
+       },
+       {
+        "pt": "unidade diferente",
+        "en": "different unit"
+       },
+       {
+        "pt": "tipo errado (texto)",
+        "en": "wrong type (text)"
+       }
+      ],
+      "resposta": 2,
+      "fb": {
+       "pt": "Compare a linha 4 com a linha 1.",
+       "en": "Compare row 4 with row 1."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "Linha 5 (id 104)",
+       "en": "Row 5 (id 104)"
+      },
+      "opcoes": [
+       {
+        "pt": "ok",
+        "en": "ok"
+       },
+       {
+        "pt": "valor ausente",
+        "en": "missing value"
+       },
+       {
+        "pt": "duplicado",
+        "en": "duplicate"
+       },
+       {
+        "pt": "unidade diferente",
+        "en": "different unit"
+       },
+       {
+        "pt": "tipo errado (texto)",
+        "en": "wrong type (text)"
+       }
+      ],
+      "resposta": 4
+     },
+     {
+      "rotulo": {
+       "pt": "Linha 6 (id 105)",
+       "en": "Row 6 (id 105)"
+      },
+      "opcoes": [
+       {
+        "pt": "ok",
+        "en": "ok"
+       },
+       {
+        "pt": "valor ausente",
+        "en": "missing value"
+       },
+       {
+        "pt": "duplicado",
+        "en": "duplicate"
+       },
+       {
+        "pt": "unidade diferente",
+        "en": "different unit"
+       },
+       {
+        "pt": "tipo errado (texto)",
+        "en": "wrong type (text)"
+       }
+      ],
+      "resposta": 0,
+      "fb": {
+       "pt": "4,2 °C parece baixo, mas é normal na fossa (D-1). Valor incomum não é erro.",
+       "en": "4.2 °C looks low, but it's normal in the trench (D-1). Unusual isn't wrong."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Isso. E repare na linha 6: um valor incomum não é um erro só por ser diferente.",
+     "en": "Right. And note row 6: an unusual value isn't an error just for being different."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Para cada linha, olhe: há valor? Ele é número? A unidade é a mesma das outras? O id já apareceu?",
+     "en": "For each row, check: is there a value? Is it a number? Is the unit the same as the others? Has the id appeared before?"
+    },
+    {
+     "pt": "Linha 2: temperatura vazia. Linha 4: mesmo id e mesmos valores da linha 1.",
+     "en": "Row 2: empty temperature. Row 4: same id and values as row 1."
+    },
+    {
+     "pt": "2 ausente, 3 unidade diferente, 4 duplicado, 5 tipo errado, 6 ok.",
+     "en": "2 missing, 3 different unit, 4 duplicate, 5 wrong type, 6 ok."
+    }
+   ]
+  },
+  {
+   "id": "decidir",
+   "titulo": {
+    "pt": "O que fazer com o vazio",
+    "en": "What to do with the gap"
+   },
+   "instrucao": {
+    "pt": "A linha 2 não tem temperatura, mas tem estação e id válidos.",
+    "en": "Row 2 has no temperature, but has a valid station and id."
+   },
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "Qual é a melhor decisão?",
+     "en": "What is the best decision?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Manter a linha, marcar a temperatura como ausente, deixá-la fora da média e registrar a decisão.",
+       "en": "Keep the row, mark the temperature as missing, leave it out of the average and record the decision."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso preserva o que é válido (o registro existiu) e deixa claro para quem vier depois o que foi feito.",
+       "en": "This preserves what's valid (the record existed) and makes clear to whoever comes next what was done."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Preencher com 0.",
+       "en": "Fill it with 0."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "0 °C é uma temperatura de verdade: inventaria uma medida e puxaria a média para baixo.",
+       "en": "0 °C is a real temperature: it would invent a measurement and drag the average down."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Apagar a linha sem anotar nada.",
+       "en": "Delete the row without noting anything."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Some a informação de que a estação foi visitada, e ninguém saberá que houve uma lacuna.",
+       "en": "It erases the fact that the station was visited, and nobody will know there was a gap."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Preencher com a média das outras, sem avisar.",
+       "en": "Fill in the average of the others, without saying so."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Imputar pode ser razoável, mas sem registrar vira um dado inventado que parece medido.",
+       "en": "Imputing can be reasonable, but unrecorded it becomes invented data that looks measured."
+      },
+      "parcial": true
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que nessa linha ainda é informação válida?",
+     "en": "What in this row is still valid information?"
+    },
+    {
+     "pt": "O id e a estação estão certos; só falta a temperatura. 0 seria uma medida real?",
+     "en": "The id and station are right; only the temperature is missing. Would 0 be a real measurement?"
+    },
+    {
+     "pt": "Manter, marcar como ausente, excluir da média e registrar a decisão.",
+     "en": "Keep it, mark as missing, exclude from the average and record the decision."
+    }
+   ]
+  },
+  {
+   "id": "corrigir",
+   "titulo": {
+    "pt": "Corrigir e recalcular",
+    "en": "Fix and recompute"
+   },
+   "instrucao": {
+    "pt": "Converta a linha 3 para °C com °C = (°F − 32) × 5/9. Depois, sem a duplicata e sem os valores ausentes ou inválidos, calcule a média.",
+    "en": "Convert row 3 to °C using °C = (°F − 32) × 5/9. Then, without the duplicate and without missing or invalid values, compute the average."
+   },
+   "atividade": {
+    "modo": "valores",
+    "campos": [
+     {
+      "rotulo": {
+       "pt": "78,8 °F em °C",
+       "en": "78.8 °F in °C"
+      },
+      "resposta": 26,
+      "tolerancia": 0.05,
+      "unidade": "°C",
+      "fb": {
+       "pt": "78,8 − 32 = 46,8; × 5/9 = 26.",
+       "en": "78.8 − 32 = 46.8; × 5/9 = 26."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "Quantas temperaturas entram na média",
+       "en": "How many temperatures go into the average"
+      },
+      "resposta": 3,
+      "fb": {
+       "pt": "Entram 101 (uma vez só), 103 convertida e 105.",
+       "en": "In: 101 (only once), converted 103, and 105."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "Média limpa",
+       "en": "Clean average"
+      },
+      "resposta": 17.23,
+      "tolerancia": 0.05,
+      "unidade": "°C",
+      "fb": {
+       "pt": "(21,5 + 26 + 4,2) / 3.",
+       "en": "(21.5 + 26 + 4.2) / 3."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Certo: 17,2 °C. A média com a duplicata, o 0 inventado e o 78,8 sem converter teria saído outra coisa completamente.",
+     "en": "Correct: 17.2 °C. The average with the duplicate, an invented 0 and the unconverted 78.8 would have been something else entirely."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Quais registros sobram depois de tirar a duplicata, o vazio e o texto?",
+     "en": "Which records remain after removing the duplicate, the gap and the text?"
+    },
+    {
+     "pt": "Sobram 21,5, 78,8 °F (que vira 26 °C) e 4,2.",
+     "en": "Left: 21.5, 78.8 °F (which becomes 26 °C) and 4.2."
+    },
+    {
+     "pt": "26 °C; 3 valores; (21,5 + 26 + 4,2) / 3 ≈ 17,23 °C.",
+     "en": "26 °C; 3 values; (21.5 + 26 + 4.2) / 3 ≈ 17.23 °C."
+    }
+   ]
+  }
+ ],
+ "transferencia": {
+  "id": "juncao",
+  "titulo": {
+   "pt": "A junção que perdeu registros",
+   "en": "The join that lost records"
+  },
+  "fala": {
+   "quem": "ada",
+   "texto": {
+    "pt": "Juntei as leituras com o cadastro das estações pela coluna estação. Eram 4 leituras; sobraram 2.",
+    "en": "I joined the readings with the station register by the station column. There were 4 readings; 2 are left."
+   }
+  },
+  "instrucao": {
+   "pt": "Compare as chaves das duas tabelas.",
+   "en": "Compare the keys in both tables."
+  },
+  "visuais": [
+   {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Estação",
+      "en": "Station"
+     },
+     {
+      "pt": "Leitura",
+      "en": "Reading"
+     }
+    ],
+    "linhas": [
+     [
+      "\"B-2\"",
+      "21.5"
+     ],
+     [
+      "\"c-1\"",
+      "26.0"
+     ],
+     [
+      "\"D-1\"",
+      "4.2"
+     ],
+     [
+      "\"C-4 \"",
+      "19.8"
+     ]
+    ],
+    "legenda": {
+     "pt": "Leituras",
+     "en": "Readings"
+    }
+   },
+   {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Estação",
+      "en": "Station"
+     },
+     {
+      "pt": "Região",
+      "en": "Region"
+     }
+    ],
+    "linhas": [
+     [
+      "\"B-2\"",
+      "B"
+     ],
+     [
+      "\"C-1\"",
+      "C"
+     ],
+     [
+      "\"C-4\"",
+      "C"
+     ],
+     [
+      "\"D-1\"",
+      "D"
+     ]
+    ],
+    "legenda": {
+     "pt": "Cadastro",
+     "en": "Register"
+    }
+   }
+  ],
+  "atividade": {
+   "modo": "escolha",
+   "pergunta": {
+    "pt": "Por que duas leituras sumiram?",
+    "en": "Why did two readings disappear?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "As chaves não batem: \"c-1\" está em minúscula e \"C-4 \" tem um espaço no fim. É preciso padronizar as chaves antes de juntar.",
+      "en": "The keys don't match: \"c-1\" is lowercase and \"C-4 \" has a trailing space. Keys must be standardised before joining."
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Exato. Para o computador, \"c-1\" e \"C-1\" são textos diferentes. Padronizar (maiúsculas, sem espaços) recupera as 4.",
+      "en": "Exactly. To the computer, \"c-1\" and \"C-1\" are different text. Standardising (uppercase, no spaces) recovers all 4."
+     }
+    },
+    {
+     "texto": {
+      "pt": "As estações C-1 e C-4 não existem no cadastro.",
+      "en": "Stations C-1 and C-4 aren't in the register."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Elas estão lá. Olhe com cuidado como foram escritas nas leituras.",
+      "en": "They're there. Look carefully at how they were written in the readings."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A junção apaga leituras com valores altos.",
+      "en": "The join deletes readings with high values."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A junção compara só a coluna-chave; os valores não importam.",
+      "en": "The join compares only the key column; values don't matter."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Letra por letra, as estações das leituras são iguais às do cadastro?",
+    "en": "Letter by letter, are the reading stations identical to the register's?"
+   },
+   {
+    "pt": "\"c-1\" e \"C-1\": a diferença está na letra. E \"C-4 \"?",
+    "en": "\"c-1\" and \"C-1\": the difference is in the letter. And \"C-4 \"?"
+   },
+   {
+    "pt": "Minúscula em c-1 e espaço sobrando em C-4: padronize as chaves e junte de novo.",
+    "en": "Lowercase in c-1 and a trailing space in C-4: standardise the keys and join again."
+   }
+  ]
+ },
+ "caderno": {
+  "pergunta": {
+   "pt": "Qual regra de limpeza você vai seguir?",
+   "en": "Which cleaning rule will you follow?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Diagnosticar cada problema, corrigir o que dá para corrigir, marcar o que falta e registrar todas as decisões.",
+     "en": "Diagnose each problem, fix what can be fixed, mark what's missing and record every decision."
+    },
+    "ok": true,
+    "fb": {
+     "pt": "Limpeza boa deixa rastro: outra pessoa consegue refazer e discordar.",
+     "en": "Good cleaning leaves a trail: someone else can redo it and disagree."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Apagar toda linha com qualquer problema.",
+     "en": "Delete every row with any problem."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Você perderia a linha 3, que só precisava de conversão, e a informação de que houve lacunas.",
+     "en": "You'd lose row 3, which only needed converting, and the fact that there were gaps."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Tirar também os valores muito diferentes dos outros.",
+     "en": "Also remove values very different from the others."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "O 4,2 °C da fossa é real. Valor incomum precisa de investigação, não de borracha.",
+     "en": "The trench's 4.2 °C is real. Unusual values need investigation, not an eraser."
+    }
+   }
+  ],
+  "limites": {
+   "pt": "Imputar valores (preencher lacunas) pode ser útil, mas só com método declarado e sem esconder que o valor não foi medido.",
+   "en": "Imputing values (filling gaps) can be useful, but only with a stated method and without hiding that the value wasn't measured."
+  }
+ },
+ "fecho": {
+  "quem": "marea",
+  "texto": {
+   "pt": "Agora a média é de dados que existem, e quem abrir o arquivo sabe exatamente o que mudou.",
+   "en": "Now the average comes from data that exists, and anyone opening the archive knows exactly what changed."
+  }
+ }
+}

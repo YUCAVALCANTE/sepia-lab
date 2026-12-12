@@ -1,0 +1,444 @@
+{
+ "id": "sensor-variaveis",
+ "mundo": 2,
+ "tipo": "investigacao",
+ "titulo": {
+  "pt": "A leitura que dobrou",
+  "en": "The reading that doubled"
+ },
+ "resumo": {
+  "pt": "O painel da Echo mostra 128 graus num mar de 20. Rastreie as variáveis e descubra onde o valor se perdeu.",
+  "en": "Echo's panel shows 128 degrees in a 20-degree sea. Trace the variables and find where the value went wrong."
+ },
+ "duracao": 7,
+ "conceitos": [
+  "variavel",
+  "tipo",
+  "precedencia"
+ ],
+ "simulado": true,
+ "abertura": [
+  {
+   "quem": "echo",
+   "texto": {
+    "pt": "LEITURA: 128 °C. STATUS: normal.",
+    "en": "READING: 128 °C. STATUS: normal."
+   }
+  },
+  {
+   "quem": "marea",
+   "texto": {
+    "pt": "128 graus no fundo do mar? Se fosse verdade, a água estaria fervendo. Alguma coisa no programa está errada.",
+    "en": "128 degrees on the seabed? If that were true, the water would be boiling. Something in the program is wrong."
+   }
+  },
+  {
+   "quem": "sepia",
+   "texto": {
+    "pt": "Antes de procurar culpados, vamos acompanhar cada caixinha de memória. O que você espera que cada linha guarde?",
+    "en": "Before blaming anything, let's follow each memory box. What do you expect each line to store?"
+   }
+  }
+ ],
+ "pergunta": {
+  "pt": "Como os valores mudam linha a linha, e por que o painel mostra 128?",
+  "en": "How do the values change line by line, and why does the panel show 128?"
+ },
+ "etapas": [
+  {
+   "id": "rastrear",
+   "titulo": {
+    "pt": "Acompanhar as caixinhas",
+    "en": "Follow the boxes"
+   },
+   "instrucao": {
+    "pt": "Leia o programa de cima para baixo. Uma variável guarda só o último valor atribuído a ela.",
+    "en": "Read the program top to bottom. A variable holds only the last value assigned to it."
+   },
+   "visual": {
+    "tipo": "codigo",
+    "legenda": {
+     "pt": "Programa de calibração da Echo",
+     "en": "Echo's calibration program"
+    },
+    "linhas": [
+     "temperatura ← 4",
+     "correcao ← 2",
+     "temperatura ← temperatura + correcao",
+     "correcao ← correcao * 3",
+     "temperatura ← temperatura - correcao"
+    ]
+   },
+   "atividade": {
+    "modo": "valores",
+    "previsao": true,
+    "campos": [
+     {
+      "rotulo": {
+       "pt": "temperatura depois da linha 3",
+       "en": "temperatura after line 3"
+      },
+      "resposta": 6,
+      "fb": {
+       "pt": "Na linha 3, temperatura (4) recebe 4 + 2.",
+       "en": "On line 3, temperatura (4) becomes 4 + 2."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "correcao depois da linha 4",
+       "en": "correcao after line 4"
+      },
+      "resposta": 6,
+      "fb": {
+       "pt": "Na linha 4, correcao (2) passa a valer 2 × 3.",
+       "en": "On line 4, correcao (2) becomes 2 × 3."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "temperatura no fim",
+       "en": "temperatura at the end"
+      },
+      "resposta": 0,
+      "fb": {
+       "pt": "Na linha 5, use os valores mais recentes: 6 − 6.",
+       "en": "On line 5, use the latest values: 6 − 6."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Isso. Cada atribuição apaga o valor anterior da caixinha; por isso a ordem das linhas importa.",
+     "en": "Right. Each assignment replaces the box's previous value; that's why line order matters."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Quanto vale temperatura antes da linha 3? E correcao?",
+     "en": "What is temperatura before line 3? And correcao?"
+    },
+    {
+     "pt": "Depois da linha 3, temperatura vale 6. Agora aplique a linha 4 em correcao.",
+     "en": "After line 3, temperatura is 6. Now apply line 4 to correcao."
+    },
+    {
+     "pt": "temperatura: 4 → 6 (linha 3) → 0 (linha 5). correcao: 2 → 6 (linha 4). Respostas: 6, 6 e 0.",
+     "en": "temperatura: 4 → 6 (line 3) → 0 (line 5). correcao: 2 → 6 (line 4). Answers: 6, 6 and 0."
+    }
+   ]
+  },
+  {
+   "id": "tipos",
+   "titulo": {
+    "pt": "Texto ou número?",
+    "en": "Text or number?"
+   },
+   "instrucao": {
+    "pt": "O sensor manda as duas partes da leitura entre aspas. Observe o que acontece com o +.",
+    "en": "The sensor sends both parts of the reading in quotes. Watch what happens with +."
+   },
+   "visual": {
+    "tipo": "codigo",
+    "legenda": {
+     "pt": "Como o painel monta a leitura",
+     "en": "How the panel builds the reading"
+    },
+    "linhas": [
+     "parte_a ← \"12\"",
+     "parte_b ← \"8\"",
+     "leitura ← parte_a + parte_b",
+     "mostrar(leitura)   # painel: 128"
+    ],
+    "destaques": [
+     2
+    ]
+   },
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "Por que o painel mostra 128 e não 20?",
+     "en": "Why does the panel show 128 instead of 20?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Os valores são texto: o + juntou \"12\" e \"8\" lado a lado em vez de somar.",
+       "en": "The values are text: + joined \"12\" and \"8\" side by side instead of adding."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Exato. Com texto, + concatena. Convertendo para número antes (12 + 8), o painel mostra 20.",
+       "en": "Exactly. With text, + concatenates. Converting to numbers first (12 + 8), the panel shows 20."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O sensor está quebrado e mandou 128.",
+       "en": "The sensor is broken and sent 128."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O sensor mandou \"12\" e \"8\", e os dois estão corretos. O problema aparece na linha 3.",
+       "en": "The sensor sent \"12\" and \"8\", and both are fine. The problem shows up on line 3."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O computador multiplicou 12 por 8 e errou a conta.",
+       "en": "The computer multiplied 12 by 8 and miscalculated."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "12 × 8 seria 96. O 128 é o 12 seguido do 8: uma pista de que nada foi calculado.",
+       "en": "12 × 8 would be 96. 128 is 12 followed by 8: a hint that nothing was calculated."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Que diferença faz um valor estar entre aspas?",
+     "en": "What difference does it make for a value to be in quotes?"
+    },
+    {
+     "pt": "Leia 128 de outro jeito: \"12\" e depois \"8\".",
+     "en": "Read 128 another way: \"12\" and then \"8\"."
+    },
+    {
+     "pt": "Os dois valores são texto, e + junta textos. Resposta: o + concatenou em vez de somar.",
+     "en": "Both values are text, and + joins text. Answer: + concatenated instead of adding."
+    }
+   ]
+  },
+  {
+   "id": "precedencia",
+   "titulo": {
+    "pt": "Quem vem primeiro",
+    "en": "What comes first"
+   },
+   "instrucao": {
+    "pt": "Multiplicação e divisão são feitas antes de soma e subtração, a não ser que haja parênteses.",
+    "en": "Multiplication and division happen before addition and subtraction, unless there are parentheses."
+   },
+   "atividade": {
+    "modo": "valores",
+    "campos": [
+     {
+      "rotulo": "profundidade ← 10 + 2 * 5",
+      "resposta": 20,
+      "fb": {
+       "pt": "Primeiro 2 × 5.",
+       "en": "First 2 × 5."
+      }
+     },
+     {
+      "rotulo": "profundidade ← (10 + 2) * 5",
+      "resposta": 60,
+      "fb": {
+       "pt": "Os parênteses vêm antes: 12 × 5.",
+       "en": "Parentheses first: 12 × 5."
+      }
+     },
+     {
+      "rotulo": "profundidade ← 20 - 8 / 4",
+      "resposta": 18,
+      "fb": {
+       "pt": "Primeiro 8 ÷ 4.",
+       "en": "First 8 ÷ 4."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Certo. Quando a ordem importa para quem lê, parênteses deixam a intenção explícita.",
+     "en": "Correct. When order matters to the reader, parentheses make the intent explicit."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Em cada expressão, qual operação acontece primeiro?",
+     "en": "In each expression, which operation happens first?"
+    },
+    {
+     "pt": "10 + 2 * 5 → 10 + 10. Faça o mesmo raciocínio nas outras.",
+     "en": "10 + 2 * 5 → 10 + 10. Do the same for the others."
+    },
+    {
+     "pt": "20, 60 e 18.",
+     "en": "20, 60 and 18."
+    }
+   ]
+  }
+ ],
+ "transferencia": {
+  "id": "troca",
+  "titulo": {
+   "pt": "A troca que não trocou",
+   "en": "The swap that didn't swap"
+  },
+  "fala": {
+   "quem": "lumen",
+   "texto": {
+    "pt": "Escrevi um programa para trocar as leituras das sondas A e B. Testei de cabeça e funciona.",
+    "en": "I wrote a program to swap the readings of probes A and B. I tested it in my head and it works."
+   }
+  },
+  "instrucao": {
+   "pt": "Rastreie o programa de Lumen e depois escolha uma versão que troca de verdade.",
+   "en": "Trace Lumen's program, then choose a version that really swaps."
+  },
+  "partes": [
+   {
+    "visual": {
+     "tipo": "codigo",
+     "linhas": [
+      "a ← 3",
+      "b ← 7",
+      "a ← b",
+      "b ← a"
+     ],
+     "legenda": {
+      "pt": "Programa de Lumen",
+      "en": "Lumen's program"
+     }
+    },
+    "atividade": {
+     "modo": "valores",
+     "campos": [
+      {
+       "rotulo": {
+        "pt": "a no fim",
+        "en": "a at the end"
+       },
+       "resposta": 7
+      },
+      {
+       "rotulo": {
+        "pt": "b no fim",
+        "en": "b at the end"
+       },
+       "resposta": 7,
+       "fb": {
+        "pt": "Quando a linha 4 roda, a já vale 7.",
+        "en": "When line 4 runs, a is already 7."
+       }
+      }
+     ],
+     "fb": {
+      "pt": "Os dois terminam com 7: o 3 foi apagado na linha 3.",
+      "en": "Both end with 7: the 3 was erased on line 3."
+     }
+    }
+   },
+   {
+    "atividade": {
+     "modo": "escolha",
+     "pergunta": {
+      "pt": "Qual versão troca os valores de a e b?",
+      "en": "Which version swaps the values of a and b?"
+     },
+     "opcoes": [
+      {
+       "texto": {
+        "pt": "aux ← a;  a ← b;  b ← aux",
+        "en": "aux ← a;  a ← b;  b ← aux"
+       },
+       "ok": true,
+       "fb": {
+        "pt": "Isso: a caixinha auxiliar guarda o 3 antes que ele seja apagado.",
+        "en": "Yes: the helper box keeps the 3 before it is erased."
+       }
+      },
+      {
+       "texto": {
+        "pt": "b ← a;  a ← b",
+        "en": "b ← a;  a ← b"
+       },
+       "ok": false,
+       "fb": {
+        "pt": "Agora quem se perde é o 7: os dois terminam com 3.",
+        "en": "Now the 7 gets lost: both end with 3."
+       }
+      },
+      {
+       "texto": {
+        "pt": "a ← b;  b ← a;  a ← b",
+        "en": "a ← b;  b ← a;  a ← b"
+       },
+       "ok": false,
+       "fb": {
+        "pt": "Rastreie: depois da primeira linha, os dois já valem 7.",
+        "en": "Trace it: after the first line, both are already 7."
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "pistas": [
+   {
+    "pt": "Depois da linha 3, quanto vale a? E o 3 original, onde está?",
+    "en": "After line 3, what is a? And where is the original 3?"
+   },
+   {
+    "pt": "a ← b deixa a = 7. Então b ← a copia 7 de novo. Para trocar, alguém precisa guardar o 3.",
+    "en": "a ← b makes a = 7. Then b ← a copies 7 again. To swap, something must keep the 3."
+   },
+   {
+    "pt": "a e b terminam com 7. A versão certa usa uma variável auxiliar: aux ← a; a ← b; b ← aux.",
+    "en": "a and b both end at 7. The right version uses a helper: aux ← a; a ← b; b ← aux."
+   }
+  ]
+ },
+ "caderno": {
+  "pergunta": {
+   "pt": "O que é uma variável, no jeito como a Echo trabalha?",
+   "en": "What is a variable, in the way Echo works?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Uma caixinha com nome que guarda um valor por vez; cada atribuição substitui o anterior.",
+     "en": "A named box holding one value at a time; each assignment replaces the previous one."
+    },
+    "ok": true,
+    "fb": {
+     "pt": "É isso que permitiu rastrear o programa e achar a troca que falhou.",
+     "en": "That's what let you trace the program and find the failed swap."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Uma fórmula que se recalcula sozinha quando os outros valores mudam.",
+     "en": "A formula that recalculates itself when other values change."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Isso é uma planilha. Aqui, temperatura ← temperatura + correcao é calculado uma vez, na hora em que a linha roda.",
+     "en": "That's a spreadsheet. Here, temperatura ← temperatura + correcao is computed once, when the line runs."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Um valor fixo que nunca muda.",
+     "en": "A fixed value that never changes."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "temperatura mudou três vezes no programa. Valor fixo é uma constante.",
+     "en": "temperatura changed three times in the program. A fixed value is a constant."
+    }
+   }
+  ],
+  "limites": {
+   "pt": "O mesmo símbolo + soma números e junta textos: sempre confira o tipo antes de confiar no resultado.",
+   "en": "The same + symbol adds numbers and joins text: always check the type before trusting the result."
+  }
+ },
+ "fecho": {
+  "quem": "sepia",
+  "texto": {
+   "pt": "Você não adivinhou o 128: você seguiu cada caixinha até ele. É assim que se lê um programa.",
+   "en": "You didn't guess the 128: you followed each box to it. That's how you read a program."
+  }
+ }
+}

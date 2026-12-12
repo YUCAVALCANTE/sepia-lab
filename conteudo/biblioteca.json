@@ -1,58 +1,916 @@
 {
-  "conceitos": [
-    { "id": "algoritmo", "mundo": 1, "nome": { "pt": "Algoritmo", "en": "Algorithm" },
-      "def": { "pt": "Uma sequência finita de passos precisos que resolve um problema. Precisa ser tão clara que alguém (ou algo) consiga seguir sem adivinhar.", "en": "A finite sequence of precise steps that solves a problem. It must be clear enough for someone (or something) to follow without guessing." },
-      "ex": { "pt": "Ir ao ponto 1, registrar a profundidade, ir ao ponto 2, registrar, voltar à base.", "en": "Go to point 1, record the depth, go to point 2, record, return to base." } },
-    { "id": "generalizar", "mundo": 1, "nome": { "pt": "Regra geral", "en": "General rule" },
-      "def": { "pt": "Uma solução que funciona para qualquer entrada do mesmo tipo, e não só para o exemplo que você viu. Repetir para cada item de uma lista é um jeito comum de generalizar.", "en": "A solution that works for any input of the same kind, not just the example you saw. Repeating for each item in a list is a common way to generalise." },
-      "ex": { "pt": "\"Para cada ponto: ir até ele e registrar\" serve para 4, 6 ou 40 pontos.", "en": "\"For each point: go there and record\" works for 4, 6 or 40 points." } },
-    { "id": "condicao", "mundo": 3, "nome": { "pt": "Condição", "en": "Condition" },
-      "def": { "pt": "Uma pergunta que só pode ter duas respostas: verdadeiro ou falso. Uma regra \"se… então…\" age quando a condição é verdadeira.", "en": "A question with only two possible answers: true or false. An \"if… then…\" rule acts when the condition is true." },
-      "ex": { "pt": "bateria ≤ 20 é verdadeira com 20% e falsa com 21%.", "en": "battery ≤ 20 is true at 20% and false at 21%." } },
-    { "id": "limite", "mundo": 3, "nome": { "pt": "Caso-limite", "en": "Edge case" },
-      "def": { "pt": "O valor exatamente na fronteira de uma regra, e os vizinhos dele. É onde < e ≤ se separam, e onde mais aparecem erros.", "en": "The value exactly on a rule's boundary, and its neighbours. It is where < and ≤ part ways, and where most errors hide." },
-      "ex": { "pt": "Para \"≤ 20\", teste 19, 20 e 21 (e 20,5 se a leitura tiver decimais).", "en": "For \"≤ 20\", test 19, 20 and 21 (and 20.5 if readings have decimals)." } },
-    { "id": "e-ou", "mundo": 3, "nome": { "pt": "E / OU", "en": "AND / OR" },
-      "def": { "pt": "E exige que todas as condições sejam verdadeiras. OU basta uma. Trocar um pelo outro muda quando a regra age.", "en": "AND needs every condition to be true. OR needs just one. Swapping them changes when the rule acts." },
-      "ex": { "pt": "\"bateria baixa OU água quente\" dispara com só uma das duas.", "en": "\"low battery OR hot water\" fires with either one." } },
-    { "id": "media", "mundo": 9, "nome": { "pt": "Média", "en": "Mean" },
-      "def": { "pt": "A soma dos valores dividida pela quantidade. Usa todos os valores, e por isso um valor extremo a puxa para o lado dele.", "en": "The sum of the values divided by how many there are. It uses every value, so one extreme value pulls it towards itself." },
-      "ex": { "pt": "(2 + 3 + 3 + 4 + 28) ÷ 5 = 8.", "en": "(2 + 3 + 3 + 4 + 28) ÷ 5 = 8." } },
-    { "id": "mediana", "mundo": 9, "nome": { "pt": "Mediana", "en": "Median" },
-      "def": { "pt": "O valor do meio quando os dados estão em ordem. Metade fica abaixo e metade acima; um valor extremo quase não a move.", "en": "The middle value when the data is sorted. Half is below and half above; an extreme value barely moves it." },
-      "ex": { "pt": "Em 2, 3, 3, 4, 28, a mediana é 3.", "en": "In 2, 3, 3, 4, 28, the median is 3." } },
-    { "id": "outlier", "mundo": 9, "nome": { "pt": "Valor extremo (outlier)", "en": "Outlier" },
-      "def": { "pt": "Um valor muito distante dos outros. Pode ser erro de medição ou um evento real e importante: investigue antes de decidir o que fazer com ele, e nunca apague em silêncio.", "en": "A value far from the rest. It may be a measurement error or a real, important event: investigate before deciding what to do, and never delete it silently." },
-      "ex": { "pt": "Um atraso de 28 minutos entre atrasos de 2 a 4.", "en": "A 28-minute delay among delays of 2 to 4." } },
-    { "id": "associacao", "mundo": 10, "nome": { "pt": "Associação (correlação)", "en": "Association (correlation)" },
-      "def": { "pt": "Duas medidas variam juntas: quando uma sobe, a outra tende a subir (ou a cair). Associação descreve um padrão; sozinha, não explica por que ele acontece.", "en": "Two measures vary together: when one rises, the other tends to rise (or fall). Association describes a pattern; on its own it does not explain why it happens." },
-      "ex": { "pt": "Semanas mais quentes tiveram menos oxigênio nesta estação.", "en": "Warmer weeks had less oxygen at this station." } },
-    { "id": "causalidade", "mundo": 10, "nome": { "pt": "Causalidade", "en": "Causation" },
-      "def": { "pt": "Afirmar que A causa B é dizer que mudar A muda B. Para isso é preciso mais que um gráfico: descartar outras explicações, de preferência com um experimento.", "en": "Claiming A causes B means that changing A changes B. That takes more than a chart: you have to rule out other explanations, ideally with an experiment." },
-      "ex": { "pt": "\"A temperatura causou a queda\" exige descartar a floração de algas, entre outras.", "en": "\"Temperature caused the drop\" requires ruling out the algal bloom, among others." } },
-    { "id": "confundimento", "mundo": 10, "nome": { "pt": "Variável de confusão", "en": "Confounder" },
-      "def": { "pt": "Uma terceira variável que afeta as duas que você está comparando e cria uma associação entre elas.", "en": "A third variable that affects both things you are comparing and creates an association between them." },
-      "ex": { "pt": "O verão aquece a água e também favorece algas que consomem oxigênio.", "en": "Summer warms the water and also favours algae that consume oxygen." } },
-    { "id": "reversa", "mundo": 10, "nome": { "pt": "Causalidade reversa", "en": "Reverse causation" },
-      "def": { "pt": "Quando a seta pode apontar para o outro lado: B causa A, e não A causa B.", "en": "When the arrow may point the other way: B causes A, not A causes B." },
-      "ex": { "pt": "Sondas que falham mais recebem mais manutenção.", "en": "Probes that fail more get more maintenance." } },
-    { "id": "matriz", "mundo": 16, "nome": { "pt": "Matriz de confusão", "en": "Confusion matrix" },
-      "def": { "pt": "Uma tabela que separa os acertos e os erros de um classificador: verdadeiros positivos, falsos negativos, falsos positivos e verdadeiros negativos.", "en": "A table that separates a classifier's hits and misses: true positives, false negatives, false positives and true negatives." },
-      "ex": { "pt": "Alfa: 0 anomalias encontradas, 10 perdidas, 0 alarmes falsos, 90 normais certos.", "en": "Alpha: 0 anomalies found, 10 missed, 0 false alarms, 90 normals right." } },
-    { "id": "acuracia", "mundo": 16, "nome": { "pt": "Acurácia", "en": "Accuracy" },
-      "def": { "pt": "A fração de previsões certas. Engana quando uma classe é rara: dizer sempre \"normal\" acerta muito e não encontra nada.", "en": "The share of correct predictions. It misleads when one class is rare: always saying \"normal\" scores high and finds nothing." },
-      "ex": { "pt": "90 certos em 100 = 90%, com recall zero.", "en": "90 right out of 100 = 90%, with zero recall." } },
-    { "id": "recall", "mundo": 16, "nome": { "pt": "Recall (sensibilidade)", "en": "Recall (sensitivity)" },
-      "def": { "pt": "Das anomalias reais, quantas o detector encontrou. Importa quando deixar passar um caso é o erro mais caro.", "en": "Of the real anomalies, how many the detector found. It matters when missing a case is the costliest error." },
-      "ex": { "pt": "Encontrou 8 de 10: recall de 80%.", "en": "Found 8 of 10: 80% recall." } },
-    { "id": "precisao", "mundo": 16, "nome": { "pt": "Precisão", "en": "Precision" },
-      "def": { "pt": "Dos alarmes que o detector deu, quantos eram anomalias de verdade. Importa quando cada alarme falso custa caro.", "en": "Of the alarms the detector raised, how many were real anomalies. It matters when each false alarm is expensive." },
-      "ex": { "pt": "8 anomalias entre 20 alarmes: precisão de 40%.", "en": "8 anomalies among 20 alarms: 40% precision." } },
-    { "id": "limiar", "mundo": 16, "nome": { "pt": "Limiar", "en": "Threshold" },
-      "def": { "pt": "O ponto de corte que transforma uma pontuação em decisão. Baixar o limiar encontra mais casos e também dá mais alarmes falsos.", "en": "The cut-off that turns a score into a decision. Lowering it finds more cases and also raises more false alarms." },
-      "ex": { "pt": "Alarme se a pontuação for ≥ 0,50.", "en": "Alarm if the score is ≥ 0.50." } },
-    { "id": "fluencia", "mundo": 17, "nome": { "pt": "Fluência não é evidência", "en": "Fluency is not evidence" },
-      "def": { "pt": "Um sistema de IA generativa produz texto convincente, mas um texto bem escrito não prova nada. Confira cada afirmação com os registros.", "en": "A generative AI system produces convincing text, but well-written text proves nothing. Check every claim against the records." },
-      "ex": { "pt": "Lumen disse \"com certeza\" sobre algo que os dados não mostram.", "en": "Lumen said \"certainly\" about something the data does not show." } }
-  ]
+ "conceitos": [
+  {
+   "id": "algoritmo",
+   "mundo": 1,
+   "nome": {
+    "pt": "Algoritmo",
+    "en": "Algorithm"
+   },
+   "def": {
+    "pt": "Uma sequência finita de passos precisos que resolve um problema. Precisa ser tão clara que alguém (ou algo) consiga seguir sem adivinhar.",
+    "en": "A finite sequence of precise steps that solves a problem. It must be clear enough for someone (or something) to follow without guessing."
+   },
+   "ex": {
+    "pt": "Ir ao ponto 1, registrar a profundidade, ir ao ponto 2, registrar, voltar à base.",
+    "en": "Go to point 1, record the depth, go to point 2, record, return to base."
+   }
+  },
+  {
+   "id": "generalizar",
+   "mundo": 1,
+   "nome": {
+    "pt": "Regra geral",
+    "en": "General rule"
+   },
+   "def": {
+    "pt": "Uma solução que funciona para qualquer entrada do mesmo tipo, e não só para o exemplo que você viu. Repetir para cada item de uma lista é um jeito comum de generalizar.",
+    "en": "A solution that works for any input of the same kind, not just the example you saw. Repeating for each item in a list is a common way to generalise."
+   },
+   "ex": {
+    "pt": "\"Para cada ponto: ir até ele e registrar\" serve para 4, 6 ou 40 pontos.",
+    "en": "\"For each point: go there and record\" works for 4, 6 or 40 points."
+   }
+  },
+  {
+   "id": "variavel",
+   "mundo": 2,
+   "nome": {
+    "pt": "Variável",
+    "en": "Variable"
+   },
+   "def": {
+    "pt": "Um nome que guarda um valor. Cada atribuição (←) substitui o valor anterior; por isso a ordem das linhas muda o resultado.",
+    "en": "A name that holds a value. Each assignment (←) replaces the previous value, so line order changes the result."
+   },
+   "ex": {
+    "pt": "temperatura ← 4 e depois temperatura ← temperatura + 2: agora vale 6.",
+    "en": "temperatura ← 4 and then temperatura ← temperatura + 2: now it is 6."
+   }
+  },
+  {
+   "id": "tipo",
+   "mundo": 2,
+   "nome": {
+    "pt": "Tipo de dado",
+    "en": "Data type"
+   },
+   "def": {
+    "pt": "O tipo diz o que um valor é (número, texto, verdadeiro/falso) e o que as operações fazem com ele.",
+    "en": "The type says what a value is (number, text, true/false) and what operations do with it."
+   },
+   "ex": {
+    "pt": "\"12\" + \"8\" dá \"128\" (texto); 12 + 8 dá 20 (número).",
+    "en": "\"12\" + \"8\" gives \"128\" (text); 12 + 8 gives 20 (number)."
+   }
+  },
+  {
+   "id": "precedencia",
+   "mundo": 2,
+   "nome": {
+    "pt": "Precedência",
+    "en": "Precedence"
+   },
+   "def": {
+    "pt": "A ordem em que as operações são feitas: parênteses, depois multiplicação e divisão, depois soma e subtração.",
+    "en": "The order operations are done in: parentheses, then multiplication and division, then addition and subtraction."
+   },
+   "ex": {
+    "pt": "10 + 2 * 5 = 20, mas (10 + 2) * 5 = 60.",
+    "en": "10 + 2 * 5 = 20, but (10 + 2) * 5 = 60."
+   }
+  },
+  {
+   "id": "condicao",
+   "mundo": 3,
+   "nome": {
+    "pt": "Condição",
+    "en": "Condition"
+   },
+   "def": {
+    "pt": "Uma pergunta que só pode ter duas respostas: verdadeiro ou falso. Uma regra \"se… então…\" age quando a condição é verdadeira.",
+    "en": "A question with only two possible answers: true or false. An \"if… then…\" rule acts when the condition is true."
+   },
+   "ex": {
+    "pt": "bateria ≤ 20 é verdadeira com 20% e falsa com 21%.",
+    "en": "battery ≤ 20 is true at 20% and false at 21%."
+   }
+  },
+  {
+   "id": "limite",
+   "mundo": 3,
+   "nome": {
+    "pt": "Caso-limite",
+    "en": "Edge case"
+   },
+   "def": {
+    "pt": "O valor exatamente na fronteira de uma regra, e os vizinhos dele. É onde < e ≤ se separam, e onde mais aparecem erros.",
+    "en": "The value exactly on a rule's boundary, and its neighbours. It is where < and ≤ part ways, and where most errors hide."
+   },
+   "ex": {
+    "pt": "Para \"≤ 20\", teste 19, 20 e 21 (e 20,5 se a leitura tiver decimais).",
+    "en": "For \"≤ 20\", test 19, 20 and 21 (and 20.5 if readings have decimals)."
+   }
+  },
+  {
+   "id": "e-ou",
+   "mundo": 3,
+   "nome": {
+    "pt": "E / OU",
+    "en": "AND / OR"
+   },
+   "def": {
+    "pt": "E exige que todas as condições sejam verdadeiras. OU basta uma. Trocar um pelo outro muda quando a regra age.",
+    "en": "AND needs every condition to be true. OR needs just one. Swapping them changes when the rule acts."
+   },
+   "ex": {
+    "pt": "\"bateria baixa OU água quente\" dispara com só uma das duas.",
+    "en": "\"low battery OR hot water\" fires with either one."
+   }
+  },
+  {
+   "id": "repeticao",
+   "mundo": 4,
+   "nome": {
+    "pt": "Repetição (laço)",
+    "en": "Repetition (loop)"
+   },
+   "def": {
+    "pt": "Executar um bloco várias vezes: um número conhecido de vezes, uma vez para cada item de uma coleção, ou enquanto uma condição for verdadeira.",
+    "en": "Running a block several times: a known number of times, once per item in a collection, or while a condition is true."
+   },
+   "ex": {
+    "pt": "para cada amostra na bandeja: analisar(amostra).",
+    "en": "for each sample on the tray: analyse(sample)."
+   }
+  },
+  {
+   "id": "contador",
+   "mundo": 4,
+   "nome": {
+    "pt": "Contador e acumulador",
+    "en": "Counter and accumulator"
+   },
+   "def": {
+    "pt": "Variáveis que começam em 0 e são atualizadas a cada volta: o contador soma 1, o acumulador soma o valor da vez.",
+    "en": "Variables that start at 0 and update each pass: the counter adds 1, the accumulator adds the current value."
+   },
+   "ex": {
+    "pt": "total ← total + amostra; contador ← contador + 1.",
+    "en": "total ← total + sample; counter ← counter + 1."
+   }
+  },
+  {
+   "id": "laco-infinito",
+   "mundo": 4,
+   "nome": {
+    "pt": "Laço infinito",
+    "en": "Infinite loop"
+   },
+   "def": {
+    "pt": "Uma repetição cuja condição nunca fica falsa. Para evitar, algo dentro do laço precisa aproximar a condição do fim.",
+    "en": "A repetition whose condition never becomes false. To avoid it, something inside the loop must move the condition towards its end."
+   },
+   "ex": {
+    "pt": "enquanto nivel > 0 com nivel ← nivel + 1 nunca termina.",
+    "en": "while nivel > 0 with nivel ← nivel + 1 never ends."
+   }
+  },
+  {
+   "id": "lista-mapa",
+   "mundo": 5,
+   "nome": {
+    "pt": "Lista e mapa",
+    "en": "List and map"
+   },
+   "def": {
+    "pt": "Lista: itens em ordem, acessados por posição. Mapa (dicionário): pares chave → valor, acessados pela chave.",
+    "en": "List: items in order, accessed by position. Map (dictionary): key → value pairs, accessed by key."
+   },
+   "ex": {
+    "pt": "estoque[\"B-29\"] devolve 12 sem percorrer o inventário.",
+    "en": "stock[\"B-29\"] returns 12 without scanning the inventory."
+   }
+  },
+  {
+   "id": "funcao",
+   "mundo": 5,
+   "nome": {
+    "pt": "Função",
+    "en": "Function"
+   },
+   "def": {
+    "pt": "Um bloco com nome que recebe parâmetros, faz um cálculo e devolve um resultado. Escreve-se uma vez e usa-se muitas.",
+    "en": "A named block that takes parameters, does a calculation and returns a result. Written once, used many times."
+   },
+   "ex": {
+    "pt": "custo(3, 4) devolve 12.",
+    "en": "custo(3, 4) returns 12."
+   }
+  },
+  {
+   "id": "busca",
+   "mundo": 5,
+   "nome": {
+    "pt": "Busca linear e ordenação",
+    "en": "Linear search and sorting"
+   },
+   "def": {
+    "pt": "A busca linear compara item por item; no pior caso, olha todos. Com a lista ordenada, dá para parar ao passar do valor procurado.",
+    "en": "Linear search compares item by item; in the worst case it looks at all. With a sorted list, you can stop once you pass the target."
+   },
+   "ex": {
+    "pt": "Procurar 12 em 4, 8, 17...: pare no 17.",
+    "en": "Search for 12 in 4, 8, 17...: stop at 17."
+   }
+  },
+  {
+   "id": "depuracao",
+   "mundo": 6,
+   "nome": {
+    "pt": "Depuração",
+    "en": "Debugging"
+   },
+   "def": {
+    "pt": "Encontrar e corrigir a causa de um erro: reproduzir, rastrear, formular hipótese, corrigir uma coisa por vez e testar de novo.",
+    "en": "Finding and fixing the cause of a bug: reproduce, trace, hypothesise, fix one thing at a time and test again."
+   },
+   "ex": {
+    "pt": "A média errava porque dividia sempre por 5.",
+    "en": "The average was wrong because it always divided by 5."
+   }
+  },
+  {
+   "id": "caso-teste",
+   "mundo": 6,
+   "nome": {
+    "pt": "Caso de teste",
+    "en": "Test case"
+   },
+   "def": {
+    "pt": "Uma entrada com o resultado esperado, escrita antes ou durante a correção para verificar se o programa faz o que deveria.",
+    "en": "An input with its expected result, written before or during a fix to check the program does what it should."
+   },
+   "ex": {
+    "pt": "media([3, 3, 3]) deve ser 3.",
+    "en": "media([3, 3, 3]) should be 3."
+   }
+  },
+  {
+   "id": "caso-limite",
+   "mundo": 6,
+   "nome": {
+    "pt": "Caso-limite",
+    "en": "Edge case"
+   },
+   "def": {
+    "pt": "Uma entrada na fronteira ou no extremo do que o programa aceita (o valor exato do limite, lista vazia, só negativos). É onde a maioria dos erros se esconde.",
+    "en": "An input on the boundary or extreme of what the program accepts (the exact limit, empty list, only negatives). It's where most bugs hide."
+   },
+   "ex": {
+    "pt": "Testar 30 numa regra ≥ 30.",
+    "en": "Testing 30 against a ≥ 30 rule."
+   }
+  },
+  {
+   "id": "populacao-amostra",
+   "mundo": 7,
+   "nome": {
+    "pt": "População e amostra",
+    "en": "Population and sample"
+   },
+   "def": {
+    "pt": "A população é tudo o que se quer descrever; a amostra é a parte medida. A conclusão só vale para a população que a amostra representa.",
+    "en": "The population is everything you want to describe; the sample is the part you measure. A conclusion only holds for the population the sample represents."
+   },
+   "ex": {
+    "pt": "Amostras só da região A descrevem a região A.",
+    "en": "Samples only from region A describe region A."
+   }
+  },
+  {
+   "id": "vies-selecao",
+   "mundo": 7,
+   "nome": {
+    "pt": "Viés de seleção",
+    "en": "Selection bias"
+   },
+   "def": {
+    "pt": "Quando o jeito de escolher a amostra a torna diferente da população, por exemplo coletando só onde é fácil.",
+    "en": "When the way the sample is chosen makes it differ from the population, for example by sampling only where it's easy."
+   },
+   "ex": {
+    "pt": "46 de 50 amostras perto do observatório.",
+    "en": "46 of 50 samples near the observatory."
+   }
+  },
+  {
+   "id": "metadados",
+   "mundo": 7,
+   "nome": {
+    "pt": "Metadados",
+    "en": "Metadata"
+   },
+   "def": {
+    "pt": "Informações sobre o dado: onde, quando, como e com que unidade foi medido. Sem elas, o número não pode ser interpretado nem comparado.",
+    "en": "Information about the data: where, when, how and in what unit it was measured. Without them, the number can't be interpreted or compared."
+   },
+   "ex": {
+    "pt": "26 °C, região B, 14 h, 12 m, termômetro T-2.",
+    "en": "26 °C, region B, 2 p.m., 12 m, thermometer T-2."
+   }
+  },
+  {
+   "id": "qualidade-dados",
+   "mundo": 8,
+   "nome": {
+    "pt": "Qualidade de dados",
+    "en": "Data quality"
+   },
+   "def": {
+    "pt": "Verificar ausências, duplicatas, tipos e unidades antes de analisar. Cada correção é uma decisão e deve ser registrada.",
+    "en": "Checking for gaps, duplicates, types and units before analysing. Each correction is a decision and should be recorded."
+   },
+   "ex": {
+    "pt": "78,8 °F convertido para 26 °C, com nota no registro.",
+    "en": "78.8 °F converted to 26 °C, with a note in the log."
+   }
+  },
+  {
+   "id": "ausente",
+   "mundo": 8,
+   "nome": {
+    "pt": "Valor ausente",
+    "en": "Missing value"
+   },
+   "def": {
+    "pt": "Um campo sem medida. Não é zero: deve ser marcado como ausente, tratado com método declarado e registrado.",
+    "en": "A field with no measurement. It isn't zero: it should be marked missing, handled with a stated method and recorded."
+   },
+   "ex": {
+    "pt": "Temperatura vazia na estação B-2.",
+    "en": "Empty temperature at station B-2."
+   }
+  },
+  {
+   "id": "chave",
+   "mundo": 8,
+   "nome": {
+    "pt": "Chave e junção",
+    "en": "Key and join"
+   },
+   "def": {
+    "pt": "A chave identifica cada registro e liga tabelas. Para juntar, as chaves precisam estar escritas exatamente do mesmo jeito.",
+    "en": "The key identifies each record and links tables. To join, keys must be written exactly the same way."
+   },
+   "ex": {
+    "pt": "\"c-1\" e \"C-1\" não se encontram numa junção.",
+    "en": "\"c-1\" and \"C-1\" don't match in a join."
+   }
+  },
+  {
+   "id": "media",
+   "mundo": 9,
+   "nome": {
+    "pt": "Média",
+    "en": "Mean"
+   },
+   "def": {
+    "pt": "A soma dos valores dividida pela quantidade. Usa todos os valores, e por isso um valor extremo a puxa para o lado dele.",
+    "en": "The sum of the values divided by how many there are. It uses every value, so one extreme value pulls it towards itself."
+   },
+   "ex": {
+    "pt": "(2 + 3 + 3 + 4 + 28) ÷ 5 = 8.",
+    "en": "(2 + 3 + 3 + 4 + 28) ÷ 5 = 8."
+   }
+  },
+  {
+   "id": "mediana",
+   "mundo": 9,
+   "nome": {
+    "pt": "Mediana",
+    "en": "Median"
+   },
+   "def": {
+    "pt": "O valor do meio quando os dados estão em ordem. Metade fica abaixo e metade acima; um valor extremo quase não a move.",
+    "en": "The middle value when the data is sorted. Half is below and half above; an extreme value barely moves it."
+   },
+   "ex": {
+    "pt": "Em 2, 3, 3, 4, 28, a mediana é 3.",
+    "en": "In 2, 3, 3, 4, 28, the median is 3."
+   }
+  },
+  {
+   "id": "outlier",
+   "mundo": 9,
+   "nome": {
+    "pt": "Valor extremo (outlier)",
+    "en": "Outlier"
+   },
+   "def": {
+    "pt": "Um valor muito distante dos outros. Pode ser erro de medição ou um evento real e importante: investigue antes de decidir o que fazer com ele, e nunca apague em silêncio.",
+    "en": "A value far from the rest. It may be a measurement error or a real, important event: investigate before deciding what to do, and never delete it silently."
+   },
+   "ex": {
+    "pt": "Um atraso de 28 minutos entre atrasos de 2 a 4.",
+    "en": "A 28-minute delay among delays of 2 to 4."
+   }
+  },
+  {
+   "id": "associacao",
+   "mundo": 10,
+   "nome": {
+    "pt": "Associação (correlação)",
+    "en": "Association (correlation)"
+   },
+   "def": {
+    "pt": "Duas medidas variam juntas: quando uma sobe, a outra tende a subir (ou a cair). Associação descreve um padrão; sozinha, não explica por que ele acontece.",
+    "en": "Two measures vary together: when one rises, the other tends to rise (or fall). Association describes a pattern; on its own it does not explain why it happens."
+   },
+   "ex": {
+    "pt": "Semanas mais quentes tiveram menos oxigênio nesta estação.",
+    "en": "Warmer weeks had less oxygen at this station."
+   }
+  },
+  {
+   "id": "causalidade",
+   "mundo": 10,
+   "nome": {
+    "pt": "Causalidade",
+    "en": "Causation"
+   },
+   "def": {
+    "pt": "Afirmar que A causa B é dizer que mudar A muda B. Para isso é preciso mais que um gráfico: descartar outras explicações, de preferência com um experimento.",
+    "en": "Claiming A causes B means that changing A changes B. That takes more than a chart: you have to rule out other explanations, ideally with an experiment."
+   },
+   "ex": {
+    "pt": "\"A temperatura causou a queda\" exige descartar a floração de algas, entre outras.",
+    "en": "\"Temperature caused the drop\" requires ruling out the algal bloom, among others."
+   }
+  },
+  {
+   "id": "confundimento",
+   "mundo": 10,
+   "nome": {
+    "pt": "Variável de confusão",
+    "en": "Confounder"
+   },
+   "def": {
+    "pt": "Uma terceira variável que afeta as duas que você está comparando e cria uma associação entre elas.",
+    "en": "A third variable that affects both things you are comparing and creates an association between them."
+   },
+   "ex": {
+    "pt": "O verão aquece a água e também favorece algas que consomem oxigênio.",
+    "en": "Summer warms the water and also favours algae that consume oxygen."
+   }
+  },
+  {
+   "id": "reversa",
+   "mundo": 10,
+   "nome": {
+    "pt": "Causalidade reversa",
+    "en": "Reverse causation"
+   },
+   "def": {
+    "pt": "Quando a seta pode apontar para o outro lado: B causa A, e não A causa B.",
+    "en": "When the arrow may point the other way: B causes A, not A causes B."
+   },
+   "ex": {
+    "pt": "Sondas que falham mais recebem mais manutenção.",
+    "en": "Probes that fail more get more maintenance."
+   }
+  },
+  {
+   "id": "probabilidade",
+   "mundo": 11,
+   "nome": {
+    "pt": "Probabilidade",
+    "en": "Probability"
+   },
+   "def": {
+    "pt": "Uma medida de quão provável é um evento, entre 0 e 1 (0% e 100%). Descreve o longo prazo; em poucas tentativas, o acaso varia muito.",
+    "en": "A measure of how likely an event is, from 0 to 1 (0% to 100%). It describes the long run; over few trials, chance varies a lot."
+   },
+   "ex": {
+    "pt": "20% de ruído: em 1000 pings, perto de 200; em 10, pode dar 0 ou 4.",
+    "en": "20% noise: in 1000 pings, near 200; in 10, could be 0 or 4."
+   }
+  },
+  {
+   "id": "condicional",
+   "mundo": 11,
+   "nome": {
+    "pt": "Probabilidade condicional",
+    "en": "Conditional probability"
+   },
+   "def": {
+    "pt": "A probabilidade de A sabendo que B aconteceu, P(A | B). Trocar a ordem muda o grupo de referência e o resultado.",
+    "en": "The probability of A given that B happened, P(A | B). Swapping the order changes the reference group and the result."
+   },
+   "ex": {
+    "pt": "P(alerta | cardume) = 90%, mas P(cardume | alerta) ≈ 69%.",
+    "en": "P(alert | shoal) = 90%, but P(shoal | alert) ≈ 69%."
+   }
+  },
+  {
+   "id": "independencia",
+   "mundo": 11,
+   "nome": {
+    "pt": "Independência",
+    "en": "Independence"
+   },
+   "def": {
+    "pt": "Dois eventos são independentes quando saber um não muda a chance do outro. Sequências longas não \"compensam\" o acaso.",
+    "en": "Two events are independent when knowing one doesn't change the chance of the other. Long streaks don't \"balance out\" chance."
+   },
+   "ex": {
+    "pt": "Depois de 5 ruídos, o próximo ping continua com 20%.",
+    "en": "After 5 noisy pings, the next one still has 20%."
+   }
+  },
+  {
+   "id": "hipotese",
+   "mundo": 12,
+   "nome": {
+    "pt": "Hipótese e grupo de comparação",
+    "en": "Hypothesis and comparison group"
+   },
+   "def": {
+    "pt": "Uma afirmação testável sobre o efeito de algo. O grupo de comparação (controle) mostra o que acontece sem o tratamento.",
+    "en": "A testable claim about the effect of something. The comparison (control) group shows what happens without the treatment."
+   },
+   "ex": {
+    "pt": "Boias com filtro têm menos ruído que boias sem filtro.",
+    "en": "Buoys with the filter have less noise than buoys without it."
+   }
+  },
+  {
+   "id": "aleatorizacao",
+   "mundo": 12,
+   "nome": {
+    "pt": "Aleatorização",
+    "en": "Randomisation"
+   },
+   "def": {
+    "pt": "Sortear quem recebe o tratamento. Equilibra, em média, tudo o que não controlamos, e permite atribuir a diferença ao tratamento.",
+    "en": "Randomly assigning who gets the treatment. It balances, on average, everything we don't control, and lets us attribute the difference to the treatment."
+   },
+   "ex": {
+    "pt": "Sortear 20 das 40 boias para receber o filtro.",
+    "en": "Randomly picking 20 of the 40 buoys to get the filter."
+   }
+  },
+  {
+   "id": "tamanho-efeito",
+   "mundo": 12,
+   "nome": {
+    "pt": "Tamanho do efeito e incerteza",
+    "en": "Effect size and uncertainty"
+   },
+   "def": {
+    "pt": "Quanto o tratamento muda o resultado, com uma faixa de valores plausíveis. Se a faixa inclui 0, a evidência ainda não basta.",
+    "en": "How much the treatment changes the outcome, with a range of plausible values. If the range includes 0, the evidence isn't enough yet."
+   },
+   "ex": {
+    "pt": "3 dB a menos (de 2,1 a 3,9 dB).",
+    "en": "3 dB less (from 2.1 to 3.9 dB)."
+   }
+  },
+  {
+   "id": "regra-aprendizado",
+   "mundo": 13,
+   "nome": {
+    "pt": "Regra fixa e aprendizado",
+    "en": "Fixed rule and learning"
+   },
+   "def": {
+    "pt": "Uma regra fixa é escrita por pessoas; um modelo aprende o padrão a partir de exemplos. Se a regra é conhecida e exata, não é preciso IA.",
+    "en": "A fixed rule is written by people; a model learns the pattern from examples. If the rule is known and exact, AI isn't needed."
+   },
+   "ex": {
+    "pt": "temperatura > 30 é regra; reconhecer espécies pelo som é aprendizado.",
+    "en": "temperature > 30 is a rule; recognising species by sound is learning."
+   }
+  },
+  {
+   "id": "atributo-rotulo",
+   "mundo": 13,
+   "nome": {
+    "pt": "Atributo e rótulo",
+    "en": "Feature and label"
+   },
+   "def": {
+    "pt": "Atributos são as informações de entrada que o modelo usa; o rótulo é a resposta certa que ele aprende a prever.",
+    "en": "Features are the input information the model uses; the label is the right answer it learns to predict."
+   },
+   "ex": {
+    "pt": "Frequência e duração → espécie.",
+    "en": "Frequency and duration → species."
+   }
+  },
+  {
+   "id": "tipos-aprendizado",
+   "mundo": 13,
+   "nome": {
+    "pt": "Tipos de aprendizado",
+    "en": "Types of learning"
+   },
+   "def": {
+    "pt": "Supervisionado: aprende com exemplos rotulados. Não supervisionado: acha estrutura sem rótulos. Reforço: aprende por tentativa e recompensa.",
+    "en": "Supervised: learns from labelled examples. Unsupervised: finds structure without labels. Reinforcement: learns by trial and reward."
+   },
+   "ex": {
+    "pt": "Agrupar sons sem identificação é não supervisionado.",
+    "en": "Grouping unidentified sounds is unsupervised."
+   }
+  },
+  {
+   "id": "baseline",
+   "mundo": 14,
+   "nome": {
+    "pt": "Referência (baseline)",
+    "en": "Baseline"
+   },
+   "def": {
+    "pt": "Uma previsão simples (como a média do treino) que serve de régua. Um modelo só vale a pena se errar menos que ela, em dados de teste.",
+    "en": "A simple prediction (like the training average) used as a yardstick. A model is only worth it if it errs less than this, on test data."
+   },
+   "ex": {
+    "pt": "Referência: MAE 3,33; modelo: 1,67.",
+    "en": "Baseline: MAE 3.33; model: 1.67."
+   }
+  },
+  {
+   "id": "regressao-classificacao",
+   "mundo": 14,
+   "nome": {
+    "pt": "Regressão e classificação",
+    "en": "Regression and classification"
+   },
+   "def": {
+    "pt": "Regressão prevê um número (turbidez em NTU); classificação prevê uma categoria (limpa, moderada, turva).",
+    "en": "Regression predicts a number (turbidity in NTU); classification predicts a category (clear, moderate, murky)."
+   },
+   "ex": {
+    "pt": "\"Quantos cardumes?\" é regressão.",
+    "en": "\"How many shoals?\" is regression."
+   }
+  },
+  {
+   "id": "arvore",
+   "mundo": 14,
+   "nome": {
+    "pt": "Árvore de decisão",
+    "en": "Decision tree"
+   },
+   "def": {
+    "pt": "Um modelo que faz perguntas em sequência sobre os atributos até chegar a uma previsão. Cada previsão pode ser explicada pelo caminho.",
+    "en": "A model that asks a sequence of questions about the features until it reaches a prediction. Each prediction can be explained by its path."
+   },
+   "ex": {
+    "pt": "vento > 20 e choveu → \"turva\".",
+    "en": "wind > 20 and rained → \"murky\"."
+   }
+  },
+  {
+   "id": "distancia-escala",
+   "mundo": 15,
+   "nome": {
+    "pt": "Distância e escala",
+    "en": "Distance and scale"
+   },
+   "def": {
+    "pt": "Distâncias somam diferenças entre medidas. Se uma medida tem números muito maiores, ela domina; padronizar põe as medidas na mesma escala.",
+    "en": "Distances add up differences between measures. If one measure has much bigger numbers, it dominates; standardising puts the measures on the same scale."
+   },
+   "ex": {
+    "pt": "Sem padronizar, 10 Hz pesa mais que 1,8 s.",
+    "en": "Unstandardised, 10 Hz outweighs 1.8 s."
+   }
+  },
+  {
+   "id": "agrupamento",
+   "mundo": 15,
+   "nome": {
+    "pt": "Agrupamento (k-means)",
+    "en": "Clustering (k-means)"
+   },
+   "def": {
+    "pt": "Divide os dados em k grupos de itens próximos entre si. O \"cotovelo\" ajuda a escolher k: o ponto a partir do qual grupos a mais quase não ajudam.",
+    "en": "Splits data into k groups of items close to each other. The \"elbow\" helps choose k: the point after which extra groups barely help."
+   },
+   "ex": {
+    "pt": "Soma das distâncias: 120, 52, 18, 15... → k = 3.",
+    "en": "Sum of distances: 120, 52, 18, 15... → k = 3."
+   }
+  },
+  {
+   "id": "limites-grupos",
+   "mundo": 15,
+   "nome": {
+    "pt": "Limites dos agrupamentos",
+    "en": "Limits of clusters"
+   },
+   "def": {
+    "pt": "Um agrupamento acha semelhança, não significado. Os grupos são hipóteses que precisam ser interpretadas e verificadas.",
+    "en": "Clustering finds similarity, not meaning. Groups are hypotheses that must be interpreted and verified."
+   },
+   "ex": {
+    "pt": "\"Grupo 2\" só vira \"golfinhos\" depois de alguém ouvir e confirmar.",
+    "en": "\"Group 2\" only becomes \"dolphins\" after someone listens and confirms."
+   }
+  },
+  {
+   "id": "matriz",
+   "mundo": 16,
+   "nome": {
+    "pt": "Matriz de confusão",
+    "en": "Confusion matrix"
+   },
+   "def": {
+    "pt": "Uma tabela que separa os acertos e os erros de um classificador: verdadeiros positivos, falsos negativos, falsos positivos e verdadeiros negativos.",
+    "en": "A table that separates a classifier's hits and misses: true positives, false negatives, false positives and true negatives."
+   },
+   "ex": {
+    "pt": "Alfa: 0 anomalias encontradas, 10 perdidas, 0 alarmes falsos, 90 normais certos.",
+    "en": "Alpha: 0 anomalies found, 10 missed, 0 false alarms, 90 normals right."
+   }
+  },
+  {
+   "id": "acuracia",
+   "mundo": 16,
+   "nome": {
+    "pt": "Acurácia",
+    "en": "Accuracy"
+   },
+   "def": {
+    "pt": "A fração de previsões certas. Engana quando uma classe é rara: dizer sempre \"normal\" acerta muito e não encontra nada.",
+    "en": "The share of correct predictions. It misleads when one class is rare: always saying \"normal\" scores high and finds nothing."
+   },
+   "ex": {
+    "pt": "90 certos em 100 = 90%, com recall zero.",
+    "en": "90 right out of 100 = 90%, with zero recall."
+   }
+  },
+  {
+   "id": "recall",
+   "mundo": 16,
+   "nome": {
+    "pt": "Recall (sensibilidade)",
+    "en": "Recall (sensitivity)"
+   },
+   "def": {
+    "pt": "Das anomalias reais, quantas o detector encontrou. Importa quando deixar passar um caso é o erro mais caro.",
+    "en": "Of the real anomalies, how many the detector found. It matters when missing a case is the costliest error."
+   },
+   "ex": {
+    "pt": "Encontrou 8 de 10: recall de 80%.",
+    "en": "Found 8 of 10: 80% recall."
+   }
+  },
+  {
+   "id": "precisao",
+   "mundo": 16,
+   "nome": {
+    "pt": "Precisão",
+    "en": "Precision"
+   },
+   "def": {
+    "pt": "Dos alarmes que o detector deu, quantos eram anomalias de verdade. Importa quando cada alarme falso custa caro.",
+    "en": "Of the alarms the detector raised, how many were real anomalies. It matters when each false alarm is expensive."
+   },
+   "ex": {
+    "pt": "8 anomalias entre 20 alarmes: precisão de 40%.",
+    "en": "8 anomalies among 20 alarms: 40% precision."
+   }
+  },
+  {
+   "id": "limiar",
+   "mundo": 16,
+   "nome": {
+    "pt": "Limiar",
+    "en": "Threshold"
+   },
+   "def": {
+    "pt": "O ponto de corte que transforma uma pontuação em decisão. Baixar o limiar encontra mais casos e também dá mais alarmes falsos.",
+    "en": "The cut-off that turns a score into a decision. Lowering it finds more cases and also raises more false alarms."
+   },
+   "ex": {
+    "pt": "Alarme se a pontuação for ≥ 0,50.",
+    "en": "Alarm if the score is ≥ 0.50."
+   }
+  },
+  {
+   "id": "fluencia",
+   "mundo": 17,
+   "nome": {
+    "pt": "Fluência não é evidência",
+    "en": "Fluency is not evidence"
+   },
+   "def": {
+    "pt": "Um sistema de IA generativa produz texto convincente, mas um texto bem escrito não prova nada. Confira cada afirmação com os registros.",
+    "en": "A generative AI system produces convincing text, but well-written text proves nothing. Check every claim against the records."
+   },
+   "ex": {
+    "pt": "Lumen disse \"com certeza\" sobre algo que os dados não mostram.",
+    "en": "Lumen said \"certainly\" about something the data does not show."
+   }
+  },
+  {
+   "id": "neuronio",
+   "mundo": 17,
+   "nome": {
+    "pt": "Neurônio artificial",
+    "en": "Artificial neuron"
+   },
+   "def": {
+    "pt": "Multiplica as entradas por pesos, soma com um viés e aplica uma ativação. Redes neurais são camadas desses neurônios.",
+    "en": "Multiplies inputs by weights, adds a bias and applies an activation. Neural networks are layers of these neurons."
+   },
+   "ex": {
+    "pt": "2 × 0,5 + 1 × (−1) + 1 = 1.",
+    "en": "2 × 0.5 + 1 × (−1) + 1 = 1."
+   }
+  },
+  {
+   "id": "gradiente",
+   "mundo": 17,
+   "nome": {
+    "pt": "Perda, gradiente e taxa de aprendizado",
+    "en": "Loss, gradient and learning rate"
+   },
+   "def": {
+    "pt": "A perda mede o erro; o gradiente indica para onde ajustar os pesos; a taxa de aprendizado define o tamanho do passo. Grande demais oscila; pequena demais não avança.",
+    "en": "The loss measures error; the gradient shows which way to adjust the weights; the learning rate sets the step size. Too large oscillates; too small doesn't progress."
+   },
+   "ex": {
+    "pt": "Taxa 0,1: perda de 100 para 12 em 10 passos.",
+    "en": "Rate 0.1: loss from 100 to 12 in 10 steps."
+   }
+  },
+  {
+   "id": "geracao",
+   "mundo": 17,
+   "nome": {
+    "pt": "Geração e verificação",
+    "en": "Generation and verification"
+   },
+   "def": {
+    "pt": "Modelos de linguagem geram o próximo token provável a partir de embeddings e atenção. O texto pode ser fluente e falso: verificar é um passo separado.",
+    "en": "Language models generate the likely next token using embeddings and attention. The text can be fluent and false: verification is a separate step."
+   },
+   "ex": {
+    "pt": "\"11.034 m\" era provável no texto, não medido na Nereida.",
+    "en": "\"11,034 m\" was likely in text, not measured at Nereida."
+   }
+  },
+  {
+   "id": "vies-algoritmico",
+   "mundo": 18,
+   "nome": {
+    "pt": "Viés algorítmico",
+    "en": "Algorithmic bias"
+   },
+   "def": {
+    "pt": "Quando um modelo funciona pior, ou decide de forma injusta, para um grupo. A média geral pode esconder: avalie por grupo.",
+    "en": "When a model performs worse, or decides unfairly, for a group. The overall average can hide it: evaluate by group."
+   },
+   "ex": {
+    "pt": "Recall de 92% no Norte e 61% no Sul.",
+    "en": "Recall of 92% in the North and 61% in the South."
+   }
+  },
+  {
+   "id": "drift",
+   "mundo": 18,
+   "nome": {
+    "pt": "Drift (mudança nos dados)",
+    "en": "Drift (data shift)"
+   },
+   "def": {
+    "pt": "Quando os dados em uso deixam de parecer com os do treino e o desempenho cai. Exige monitoramento, alerta e retreino.",
+    "en": "When live data stops resembling training data and performance drops. It calls for monitoring, alerts and retraining."
+   },
+   "ex": {
+    "pt": "Sensores novos no mês 8; erro de 12% para 31%.",
+    "en": "New sensors in month 8; error from 12% to 31%."
+   }
+  },
+  {
+   "id": "supervisao-humana",
+   "mundo": 18,
+   "nome": {
+    "pt": "Supervisão humana e contestação",
+    "en": "Human oversight and appeal"
+   },
+   "def": {
+    "pt": "Pessoas acompanham e podem corrigir as decisões do sistema, e quem é afetado tem como contestar. Implantar, revisar ou recusar são decisões legítimas.",
+    "en": "People oversee and can correct the system's decisions, and those affected have a way to appeal. Deploying, revising or refusing are all legitimate decisions."
+   },
+   "ex": {
+    "pt": "Suspensões de pesca passam por revisão antes de valer.",
+    "en": "Fishing suspensions go through review before taking effect."
+   }
+  }
+ ]
 }
