@@ -32,7 +32,7 @@ function fragmentos(ctx, def) {
     linhas[i].sim.setAttribute('aria-pressed', String(v === true));
     linhas[i].nao.setAttribute('aria-pressed', String(v === false));
     btn.disabled = escolhas.some(e => e === null);
-    ctx.som('clique');
+    ctx.som('lumen');
   }
   const btn = h('button', { class: 'btn', disabled: true, onclick: () => {
     let erros = 0;
@@ -95,7 +95,7 @@ function reescrever(ctx, def) {
     const bs = p.opcoes.map((o, i) => h('button', { class: 'opcao compacta', 'aria-pressed': 'false', onclick: () => {
       sel[p.id] = i;
       bs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
-      ctx.som('clique');
+      ctx.som('lumen');
       render();
     } }, h('span', { class: 'marca', 'aria-hidden': 'true' }), h('span', {}, tx(o.texto).replace(/^; /, ''))));
     return h('fieldset', { class: 'parte' }, h('legend', {}, tx(p.rotulo)), h('div', { class: 'opcoes' }, bs));

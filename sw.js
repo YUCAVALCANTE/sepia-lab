@@ -1,38 +1,42 @@
 // Deixa o Sepia.lab jogável sem internet depois da primeira visita.
 // Arquivos do jogo: rede primeiro (para as atualizações chegarem), cópia guardada se estiver offline.
 // Fontes do Google: cópia guardada primeiro, atualizada por trás.
-const VERSAO = 'sepia-lab-v1';
+const VERSAO = 'sepia-lab-64bf3d81a3';
 const BASICO = [
   "./",
   "index.html",
+  "manifest.webmanifest",
   "css/lab.css",
   "js/app.js",
-  "js/i18n.js",
+  "js/audio.js",
   "js/estado.js",
-  "js/ui.js",
   "js/grafico.js",
+  "js/i18n.js",
   "js/logica.js",
   "js/motor.js",
-  "js/missoes/index.js",
-  "js/missoes/rota.js",
+  "js/ui.js",
   "js/missoes/alarme.js",
-  "js/missoes/distribuicao.js",
-  "js/missoes/lumen.js",
   "js/missoes/detector.js",
+  "js/missoes/distribuicao.js",
+  "js/missoes/index.js",
+  "js/missoes/lumen.js",
+  "js/missoes/rota.js",
+  "conteudo/biblioteca.json",
   "conteudo/mundos.json",
   "conteudo/personagens.json",
-  "conteudo/biblioteca.json",
-  "conteudo/missoes/prologo-echo.json",
   "conteudo/missoes/alarme.json",
-  "conteudo/missoes/media-mediana.json",
-  "conteudo/missoes/lumen-causa.json",
   "conteudo/missoes/detector.json",
-  "manifest.webmanifest",
+  "conteudo/missoes/lumen-causa.json",
+  "conteudo/missoes/media-mediana.json",
+  "conteudo/missoes/prologo-echo.json",
   "img/icone.svg",
-  "img/icone-192.png",
-  "img/sepia.svg",
+  "img/nereida-parada.svg",
+  "img/nereida.svg",
+  "img/sepia-parada.svg",
+  "img/sepia-rosto-parada.svg",
   "img/sepia-rosto.svg",
-  "img/nereida.svg"
+  "img/sepia.svg",
+  "img/icone-192.png"
 ];
 
 self.addEventListener('install', e => {

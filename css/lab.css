@@ -422,3 +422,54 @@ html.contraste body::before { display: none; }
 html.contraste .balao, html.contraste .opcao, html.contraste .modulo-link, html.contraste .figura, html.contraste table { border-width: 2px; }
 html.contraste .topo { background: #000; }
 html.contraste :focus-visible { outline: 4px solid #FFD400; }
+
+/* ---------- personagens vivos ---------- */
+.lumen-viva .l-corpo { animation: l-flutua 3.2s ease-in-out infinite; transform-origin: 36px 36px; }
+.lumen-viva .l-sombra { animation: l-sombra 3.2s ease-in-out infinite; transform-origin: 36px 61px; transform-box: view-box; }
+.lumen-viva .l-luz { animation: l-pisca 1.6s ease-in-out infinite; }
+.lumen-viva .l-jato { animation: l-jato .22s ease-in-out infinite alternate; transform-origin: 36px 52px; transform-box: view-box; }
+.lumen-viva .l-aleta-e { animation: l-aleta 1.1s ease-in-out infinite; transform-origin: 16px 35px; transform-box: view-box; }
+.lumen-viva .l-aleta-d { animation: l-aleta 1.1s ease-in-out infinite reverse; transform-origin: 56px 35px; transform-box: view-box; }
+.lumen-viva .l-olhos { animation: l-olhar 7s ease-in-out infinite; }
+.lumen-viva .l-olho { animation: l-piscar 4.3s infinite; transform-origin: center; transform-box: fill-box; }
+.lumen-viva .l-boca { animation: l-boca 2.6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.lumen-viva .l-scan { animation: l-scan 2.4s linear infinite; }
+.lumen-viva .l-feliz, .lumen-viva .l-x, .lumen-viva .l-pontos { opacity: 0; }
+.lumen-viva.feliz .l-olhos, .lumen-viva.erro .l-olhos, .lumen-viva.pensando .l-olhos { opacity: 0; }
+.lumen-viva.feliz .l-feliz { opacity: 1; }
+.lumen-viva.feliz .l-corpo { animation: l-pulo .5s ease-out 2; }
+.lumen-viva.erro .l-x { opacity: 1; }
+.lumen-viva.erro .l-corpo { animation: l-treme .12s linear 6; }
+.lumen-viva.erro .l-luz { fill: #F29A80; }
+.lumen-viva.pensando .l-pontos { opacity: 1; }
+.lumen-viva.pensando .l-pontos circle { animation: l-ponto 1s ease-in-out infinite; }
+.lumen-viva.pensando .l-pontos circle:nth-child(2) { animation-delay: .15s; }
+.lumen-viva.pensando .l-pontos circle:nth-child(3) { animation-delay: .3s; }
+@keyframes l-flutua { 50% { transform: translateY(-3px) rotate(-2deg); } }
+@keyframes l-sombra { 50% { transform: scaleX(.8); opacity: .45; } }
+@keyframes l-pisca { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes l-jato { from { transform: scaleY(.6); opacity: .7; } to { transform: scaleY(1.15); opacity: 1; } }
+@keyframes l-aleta { 50% { transform: rotate(-12deg); } }
+@keyframes l-olhar { 0%, 30%, 100% { transform: translateX(0); } 38%, 55% { transform: translateX(2.5px); } 62%, 80% { transform: translateX(-2.5px); } }
+@keyframes l-piscar { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes l-boca { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.55); } }
+@keyframes l-scan { from { transform: translateY(0); } to { transform: translateY(18px); } }
+@keyframes l-pulo { 40% { transform: translateY(-6px) scale(1.05); } }
+@keyframes l-treme { 25% { transform: translateX(-1.5px); } 75% { transform: translateX(1.5px); } }
+@keyframes l-ponto { 50% { transform: translateY(-2.5px); } }
+.lumen-viva .l-pontos circle { transform-box: fill-box; }
+
+.echo-viva .e-corpo { animation: l-flutua 4s ease-in-out infinite; transform-origin: 36px 38px; }
+.echo-viva .e-luz { animation: l-pisca 1.2s steps(2, jump-none) infinite; }
+.echo-viva .e-lente { animation: e-procura 6s ease-in-out infinite; }
+.echo-viva .e-anel { animation: e-sonar 3s ease-out infinite; transform-origin: 36px 38px; transform-box: view-box; opacity: 0; }
+.echo-viva .e-anel2 { animation-delay: 1.5s; }
+@keyframes e-procura { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-5px, -1px); } 50% { transform: translate(-6px, 2px); } 75% { transform: translate(1px, -2px); } }
+@keyframes e-sonar { from { transform: scale(1); opacity: .7; } to { transform: scale(1.9); opacity: 0; } }
+
+.marea-viva .m-corpo { animation: l-flutua 5s ease-in-out infinite; transform-origin: 36px 36px; }
+.marea-viva .m-reflexo { animation: l-pisca 3s ease-in-out infinite; }
+.ada-viva .a-marca { animation: a-marca 4s ease-in-out infinite; transform-origin: 40px 12px; transform-box: view-box; }
+@keyframes a-marca { 50% { transform: rotate(6deg); } }
+
+.aj-vol input[type=range] { width: 100%; accent-color: var(--petroleo); min-height: 32px; }

@@ -42,7 +42,7 @@ Opções de escolha: `{ "texto": {}, "ok": true|false, "fb": {}, "parcial": true
 1. Escreva o JSON em `conteudo/missoes/` e acrescente o id em `missoes` do mundo, em `conteudo/mundos.json` (e em `ordemSugerida`, se for o caso).
 2. Se a interação já existe, use um `tipo` existente. Se não, crie `js/missoes/<tipo>.js` exportando `etapa(ctx, def)` e registre em `js/missoes/index.js`.
 3. Regras de avaliação novas vão em `js/logica.js`, com teste em `testes/logica.test.mjs`.
-4. Acrescente os arquivos novos à lista `BASICO` do `sw.js`.
+4. Rode `python3 ferramentas/gerar_sw.py` para pôr os arquivos novos na lista offline do `sw.js` e trocar a versão do cache.
 5. Rode `python testes/verificar_conteudo.py` e `node --test testes/logica.test.mjs`.
 
 ## Regras de conteúdo (do GDD)

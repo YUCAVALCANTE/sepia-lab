@@ -2,7 +2,7 @@
 // as pistas em três níveis, a transferência, o caderno de campo e o resultado.
 // Cada tipo de missão (js/missoes/*.js) só cuida da interação da sua bancada.
 import { t, tx } from './i18n.js';
-import { h, ic, fala, retorno, escolha, anunciar, som, limpar } from './ui.js';
+import { h, ic, fala, retorno, escolha, anunciar, som, limpar, humorLumen } from './ui.js';
 import * as E from './estado.js';
 import { TIPOS } from './missoes/index.js';
 
@@ -114,11 +114,11 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
       pistas: (p, aoDemonstrar) => montarPistas(p, aoDemonstrar),
       previsao: texto => E.registrarPrevisao(def.id, texto),
       erro: texto => E.registrarErro(def.id, idEtapa, texto),
-      retorno: (tipoR, titulo, texto) => { limpar(area).append(retorno(tipoR, titulo, texto)); if (tipoR === 'nao') som('erro'); },
+      retorno: (tipoR, titulo, texto) => { limpar(area).append(retorno(tipoR, titulo, texto)); if (tipoR === 'nao') { som('erro'); humorLumen('erro'); } else if (tipoR === 'quase') humorLumen('pensando'); },
       concluir: (texto) => {
         const xp = E.registrarEtapa(def.id, idEtapa, { pistaMax, demo, transf: passo.fase === 'transf' });
         xpVisita += xp;
-        som('ok');
+        som('ok'); humorLumen('feliz');
         const ultimo = passos[atual + 1]?.fase === 'caderno';
         const prox = h('button', { class: 'btn', onclick: avancar }, ultimo ? t('irCaderno') : passos[atual + 1]?.fase === 'transf' ? t('comecarTransf') : t('proximaEtapa'), ic('seta'));
         limpar(area).append(retorno('ok', t('certo'), texto), h('div', { class: 'acoes' }, prox));
@@ -208,7 +208,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
         if (op.ok) {
           xpVisita += E.registrarCaderno(def.id, { escolha: i, ok: true, primeira });
           area.append(retorno('ok', t('certo'), tx(op.fb)));
-          som('ok');
+          som('ok'); humorLumen('feliz');
           fim.hidden = false;
           fim.querySelector('button').focus();
           return true;
@@ -216,7 +216,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
         primeira = false;
         E.registrarErro(def.id, 'caderno', tx(op.texto));
         area.append(retorno('nao', t('aindaNao'), tx(op.fb)));
-        som('erro');
+        som('erro'); humorLumen('erro');
         return false;
       },
     });

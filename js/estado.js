@@ -2,14 +2,14 @@
 // O formato tem número de versão; ao mudar a estrutura, acrescente uma migração em migrar().
 
 const CHAVE = 'sepia-lab:v1';
-const VERSAO = 1;
+const VERSAO = 2;
 
 function novo() {
   return {
     versao: VERSAO,
     lang: null,
     viuAbertura: false,
-    ajustes: { texto: 'normal', contraste: false, movimento: false, particulas: true, som: false },
+    ajustes: { texto: 'normal', contraste: false, movimento: false, particulas: true, ambiente: true, efeitos: true, volAmbiente: 50, volEfeitos: 70 },
     missoes: {}, // id -> {etapas:{}, transf:null, caderno:null, erros:[], previsoes:[], concluida:false, xp:0}
     notas: {},
     xp: 0,
@@ -21,6 +21,8 @@ function migrar(e) {
   if (!e || typeof e !== 'object') return novo();
   const base = novo();
   const out = { ...base, ...e, ajustes: { ...base.ajustes, ...(e.ajustes || {}) } };
+  // v1 -> v2: o antigo ajuste único "som" (desligado por padrão) virou ambiente + efeitos, ligados por padrão.
+  if ((e.versao || 1) < 2) { delete out.ajustes.som; out.ajustes.ambiente = true; out.ajustes.efeitos = true; }
   out.versao = VERSAO;
   return out;
 }

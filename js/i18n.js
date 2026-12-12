@@ -57,7 +57,7 @@ const UI = {
     bibTitulo: 'Biblioteca de conceitos', bibIntro: 'Todos os conceitos do protótipo, com definição e exemplo. Consulte quando quiser.', buscar: 'Buscar conceito', exemplo: 'Exemplo', nenhum: 'Nenhum conceito encontrado.',
     // ajustes
     ajTitulo: 'Ajustes', ajTexto: 'Tamanho do texto', normal: 'Normal', maior: 'Maior', grande: 'Grande',
-    ajContraste: 'Alto contraste', ajMovimento: 'Reduzir movimento', ajParticulas: 'Partículas no fundo', ajSom: 'Efeitos sonoros',
+    ajContraste: 'Alto contraste', ajMovimento: 'Reduzir movimento', ajParticulas: 'Partículas no fundo', ajAmbiente: 'Som ambiente do fundo do mar', ajVolAmbiente: 'Volume do ambiente', ajEfeitos: 'Efeitos sonoros', ajVolEfeitos: 'Volume dos efeitos', somBotao: 'Som', somLigado: 'Som ligado', somDesligado: 'Som desligado',
     ligado: 'Ligado', desligado: 'Desligado',
     ajApagar: 'Apagar todo o progresso', ajApagarQ: 'Tem certeza? Toque de novo para apagar.', ajApagado: 'Progresso apagado.',
     ajSalvo: 'Tudo fica salvo neste navegador. Nada é enviado para servidor nenhum.',
@@ -119,7 +119,7 @@ const UI = {
     conclusao: 'Conclusion', semNotas: 'No notes.',
     bibTitulo: 'Concept library', bibIntro: 'Every concept in the prototype, with a definition and an example. Look things up any time.', buscar: 'Search concepts', exemplo: 'Example', nenhum: 'No concept found.',
     ajTitulo: 'Settings', ajTexto: 'Text size', normal: 'Normal', maior: 'Larger', grande: 'Large',
-    ajContraste: 'High contrast', ajMovimento: 'Reduce motion', ajParticulas: 'Background particles', ajSom: 'Sound effects',
+    ajContraste: 'High contrast', ajMovimento: 'Reduce motion', ajParticulas: 'Background particles', ajAmbiente: 'Deep-sea ambient sound', ajVolAmbiente: 'Ambient volume', ajEfeitos: 'Sound effects', ajVolEfeitos: 'Effects volume', somBotao: 'Sound', somLigado: 'Sound on', somDesligado: 'Sound off',
     ligado: 'On', desligado: 'Off',
     ajApagar: 'Erase all progress', ajApagarQ: 'Are you sure? Tap again to erase.', ajApagado: 'Progress erased.',
     ajSalvo: 'Everything is saved in this browser. Nothing is sent to any server.',

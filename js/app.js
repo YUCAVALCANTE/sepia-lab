@@ -1,6 +1,7 @@
 // Sepia.lab: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço (#/...).
 import { t, tx, setLang, getLang, langInicial, L } from './i18n.js';
-import { h, ic, anunciar, limpar, fala } from './ui.js';
+import { h, ic, anunciar, limpar, fala, som, srcSepia, calmo } from './ui.js';
+import { aplicarAudio } from './audio.js';
 import * as E from './estado.js';
 import { telaMissao } from './motor.js';
 
@@ -60,7 +61,24 @@ function topo(ativa) {
       h('span', { class: 'xp', title: t('xpNota') }, `${st.xp} ${t('xp')}`),
       h('div', { class: 'idioma', role: 'group', 'aria-label': t('idioma') },
         ['pt', 'en'].map(l => h('button', { 'aria-pressed': String(getLang() === l), lang: l === 'pt' ? 'pt-BR' : 'en', onclick: () => trocarLang(l) }, l.toUpperCase()))),
+      botaoSom(),
       h('button', { class: 'icbtn', 'aria-label': t('ajustes'), onclick: abrirAjustes }, ic('ajustes'))));
+}
+
+function botaoSom() {
+  const a = E.estado().ajustes;
+  const ligado = () => a.ambiente || a.efeitos;
+  const b = h('button', { class: 'icbtn', 'aria-pressed': String(ligado()), 'aria-label': t('somBotao'), title: t('somBotao') }, ic(ligado() ? 'somLig' : 'somDes'));
+  b.addEventListener('click', () => {
+    const novo = !ligado();
+    a.ambiente = novo; a.efeitos = novo; E.salvar();
+    aplicarAudio(a, true);
+    b.setAttribute('aria-pressed', String(novo));
+    b.replaceChildren(ic(novo ? 'somLig' : 'somDes'));
+    anunciar(novo ? t('somLigado') : t('somDesligado'));
+    if (novo) som('bolhas');
+  });
+  return b;
 }
 
 function trocarLang(l) {
@@ -83,7 +101,7 @@ function pagina(ativa, ...conteudo) {
 // ---------- telas ----------
 function telaAbertura() {
   limpar(app).append(h('main', { id: 'conteudo', class: 'abertura', tabindex: '-1' },
-    h('div', { class: 'abertura-arte' }, h('img', { src: 'img/nereida.svg', alt: L('O observatório submarino Nereida, com a sépia Sepia entre anéis de sonar e a sonda Echo iluminando leituras no fundo do mar.', 'The Nereida undersea observatory, with Sepia the cuttlefish among sonar rings and the Echo probe lighting up readings on the seabed.') })),
+    h('div', { class: 'abertura-arte' }, h('img', { src: calmo() ? 'img/nereida-parada.svg' : 'img/nereida.svg', alt: L('O observatório submarino Nereida, com a sépia Sepia entre anéis de sonar e a sonda Echo iluminando leituras no fundo do mar.', 'The Nereida undersea observatory, with Sepia the cuttlefish among sonar rings and the Echo probe lighting up readings on the seabed.') })),
     h('div', { class: 'abertura-texto' },
       h('div', { class: 'idioma claro', role: 'group', 'aria-label': t('idioma') },
         ['pt', 'en'].map(l => h('button', { 'aria-pressed': String(getLang() === l), onclick: () => trocarLang(l) }, l === 'pt' ? 'Português' : 'English'))),
@@ -225,7 +243,7 @@ function telaBiblioteca(foco) {
 function telaSobre() {
   pagina('sobre', h('article', { class: 'largura estreita sobre' },
     h('h1', { tabindex: '-1' }, t('sobreTitulo')),
-    h('img', { src: 'img/sepia.svg', alt: '', class: 'sobre-sepia' }),
+    h('img', { src: srcSepia(), alt: '', class: 'sobre-sepia' }),
     h('p', {}, t('sobre1')), h('p', {}, t('sobre2')), h('p', {}, t('sobre3')), h('p', {}, t('sobre4')),
     h('h2', {}, L('Personagens', 'Characters')),
     h('ul', { class: 'personagens' }, Object.entries(C.personagens).map(([k, p]) => h('li', {}, fala(k, p.descricao, C.personagens))))));
@@ -236,12 +254,19 @@ function abrirAjustes() {
   const a = E.estado().ajustes;
   const voltarFoco = document.activeElement;
   const fechar = () => { dlg.close(); dlg.remove(); voltarFoco?.focus?.(); };
-  const alternar = (chave, rotulo) => {
+  const volume = (chave, rotulo) => {
+    const id = 'aj-' + chave;
+    const r = h('input', { type: 'range', id, min: 0, max: 100, step: 5, value: a[chave] ?? 50 });
+    r.addEventListener('input', () => { a[chave] = Number(r.value); aplicarAudio(a, true); });
+    r.addEventListener('change', () => { E.salvar(); if (chave === 'volEfeitos') som('ok'); });
+    return h('div', { class: 'aj-linha aj-vol' }, h('label', { for: id }, rotulo), r);
+  };
+  const alternar = (chave, rotulo, depois) => {
     const b = h('button', { class: 'alternar', role: 'switch', 'aria-checked': String(!!a[chave]), onclick: () => {
       a[chave] = !a[chave];
       b.setAttribute('aria-checked', String(a[chave]));
       b.querySelector('.estado').textContent = a[chave] ? t('ligado') : t('desligado');
-      E.salvar(); aplicarAjustes();
+      E.salvar(); aplicarAjustes(); depois?.();
     } }, h('span', {}, rotulo), h('span', { class: 'estado' }, a[chave] ? t('ligado') : t('desligado')));
     return b;
   };
@@ -260,7 +285,10 @@ function abrirAjustes() {
     alternar('contraste', t('ajContraste')),
     alternar('movimento', t('ajMovimento')),
     alternar('particulas', t('ajParticulas')),
-    alternar('som', t('ajSom')),
+    alternar('ambiente', t('ajAmbiente'), () => aplicarAudio(a, true)),
+    volume('volAmbiente', t('ajVolAmbiente')),
+    alternar('efeitos', t('ajEfeitos')),
+    volume('volEfeitos', t('ajVolEfeitos')),
     h('p', { class: 'small' }, t('ajSalvo')),
     apagar);
   dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
@@ -309,6 +337,9 @@ async function iniciar() {
   setLang(E.estado().lang || langInicial());
   aplicarAjustes();
   particulas();
+  // o navegador só libera o áudio depois de um gesto: o primeiro clique ou tecla liga o ambiente
+  const liberar = () => aplicarAudio(E.estado().ajustes, true);
+  ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, liberar, { once: true }));
   try {
     await carregarConteudo();
   } catch {
