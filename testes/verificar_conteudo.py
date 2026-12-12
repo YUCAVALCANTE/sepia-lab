@@ -173,6 +173,24 @@ for mid in citadas:
         if e.get("fala") and e["fala"].get("quem") not in personagens:
             erro(f"missoes/{mid}.json: personagem desconhecido {e['fala'].get('quem')}")
 
+# Lições curtas: uma por missão, com ideia, exemplo resolvido de 3 passos e pergunta de 3 opções (1 certa).
+licoes = ler("conteudo/licoes.json")["licoes"]
+textos(licoes, "licoes.json")
+for mid in citadas:
+    l = licoes.get(mid)
+    if not l:
+        erro(f"licoes.json: falta a lição de {mid}")
+        continue
+    if len(l.get("exemplo", {}).get("passos", [])) != 3:
+        erro(f"licoes.json:{mid}: o exemplo resolvido precisa de 3 passos")
+    ops = l.get("teste", {}).get("opcoes", [])
+    if len(ops) != 3:
+        erro(f"licoes.json:{mid}: a pergunta precisa de 3 opções")
+    opcoes(ops, f"licoes.json:{mid}")
+for mid in licoes:
+    if mid not in citadas:
+        erro(f"licoes.json: lição de missão inexistente {mid}")
+
 sw = (RAIZ / "sw.js").read_text(encoding="utf-8")
 basico = set(re.findall(r'"([^"]+)"', sw.split("BASICO")[1].split("];")[0]))
 jogo = [p.relative_to(RAIZ).as_posix() for p in list((RAIZ / "js").rglob("*.js")) + list((RAIZ / "conteudo").rglob("*.json")) + list((RAIZ / "css").glob("*.css"))]
@@ -189,4 +207,4 @@ if erros:
     print("\n".join(erros))
     print(f"\n{len(erros)} problema(s).")
     sys.exit(1)
-print(f"Conteúdo ok: {len(mundos['mundos'])} mundos, {len(citadas)} missões, {len(bib)} conceitos.")
+print(f"Conteúdo ok: {len(licoes)} lições, {len(mundos['mundos'])} mundos, {len(citadas)} missões, {len(bib)} conceitos.")

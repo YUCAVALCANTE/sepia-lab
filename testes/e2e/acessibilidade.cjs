@@ -1,5 +1,5 @@
 // Auditoria automática de acessibilidade (axe-core, WCAG 2.0 a 2.2 A/AA) em todas as telas e na
-// primeira etapa de cada missão, em modo normal, alto contraste e celular.
+// lição curta e primeira etapa de cada missão, em modo normal, alto contraste e celular.
 // Uso: python3 -m http.server 8765 e depois node testes/e2e/acessibilidade.cjs
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const RAIZ=path.resolve(__dirname,'../..')+'/';const BASE=process.env.BASE||'http://localhost:8765/';
 const AXE=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
@@ -9,11 +9,13 @@ const resultado={};
 for (const modo of ['normal','contraste','movel']){
 const p=await b.newPage(modo==='movel'?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,bypassCSP:true}:{viewport:{width:1280,height:900},bypassCSP:true});
 await p.addInitScript(m=>localStorage.setItem('sepia-lab:v1',JSON.stringify({versao:2,lang:'pt',viuAbertura:true,ajustes:{movimento:true,ambiente:false,efeitos:false,contraste:m==='contraste'}})),modo);
-const telas=['#/inicio','#/mapa','#/revisao','#/sobre','#/biblioteca','#/caderno','#/mundo/signal',...mundos.ordemSugerida.map(id=>'#/missao/'+id)];
+const telas=['#/inicio','#/mapa','#/revisao','#/sobre','#/biblioteca','#/caderno','#/mundo/signal',...mundos.ordemSugerida.flatMap(id=>['#/missao/'+id,'#/missao/'+id+'@etapa'])];
 for(const h of telas){
-  await p.goto(BASE+h);await p.waitForTimeout(350);
-  // nas missões, passa da abertura para a primeira etapa
-  if(h.startsWith('#/missao/')){for(let i=0;i<4;i++){const c=p.getByRole('button',{name:'Continuar',exact:true});if(await c.count())await c.first().click();await p.waitForTimeout(60);}await p.waitForTimeout(400);}
+  await p.goto(BASE+h.replace('@etapa',''));await p.waitForTimeout(350);
+  // nas missões, passa da abertura para a lição curta e, em '@etapa', pula a lição até a primeira etapa
+  if(h.startsWith('#/missao/')){for(let i=0;i<4;i++){const c=p.getByRole('button',{name:'Continuar',exact:true});if(await c.count())await c.first().click();await p.waitForTimeout(60);}
+    if(h.endsWith('@etapa')){const pular=p.getByRole('button',{name:'Já sei isso, pular a lição'});if(await pular.count())await pular.click();}
+    await p.waitForTimeout(400);}
   await p.addScriptTag({content:AXE});
   const r=await p.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return r.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,ex:v.nodes.slice(0,3).map(n=>n.target.join(' ')+' :: '+(n.failureSummary||'').split('\n')[1])}));});
   resultado[modo+' '+h]=r;

@@ -26,7 +26,7 @@ function baixarLembrete(dias, proxima) {
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 
-export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair, apenasTransferencia = false, conquistas: opcoesConquistas }) {
+export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair, apenasTransferencia = false, conquistas: opcoesConquistas, licao }) {
   const tipo = TIPOS[def.tipo];
   const conquistasAntes = new Set((opcoesConquistas?.() || []).map(c => c.id));
   const passos = [];
@@ -49,6 +49,20 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
   if (retomando) atual = salvo.passo;
   ev('licao_inicio', { licao: def.id, detalhe: apenasTransferencia ? 'transferencia' : retomando ? `retomada:${atual}` : undefined });
 
+  const inicioVisita = Date.now();
+  let pausaOferecida = false;
+
+  // Lição curta: a ideia em duas frases e um exemplo resolvido passo a passo, num contexto diferente da missão.
+  function corpoLicao(comTitulo = true) {
+    return h('div', { class: 'licao-corpo' },
+      comTitulo ? h('p', { class: 'licao-ideia' }, tx(licao.ideia)) : h('p', { class: 'small' }, tx(licao.ideia)),
+      h('div', { class: 'exemplo-resolvido' },
+        h('p', { class: 'kicker' }, t('exemploResolvido')),
+        h('p', {}, h('strong', {}, tx(licao.exemplo.situacao))),
+        h('ol', {}, licao.exemplo.passos.map(p => h('li', {}, tx(p)))),
+        h('p', { class: 'licao-conclusao' }, tx(licao.exemplo.conclusao))));
+  }
+
   // ---------- estrutura da tela ----------
   const progresso = h('ol', { class: 'trilha', 'aria-label': t('etapa', { a: '', b: '' }).trim() });
   const contagem = passos.filter(p => p.fase === 'etapa' || p.fase === 'transf');
@@ -66,6 +80,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
   const listaRegistro = h('ol', { class: 'registro-lista' }, h('li', { class: 'vazio' }, t('registroVazio')));
   const lateral = h('aside', { class: 'lateral', 'aria-label': t('pergunta') },
     h('section', { class: 'cartao-lateral pergunta' }, h('h2', {}, t('pergunta')), h('p', {}, tx(def.pergunta))),
+    licao ? h('section', { class: 'cartao-lateral' }, h('details', { class: 'licao-lateral' }, h('summary', {}, t('licaoRever')), corpoLicao(false))) : null,
     h('section', { class: 'cartao-lateral' }, h('h2', {}, ic('luz'), t('pistas')), caixaPistas),
     h('section', { class: 'cartao-lateral' }, h('h2', {}, t('registro')), listaRegistro));
 
@@ -198,7 +213,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
         anunciar(tx(f.texto));
       }
       if (i >= def.abertura.length) {
-        btn.onclick = avancar;
+        btn.onclick = licao ? mostrarLicao : avancar;
       }
     }
     btn.onclick = proximaFala;
@@ -206,11 +221,62 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
     bancada.append(falas, h('div', { class: 'acoes' }, btn));
   }
 
+  // Depois das falas de abertura: a lição curta, com uma pergunta rápida para conferir (pode pular).
+  function mostrarLicao() {
+    const cab = cabecalhoEtapa(t('licaoTitulo'), t('licaoIntro'), tx(def.titulo));
+    const seguir = h('button', { class: 'btn', onclick: avancar }, t('licaoComecar'), ic('seta'));
+    const acoesFim = h('div', { class: 'acoes', hidden: true }, seguir);
+    const pular = h('button', { class: 'btn fantasma mini', onclick: avancar }, t('licaoPular'));
+    let primeira = true;
+    const esc = escolha({
+      opcoes: licao.teste.opcoes, rotulo: tx(licao.teste.pergunta),
+      aoResponder: (op, i, area) => {
+        limpar(area);
+        ev('resposta', { licao: def.id, exercicio: `${def.mundo}.licao`, acertou: !!op.ok, detalhe: primeira ? 'licao:1' : 'licao' });
+        if (op.ok) {
+          area.append(retorno('ok', t('certo'), tx(op.fb)));
+          som('ok'); humorLumen('feliz');
+          pular.remove(); acoesFim.hidden = false; seguir.focus({ preventScroll: true });
+          return true;
+        }
+        primeira = false;
+        area.append(retorno('nao', t('aindaNao'), tx(op.fb)));
+        som('erro');
+        return false;
+      },
+    });
+    limpar(bancada).append(cab, corpoLicao(),
+      h('section', { class: 'nota-caderno' }, h('h3', {}, t('licaoConfira')), h('p', {}, tx(licao.teste.pergunta)), esc.el),
+      acoesFim, h('div', { class: 'acoes' }, pular));
+    bancada.querySelector('#titulo-etapa')?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: calmo() ? 'auto' : 'smooth' });
+  }
+
+  // Pausa sugerida: em missão longa, antes da transferência (ou da última etapa, depois de 12 minutos),
+  // um aviso diz que é um bom ponto para parar e que o progresso está salvo.
+  function ofertaPausa(passo) {
+    if (pausaOferecida || apenasTransferencia) return null;
+    const etapas = contagem.length - 1;
+    const minutos = (Date.now() - inicioVisita) / 60000;
+    const antesTransf = passo.fase === 'transf' && etapas >= 2;
+    const antesUltima = passo.fase === 'etapa' && etapas >= 3 && contagem.indexOf(passo) === etapas - 1 && minutos >= 12;
+    if (!antesTransf && !antesUltima) return null;
+    pausaOferecida = true;
+    const caixa = h('aside', { class: 'aviso-pausa', 'aria-label': t('pausaTitulo') },
+      h('p', {}, h('strong', {}, t('pausaTitulo')), ' ', t('pausaTx')),
+      h('div', { class: 'acoes esq' },
+        h('button', { class: 'btn alt mini', onclick: aoSair }, t('pausaSair')),
+        h('button', { class: 'btn fantasma mini', onclick: () => caixa.remove() }, t('pausaSeguir'))));
+    return caixa;
+  }
+
   function faseEtapa(passo) {
     const ehTransf = passo.fase === 'transf';
     const ctx = ctxPara(passo);
     const n = contagem.indexOf(passo) + 1;
     const rotulo = ehTransf ? t('transferencia') : t('etapa', { a: n, b: contagem.length });
+    const pausa = ofertaPausa(passo);
+    if (pausa) bancada.append(pausa);
     bancada.append(cabecalhoEtapa(tx(passo.def.titulo), tx(passo.def.instrucao), rotulo));
     if (ehTransf && passo.def.fala) { const cab = bancada.querySelector('.etapa-cab'); cab.insertBefore(fala(passo.def.fala.quem, passo.def.fala.texto, personagens), cab.querySelector('.instrucao')); }
     const palco = h('div', { class: 'palco' });

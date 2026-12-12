@@ -56,3 +56,5 @@ jobs:
         run: node testes/e2e/revisao.cjs
       - name: Métricas anônimas e números abertos
         run: node testes/e2e/metricas.cjs
+      - name: Lições curtas e pausa sugerida
+        run: node testes/e2e/licoes.cjs

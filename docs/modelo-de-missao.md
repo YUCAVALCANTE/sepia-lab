@@ -14,6 +14,12 @@ O GDD (cap. 9) pede que toda missão especifique: **cenário, pergunta, dados, a
 | Alternativa acessível | toda ação funciona por botões e teclado; todo gráfico tem tabela |
 | Transferência | `transferencia`: um caso novo do mesmo conceito, resolvido sem a demonstração |
 
+## Lição curta antes da investigação
+
+Depois das falas de abertura, cada missão mostra uma lição curta, guardada em `conteudo/licoes.json` (uma por missão, pelo `id`): a ideia em duas frases, um **exemplo resolvido** em 3 passos num contexto diferente do da missão e uma pergunta rápida de 3 opções (1 certa, cada uma com `fb`). Quem já sabe pode pular; a lição fica em "Rever a lição", na lateral. O verificador de conteúdo exige uma lição para cada missão.
+
+Em missões longas, o jogo sugere uma pausa antes da transferência (e antes da última etapa, se a visita já passou de 12 minutos), lembrando que o progresso está salvo.
+
 ## Campos comuns
 
 ```json
