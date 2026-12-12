@@ -6,6 +6,7 @@ import { t, tx, getLang } from './i18n.js';
 import { h, ic, limpar, anunciar } from './ui.js';
 import * as E from './estado.js';
 import { CONQUISTAS, seloSVG } from './conquistas.js';
+import { usuario, nomeUsuario, abrirConta, emitirCertificado } from './conta.js';
 
 const dataLonga = ms => new Date(ms).toLocaleDateString(getLang() === 'en' ? 'en-GB' : 'pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -16,6 +17,7 @@ export function eixoCompleto(C, eixoId) {
 }
 
 export function telaCertificado(main, C, eixoId) {
+  if (eixoId === 'curso') return telaCertificadoCurso(main, C);
   const eixo = C.eixos.find(e => e.id === eixoId);
   const st = E.estado();
   const mundos = C.mundos.filter(w => w.eixo === eixoId);
@@ -52,7 +54,95 @@ export function telaCertificado(main, C, eixoId) {
     h('p', { class: 'cert-campo' }, h('label', { for: 'cert-nome' }, t('certNomeRotulo')), campo, h('small', {}, t('certNomeTx'))),
     certificado,
     h('div', { class: 'acoes esq' },
-      h('button', { class: 'btn', onclick: () => window.print() }, ic('baixar'), t('certImprimir')))));
+      h('button', { class: 'btn', onclick: () => window.print() }, ic('baixar'), t('certImprimir'))),
+    h('p', { class: 'small cert-aviso' }, t('certAtoSemCodigo'), ' ', h('a', { href: '#/certificado/curso' }, t('certCursoVer')))));
+}
+
+// ---------- certificado do curso completo, com código de validação e QR ----------
+export const cursoCompleto = C => C.ordem.every(id => E.estado().missoes[id]?.concluida);
+
+const MOTIVOS = { precisa_entrar: 'certErroEntrar', curso_incompleto: 'certErroIncompleto', nome_invalido: 'certErroNome', curso_sem_certificado: 'certErroRede', rede: 'certErroRede' };
+
+function telaCertificadoCurso(main, C) {
+  const st = E.estado();
+  const total = C.ordem.length;
+  const feitas = C.ordem.filter(id => st.missoes[id]?.concluida).length;
+  const voltar = h('a', { href: '#/mapa', class: 'link' }, ic('voltar'), t('voltarMapa'));
+  if (feitas < total) {
+    limpar(main).append(h('article', { class: 'largura estreita pagina-cert' }, voltar,
+      h('h1', { tabindex: '-1' }, t('certCursoTitulo')),
+      h('p', {}, t('certCursoFalta', { a: feitas, b: total })),
+      h('p', { class: 'small' }, t('certCursoComo'))));
+    return;
+  }
+  const quando = Math.max(...C.ordem.map(id => st.missoes[id].concluidaEm || Date.now()));
+  const nomeTxt = h('span', { class: 'cert-nome' });
+  const nomeAtual = () => (st.ajustes.nome?.trim() || nomeUsuario() || '').slice(0, 80);
+  const pintarNome = () => { nomeTxt.textContent = st.certificado?.nome || nomeAtual() || t('certSemNome'); };
+  const campo = h('input', { id: 'cert-nome', type: 'text', maxlength: 80, autocomplete: 'name', value: nomeAtual() });
+  campo.addEventListener('input', () => { st.ajustes.nome = campo.value.slice(0, 80); E.salvar(); if (!st.certificado) pintarNome(); });
+  const validacao = h('div', { class: 'cert-validacao', hidden: true });
+  const status = h('div', { class: 'cert-status', 'aria-live': 'polite' });
+
+  function mostrarCodigo(cert) {
+    limpar(validacao);
+    const qr = h('div', { class: 'cert-qr' });
+    if (cert.qr) {
+      const doc = new DOMParser().parseFromString(cert.qr, 'image/svg+xml');
+      if (doc.documentElement?.nodeName === 'svg') qr.append(document.importNode(doc.documentElement, true));
+    }
+    validacao.append(qr, h('div', {},
+      h('p', { class: 'cert-codigo-rot' }, t('certCodigo')),
+      h('p', { class: 'cert-codigo' }, cert.codigo),
+      h('p', { class: 'cert-verifique' }, t('certVerifique'), ' ', h('a', { href: cert.url || `https://yucavalcante.com/code-fauna/validar/?c=${encodeURIComponent(cert.codigo)}` }, 'yucavalcante.com/code-fauna/validar/'))));
+    validacao.hidden = false;
+    pintarNome();
+  }
+
+  const emitir = h('button', { class: 'btn', onclick: async () => {
+    emitir.disabled = true;
+    limpar(status).append(h('p', {}, t('certEmitindo')));
+    try {
+      const cert = await emitirCertificado(campo.value.trim() || nomeAtual());
+      st.certificado = { codigo: cert.codigo, nome: cert.nome, url: cert.url, qr: cert.qr, em: cert.emitido_em };
+      E.salvar();
+      mostrarCodigo(st.certificado);
+      limpar(status).append(h('p', { class: 'ok' }, t('certEmitido')));
+      anunciar(`${t('certEmitido')} ${cert.codigo}`);
+    } catch (e) {
+      const k = MOTIVOS[e.motivo] || 'certErroRede';
+      limpar(status).append(h('p', { class: 'erro' }, t(k, { n: Math.max(0, (e.minimo || 0) - (e.feitos || 0)) })),
+        e.motivo === 'precisa_entrar' ? h('button', { class: 'btn alt mini', onclick: () => abrirConta() }, t('entrar')) : null);
+    } finally { emitir.disabled = false; }
+  } }, ic('ok'), t('certEmitir'));
+
+  const blocoEmitir = usuario()
+    ? h('section', { class: 'nota-caderno cert-emitir' },
+        h('h2', {}, t('certCodigoTitulo')),
+        h('p', {}, t('certCodigoTx')),
+        h('p', { class: 'cert-campo' }, h('label', { for: 'cert-nome' }, t('certNomeRotulo')), campo, h('small', {}, t('certNomeContaTx'))),
+        h('div', { class: 'acoes esq' }, emitir), status)
+    : h('section', { class: 'nota-caderno cert-emitir' },
+        h('h2', {}, t('certCodigoTitulo')),
+        h('p', {}, t('certErroEntrar')),
+        h('div', { class: 'acoes esq' }, h('button', { class: 'btn', onclick: () => abrirConta() }, ic('pessoa'), t('entrar'))),
+        h('p', { class: 'small' }, t('certLocalAviso')));
+
+  const certificado = h('section', { class: 'certificado', 'aria-labelledby': 'cert-h' },
+    h('p', { class: 'cert-marca' }, 'Code Fauna · Sepia.lab'),
+    h('h2', { id: 'cert-h' }, t('certCabecalho')),
+    h('p', { class: 'cert-texto' }, t('certCertifica'), ' ', nomeTxt, ' ', t('certCursoConcluiu', { n: total })),
+    h('ul', { class: 'cert-mundos' }, C.eixos.map(eixo => h('li', {}, h('b', {}, tx(eixo.ato)), ` · ${tx(eixo.nome)}`))),
+    h('div', { class: 'cert-selos' }, CONQUISTAS.map(c => h('span', { class: 'selo ganho' }, seloSVG(c), h('small', {}, tx(c.nome))))),
+    h('p', { class: 'cert-data' }, dataLonga(quando)),
+    validacao,
+    h('p', { class: 'cert-nota' }, t('certNota')));
+  pintarNome();
+  if (st.certificado?.codigo) mostrarCodigo(st.certificado);
+  limpar(main).append(h('article', { class: 'largura estreita pagina-cert' }, voltar,
+    h('h1', { tabindex: '-1' }, t('certCursoTitulo')),
+    blocoEmitir, certificado,
+    h('div', { class: 'acoes esq' }, h('button', { class: 'btn alt', onclick: () => window.print() }, ic('baixar'), t('certImprimir')))));
 }
 
 // ---------- portfólio: uma página HTML independente com todo o percurso ----------

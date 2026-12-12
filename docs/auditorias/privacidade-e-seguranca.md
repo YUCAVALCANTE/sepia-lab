@@ -22,7 +22,8 @@ Quem joga sem conta não tem nada pessoal enviado a ninguém: não há cookies, 
 | Cookies | Nenhum | registro do navegador |
 | Apagar os dados | Botão "Apagar todo o progresso" nos ajustes, com segundo toque para confirmar | `js/app.js` |
 | Exportar os dados | O caderno de campo exporta em Markdown e o portfólio em uma página HTML sem scripts, gerada no próprio navegador | `js/app.js`, `js/certificado.js` |
-| Nome no certificado | Opcional, guardado só nos ajustes do aparelho; não vai para a conta nem para as métricas | `js/certificado.js`, `testes/e2e/marcos.cjs` |
+| Nome no certificado | Nos certificados de ato (sem código), opcional e guardado só nos ajustes do aparelho. No certificado do curso com código, a pessoa escolhe o nome e ele vai para a tabela `certificados` do Supabase da Code Fauna; o validador público mostra só nome, curso e data, nunca e-mail | `js/certificado.js`, `testes/e2e/marcos.cjs`, `testes/e2e/certificado-codigo.cjs` |
+| Certificado com código | Só quem está logado e tem as 20 missões salvas na conta emite; quem confere é o banco (`emitir_certificado`, base comum do hub). Apagar a conta apaga o certificado, e o código deixa de validar | `js/conta.js`, `docs/certificados.md` do hub |
 | Áudio e microfone | Só reprodução, sem microfone; o som começa após um gesto da pessoa | `js/audio.js` |
 | Execução de código digitado | Não existe: o código das missões é só leitura e representação | `js/missoes/` |
 | Conteúdo exibido | Montado com `textContent` e nós DOM (`h()` em `js/ui.js`), sem `innerHTML` com texto variável | revisão do código |

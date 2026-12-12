@@ -4,7 +4,7 @@
 //
 // Privacidade: a biblioteca do Supabase (js/vendor/supabase.js, servida pelo próprio site) só é carregada
 // quando a pessoa abre "Entrar" ou já tem uma sessão guardada. Quem nunca entra não faz nenhuma
-// requisição para fora. Não há métricas.
+// requisição para fora.
 //
 // A chave abaixo é a "publishable", feita para ficar no navegador; quem protege os dados são as regras
 // de acesso do banco (supabase/esquema.sql): cada pessoa só lê e grava a própria linha.
@@ -150,6 +150,27 @@ async function apagarConta() {
   E.limparProgresso();
   await sb.auth.signOut().catch(() => {});
   return true;
+}
+
+// ---------- certificado com código de validação (base comum do hub: /code-fauna/js/certificado.js) ----------
+// O banco confere no progresso salvo na conta se o curso foi concluído; por isso o progresso é enviado antes.
+let promessaCert = null;
+function carregarAjudanteCert() {
+  if (window.CodeFaunaCertificado) return Promise.resolve();
+  const script = src => new Promise((ok, falha) => {
+    const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => falha(new Error(src)); document.head.append(s);
+  });
+  promessaCert = promessaCert || script('/code-fauna/js/vendor/qrcode.js').then(() => script('/code-fauna/js/certificado.js')).catch(e => { promessaCert = null; throw e; });
+  return promessaCert;
+}
+export async function emitirCertificado(nome) {
+  if (!sb || !U) throw Object.assign(new Error('precisa_entrar'), { motivo: 'precisa_entrar' });
+  clearTimeout(envioT);
+  await enviar();
+  try { await carregarAjudanteCert(); } catch { throw Object.assign(new Error('rede'), { motivo: 'rede' }); }
+  const C = window.CodeFaunaCertificado;
+  const cert = await C.emitir(sb, 'lab', nome);
+  return { ...cert, qr: C.qrSvg(cert.codigo, { alt: L(`QR code para validar o certificado ${cert.codigo}`, `QR code to verify certificate ${cert.codigo}`) }) };
 }
 
 // ---------- tela ----------
