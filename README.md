@@ -71,6 +71,8 @@ node testes/e2e/marcos.cjs
 node testes/e2e/certificado-codigo.cjs
 ```
 
+Depois de mudar o conteúdo, gere de novo o texto para busca (bloco do `index.html`, dados estruturados `Course` e as páginas `mundos/<assunto>/`): `python3 ferramentas/gerar_paginas.py`. O CI confere com `--verificar`.
+
 ## Documentação
 
 - [Arquitetura](docs/arquitetura.md) · [Modelo de missão](docs/modelo-de-missao.md) · [Acessibilidade](docs/acessibilidade.md) · [Auditorias](docs/auditorias/README.md) · [Roadmap](docs/roadmap.md)

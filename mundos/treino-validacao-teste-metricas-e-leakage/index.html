@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino, validação, teste, métricas e leakage: aula grátis de inteligência artificial · Sepia.lab</title>
+<meta name="description" content="Aula grátis e do zero sobre treino, validação, teste, métricas e leakage: Treino/validação/teste, overfitting, leakage, matriz de confusão, precisão, recall e MAE. Exemplo resolvido, conceitos e uma investigação para jogar no navegador.">
+<meta name="theme-color" content="#183A43">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="canonical" href="https://yucavalcante.com/sepia-lab/mundos/treino-validacao-teste-metricas-e-leakage/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sepia.lab">
+<meta property="og:title" content="Treino, validação, teste, métricas e leakage: aula grátis de inteligência artificial · Sepia.lab">
+<meta property="og:description" content="Aula grátis e do zero sobre treino, validação, teste, métricas e leakage: Treino/validação/teste, overfitting, leakage, matriz de confusão, precisão, recall e MAE. Exemplo resolvido, conceitos e uma investigação para jogar no navegador.">
+<meta property="og:url" content="https://yucavalcante.com/sepia-lab/mundos/treino-validacao-teste-metricas-e-leakage/">
+<meta property="og:image" content="https://yucavalcante.com/sepia-lab/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Treino, validação, teste, métricas e leakage: aula grátis de inteligência artificial · Sepia.lab", "description": "Aula grátis e do zero sobre treino, validação, teste, métricas e leakage: Treino/validação/teste, overfitting, leakage, matriz de confusão, precisão, recall e MAE. Exemplo resolvido, conceitos e uma investigação para jogar no navegador.", "url": "https://yucavalcante.com/sepia-lab/mundos/treino-validacao-teste-metricas-e-leakage/", "inLanguage": "pt-BR", "isAccessibleForFree": true, "educationalLevel": "Iniciante", "learningResourceType": "Aula interativa", "teaches": ["Matriz de confusão", "Acurácia", "Recall (sensibilidade)", "Precisão", "Limiar"], "isPartOf": {"@type": "Course", "name": "Sepia.lab: lógica de programação, dados e IA", "url": "https://yucavalcante.com/sepia-lab/"}}</script>
+</head>
+<body>
+<main class="pagina-mundo largura estreita" id="conteudo">
+<p class="kicker"><a href="../../">Sepia.lab</a> · Atos III e IV · Aprender e Decidir · Mundo 16 · Validation</p>
+<h1>Treino, validação, teste, métricas e leakage</h1>
+<p class="lead">Treino/validação/teste, overfitting, leakage, matriz de confusão, precisão, recall e MAE.</p>
+<p><a class="btn grande" href="../../#/missao/detector">Jogar este mundo grátis</a></p>
+<h2>A ideia em poucas palavras</h2>
+<p>A matriz de confusão separa acertos e dois tipos de erro: alarme falso e caso perdido. Acurácia mistura tudo; recall diz quantos casos reais foram pegos; precisão diz quantos alertas eram reais. O limiar troca um erro pelo outro.</p>
+<h2>Exemplo resolvido</h2>
+<p><b>Um detector de vazamento analisa 100 válvulas; 5 vazam de verdade. Ele diz &quot;nenhuma vaza&quot; para todas.</b></p>
+<ol><li>Acurácia: acertou 95 de 100, ou 95%. Parece ótimo.</li><li>Recall: pegou 0 dos 5 vazamentos, ou 0%. Inútil para o que importa.</li><li>Baixar o limiar faz ele avisar mais: pega 5 de 5, mas dá 10 alarmes falsos. Se perder vazamento é caro, vale a troca.</li></ol>
+<p>Escolha a métrica pelo custo do erro. É o que vai separar o detector &quot;perfeito&quot; do útil.</p>
+<h2>Conceitos deste mundo</h2>
+<ul><li><b>Matriz de confusão</b>: Uma tabela que separa os acertos e os erros de um classificador: verdadeiros positivos, falsos negativos, falsos positivos e verdadeiros negativos.</li><li><b>Acurácia</b>: A fração de previsões certas. Engana quando uma classe é rara: dizer sempre &quot;normal&quot; acerta muito e não encontra nada.</li><li><b>Recall (sensibilidade)</b>: Das anomalias reais, quantas o detector encontrou. Importa quando deixar passar um caso é o erro mais caro.</li><li><b>Precisão</b>: Dos alarmes que o detector deu, quantos eram anomalias de verdade. Importa quando cada alarme falso custa caro.</li><li><b>Limiar</b>: O ponto de corte que transforma uma pontuação em decisão. Baixar o limiar encontra mais casos e também dá mais alarmes falsos.</li></ul>
+<h2>A investigação: Um detector aparentemente perfeito</h2>
+<p>90% de acurácia e nenhuma anomalia encontrada. Descubra a métrica certa para a decisão.</p>
+<p><b>Pergunta:</b> Qual detector, com qual limiar, serve para um alerta em que deixar passar uma anomalia é o erro mais caro?</p>
+<p><b>Você domina quando consegue:</b> Avaliar em dados não usados no ajuste e escolher a métrica.</p>
+
+<p><a class="btn" href="../../#/missao/detector">Começar a investigação (8 min)</a></p>
+<nav class="mundo-nav" aria-label="Outros mundos"><a href="../agrupamentos-distancia-e-reducao-dimensional/">← Agrupamentos, distância e redução dimensional</a><a href="../redes-neurais-embeddings-e-ia-generativa/">Redes neurais, embeddings e IA generativa →</a></nav>
+<p class="small">Sepia.lab é um curso gratuito e open source da Code Fauna para aprender lógica de programação, ciência de dados e inteligência artificial do zero, em português e inglês. <a href="../../">Ver os 18 mundos</a> · <a href="https://yucavalcante.com/code-fauna/">Code Fauna</a></p>
+</main>
+</body>
+</html>

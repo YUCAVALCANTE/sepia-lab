@@ -660,3 +660,16 @@ html.contraste .selo, html.contraste .conquistas h2 { color: #fff; }
 .cert-verifique { font-size: .85rem; margin: 0; }
 .cert-aviso { margin-top: 14px; }
 @media print { .pagina-cert > .cert-emitir, .pagina-cert > .cert-aviso { display: none !important; } }
+
+/* Texto para busca (index.html sem JavaScript) e páginas de cada mundo (mundos/<slug>/) */
+.seo-bloco { max-width: 860px; margin: 40px auto; padding: 0 24px; color: var(--marfim); }
+.seo-bloco h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.seo-bloco a { color: var(--ambar); }
+.seo-bloco .carregando { padding: 20px 0; text-align: left; }
+.pagina-mundo { position: relative; z-index: 1; margin: 32px auto; background: var(--marfim); color: var(--ink); border-radius: 24px; padding: 30px clamp(18px, 4vw, 40px); box-shadow: var(--sombra); }
+.pagina-mundo h1 { font-family: var(--serif); color: var(--abissal); font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 6px 0 10px; }
+.pagina-mundo h2 { font-family: var(--serif); color: var(--abissal); margin-top: 28px; }
+.pagina-mundo .kicker a, .pagina-mundo p a:not(.btn) { color: var(--petroleo-txt); }
+.pagina-mundo li { margin: 6px 0; }
+.mundo-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 28px 0 12px; padding-top: 14px; border-top: 1px solid var(--linha); }
+.mundo-nav a { color: var(--petroleo-txt); font-weight: 700; min-height: 24px; }

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testes, casos-limite e depuração: aula grátis de lógica de programação · Sepia.lab</title>
+<meta name="description" content="Aula grátis e do zero sobre testes, casos-limite e depuração: Erros lógicos, rastreamento, casos de teste, invariantes e noção de eficiência. Reparar um protocolo. Exemplo resolvido, conceitos e uma investigação para jogar no navegador.">
+<meta name="theme-color" content="#183A43">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="canonical" href="https://yucavalcante.com/sepia-lab/mundos/testes-casos-limite-e-depuracao/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sepia.lab">
+<meta property="og:title" content="Testes, casos-limite e depuração: aula grátis de lógica de programação · Sepia.lab">
+<meta property="og:description" content="Aula grátis e do zero sobre testes, casos-limite e depuração: Erros lógicos, rastreamento, casos de teste, invariantes e noção de eficiência. Reparar um protocolo. Exemplo resolvido, conceitos e uma investigação para jogar no navegador.">
+<meta property="og:url" content="https://yucavalcante.com/sepia-lab/mundos/testes-casos-limite-e-depuracao/">
+<meta property="og:image" content="https://yucavalcante.com/sepia-lab/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Testes, casos-limite e depuração: aula grátis de lógica de programação · Sepia.lab", "description": "Aula grátis e do zero sobre testes, casos-limite e depuração: Erros lógicos, rastreamento, casos de teste, invariantes e noção de eficiência. Reparar um protocolo. Exemplo resolvido, conceitos e uma investigação para jogar no navegador.", "url": "https://yucavalcante.com/sepia-lab/mundos/testes-casos-limite-e-depuracao/", "inLanguage": "pt-BR", "isAccessibleForFree": true, "educationalLevel": "Iniciante", "learningResourceType": "Aula interativa", "teaches": ["Depuração", "Caso de teste", "Caso-limite"], "isPartOf": {"@type": "Course", "name": "Sepia.lab: lógica de programação, dados e IA", "url": "https://yucavalcante.com/sepia-lab/"}}</script>
+</head>
+<body>
+<main class="pagina-mundo largura estreita" id="conteudo">
+<p class="kicker"><a href="../../">Sepia.lab</a> · Ato I · Acordar · Mundo 06 · Debug</p>
+<h1>Testes, casos-limite e depuração</h1>
+<p class="lead">Erros lógicos, rastreamento, casos de teste, invariantes e noção de eficiência. Reparar um protocolo.</p>
+<p><a class="btn grande" href="../../#/missao/protocolo">Jogar este mundo grátis</a></p>
+<h2>A ideia em poucas palavras</h2>
+<p>Depurar é investigar: reproduzir o erro, formular uma hipótese, testar e só então corrigir. Bons casos de teste incluem os limites, onde os erros se escondem.</p>
+<h2>Exemplo resolvido</h2>
+<p><b>A função metade(n) deveria dar a metade arredondada para cima, mas metade(5) dá 2.</b></p>
+<ol><li>Reproduzir: metade(4) = 2 (certo), metade(5) = 2 (errado). Só os ímpares falham.</li><li>Hipótese: a função corta a parte decimal em vez de arredondar para cima.</li><li>Corrigir e testar casos que provam: 4 → 2, 5 → 3, 1 → 1 e 0 → 0 (limites incluídos).</li></ol>
+<p>Um teste só com números pares teria &quot;passado&quot; com o defeito. No protocolo, você vai escolher os casos que provam a correção.</p>
+<h2>Conceitos deste mundo</h2>
+<ul><li><b>Depuração</b>: Encontrar e corrigir a causa de um erro: reproduzir, rastrear, formular hipótese, corrigir uma coisa por vez e testar de novo.</li><li><b>Caso de teste</b>: Uma entrada com o resultado esperado, escrita antes ou durante a correção para verificar se o programa faz o que deveria.</li><li><b>Caso-limite</b>: Uma entrada na fronteira ou no extremo do que o programa aceita (o valor exato do limite, lista vazia, só negativos). É onde a maioria dos erros se esconde.</li></ul>
+<h2>A investigação: O protocolo com defeito</h2>
+<p>A média de temperatura às vezes sai certa e às vezes não. Reproduza o erro, encontre a causa e prove a correção com casos novos.</p>
+<p><b>Pergunta:</b> Qual é a causa do erro, e que casos provam que a correção funciona?</p>
+<p><b>Você domina quando consegue:</b> Encontrar a causa e validar a correção em casos novos.</p>
+<p>Missão integradora do ato: <a href="../../#/missao/protocolo-mergulho">O protocolo de mergulho</a>. Junte tudo do Ato I: ordene os passos de um mergulho, escreva a condição de subida e conserte a repetição que pula a parada de segurança.</p>
+<p><a class="btn" href="../../#/missao/protocolo">Começar a investigação (8 min)</a></p>
+<nav class="mundo-nav" aria-label="Outros mundos"><a href="../colecoes-funcoes-e-busca/">← Coleções, funções e busca</a><a href="../origem-populacao-amostra-e-vies/">Origem, população, amostra e viés →</a></nav>
+<p class="small">Sepia.lab é um curso gratuito e open source da Code Fauna para aprender lógica de programação, ciência de dados e inteligência artificial do zero, em português e inglês. <a href="../../">Ver os 18 mundos</a> · <a href="https://yucavalcante.com/code-fauna/">Code Fauna</a></p>
+</main>
+</body>
+</html>

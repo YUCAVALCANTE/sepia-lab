@@ -381,7 +381,7 @@ function rotear() {
 }
 
 function depoisDeRotear() {
-  document.title = document.title.includes('·') && location.hash.startsWith('#/missao') ? document.title : 'Sepia.lab · Think. Discover. Learn.';
+  document.title = document.title.includes('·') && location.hash.startsWith('#/missao') ? document.title : (getLang() === 'en' ? 'Programming logic, data and AI for free, by playing · Sepia.lab' : 'Lógica de programação, dados e IA grátis, jogando · Sepia.lab');
   const alvo = app.querySelector('h1[tabindex]') || app.querySelector('main');
   if (alvo && !location.hash.startsWith('#/biblioteca/')) alvo.focus({ preventScroll: true });
   window.scrollTo(0, 0);

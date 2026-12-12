@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redes neurais, embeddings e IA generativa: aula grátis de inteligência artificial · Sepia.lab</title>
+<meta name="description" content="Aula grátis e do zero sobre redes neurais, embeddings e ia generativa: Neurônios, pesos, camadas, perda, gradiente, embeddings, tokens, atenção e geração. Exemplo resolvido, conceitos e uma investigação para jogar no navegador.">
+<meta name="theme-color" content="#183A43">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="canonical" href="https://yucavalcante.com/sepia-lab/mundos/redes-neurais-embeddings-e-ia-generativa/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sepia.lab">
+<meta property="og:title" content="Redes neurais, embeddings e IA generativa: aula grátis de inteligência artificial · Sepia.lab">
+<meta property="og:description" content="Aula grátis e do zero sobre redes neurais, embeddings e ia generativa: Neurônios, pesos, camadas, perda, gradiente, embeddings, tokens, atenção e geração. Exemplo resolvido, conceitos e uma investigação para jogar no navegador.">
+<meta property="og:url" content="https://yucavalcante.com/sepia-lab/mundos/redes-neurais-embeddings-e-ia-generativa/">
+<meta property="og:image" content="https://yucavalcante.com/sepia-lab/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Redes neurais, embeddings e IA generativa: aula grátis de inteligência artificial · Sepia.lab", "description": "Aula grátis e do zero sobre redes neurais, embeddings e ia generativa: Neurônios, pesos, camadas, perda, gradiente, embeddings, tokens, atenção e geração. Exemplo resolvido, conceitos e uma investigação para jogar no navegador.", "url": "https://yucavalcante.com/sepia-lab/mundos/redes-neurais-embeddings-e-ia-generativa/", "inLanguage": "pt-BR", "isAccessibleForFree": true, "educationalLevel": "Iniciante", "learningResourceType": "Aula interativa", "teaches": ["Neurônio artificial", "Perda, gradiente e taxa de aprendizado", "Geração e verificação"], "isPartOf": {"@type": "Course", "name": "Sepia.lab: lógica de programação, dados e IA", "url": "https://yucavalcante.com/sepia-lab/"}}</script>
+</head>
+<body>
+<main class="pagina-mundo largura estreita" id="conteudo">
+<p class="kicker"><a href="../../">Sepia.lab</a> · Atos III e IV · Aprender e Decidir · Mundo 17 · Neural</p>
+<h1>Redes neurais, embeddings e IA generativa</h1>
+<p class="lead">Neurônios, pesos, camadas, perda, gradiente, embeddings, tokens, atenção e geração.</p>
+<p><a class="btn grande" href="../../#/missao/dentro-da-lumen">Jogar este mundo grátis</a></p>
+<h2>A ideia em poucas palavras</h2>
+<p>Um neurônio artificial multiplica cada entrada por um peso, soma e decide. Aprender é ajustar os pesos aos poucos para errar menos (gradiente). Um modelo de texto escolhe a próxima palavra provável, o que não é o mesmo que a verdadeira.</p>
+<h2>Exemplo resolvido</h2>
+<p><b>Um neurônio decide &quot;mergulho seguro?&quot; com corrente (peso −2) e visibilidade (peso +1). Dispara se a soma for maior que 0.</b></p>
+<ol><li>Corrente 1, visibilidade 3: (1 × −2) + (3 × 1) = 1. Maior que 0: &quot;seguro&quot;.</li><li>Um instrutor diz que, com corrente 1, era perigoso. O ajuste deixa o peso da corrente mais negativo, um pouco por vez.</li><li>Depois de muitos exemplos, os pesos refletem os dados, inclusive os erros que eles tiverem.</li></ol>
+<p>A Lumen faz isso em escala gigante. Você vai ver por dentro por que ela soa segura mesmo quando erra.</p>
+<h2>Conceitos deste mundo</h2>
+<ul><li><b>Neurônio artificial</b>: Multiplica as entradas por pesos, soma com um viés e aplica uma ativação. Redes neurais são camadas desses neurônios.</li><li><b>Perda, gradiente e taxa de aprendizado</b>: A perda mede o erro; o gradiente indica para onde ajustar os pesos; a taxa de aprendizado define o tamanho do passo. Grande demais oscila; pequena demais não avança.</li><li><b>Geração e verificação</b>: Modelos de linguagem geram o próximo token provável a partir de embeddings e atenção. O texto pode ser fluente e falso: verificar é um passo separado.</li></ul>
+<h2>A investigação: Dentro da Lumen</h2>
+<p>Abra a Lumen por dentro: calcule um neurônio, ajuste o ritmo de aprendizado e entenda por que um texto fluente não é um texto verificado.</p>
+<p><b>Pergunta:</b> Como a Lumen calcula, aprende e gera texto, e por que isso não garante que ela esteja certa?</p>
+<p><b>Você domina quando consegue:</b> Distinguir o mecanismo de geração da verificação factual.</p>
+
+<p><a class="btn" href="../../#/missao/dentro-da-lumen">Começar a investigação (10 min)</a></p>
+<nav class="mundo-nav" aria-label="Outros mundos"><a href="../treino-validacao-teste-metricas-e-leakage/">← Treino, validação, teste, métricas e leakage</a><a href="../etica-limites-monitoramento-e-projeto-final/">Ética, limites, monitoramento e projeto final →</a></nav>
+<p class="small">Sepia.lab é um curso gratuito e open source da Code Fauna para aprender lógica de programação, ciência de dados e inteligência artificial do zero, em português e inglês. <a href="../../">Ver os 18 mundos</a> · <a href="https://yucavalcante.com/code-fauna/">Code Fauna</a></p>
+</main>
+</body>
+</html>
