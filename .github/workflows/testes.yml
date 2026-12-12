@@ -60,3 +60,5 @@ jobs:
         run: node testes/e2e/licoes.cjs
       - name: Diagnóstico, certificado e portfólio
         run: node testes/e2e/marcos.cjs
+      - name: Certificado do curso com código de validação
+        run: node testes/e2e/certificado-codigo.cjs

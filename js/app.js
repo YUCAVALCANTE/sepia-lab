@@ -9,7 +9,7 @@ import { progressoConquistas, seloSVG } from './conquistas.js';
 import { cartaoRevisao, telaRevisao } from './revisao.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaDiagnostico } from './diagnostico.js';
-import { telaCertificado, eixoCompleto, baixarPortfolio } from './certificado.js';
+import { telaCertificado, eixoCompleto, baixarPortfolio, cursoCompleto } from './certificado.js';
 
 const C = { mundos: null, eixos: null, ordem: [], missoes: {}, personagens: {}, biblioteca: [], licoes: {} };
 const app = document.getElementById('app');
@@ -156,7 +156,7 @@ function telaMapa() {
   const passoProx = prox && st.missoes[prox.id]?.passo;
   const destaque = prox
     ? h('a', { class: 'btn grande', href: `#/missao/${prox.id}` }, passoProx ? t('continuarDeOnde', { m: tx(prox.titulo) }) : t('continuar', { m: tx(prox.titulo) }), ic('seta'))
-    : h('p', { class: 'tudo-feito' }, t('tudoFeito'));
+    : h('div', {}, h('p', { class: 'tudo-feito' }, t('tudoFeito')), cursoCompleto(C) ? h('a', { class: 'btn grande', href: '#/certificado/curso' }, ic('ok'), t('certCursoVer')) : null);
   const secoes = C.eixos.map(eixo => {
     const mundos = C.mundos.filter(w => w.eixo === eixo.id);
     const feitos = mundos.filter(w => st.missoes[w.missoes[0]]?.concluida).length;

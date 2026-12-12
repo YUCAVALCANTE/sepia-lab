@@ -68,6 +68,7 @@ node testes/e2e/revisao.cjs
 node testes/e2e/metricas.cjs
 node testes/e2e/licoes.cjs
 node testes/e2e/marcos.cjs
+node testes/e2e/certificado-codigo.cjs
 ```
 
 ## Documentação

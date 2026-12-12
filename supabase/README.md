@@ -23,3 +23,10 @@ O Sepia.lab usa a mesma conta da Code Fauna que o Coral.py e o Silk.web (mesmo p
 - Nada de nome, conta, e-mail ou identificador fixo; nada sai no `localhost`, com Não rastrear ou Global Privacy Control ligados, nem com o ajuste "Métricas anônimas" desligado.
 - Ninguém lê a tabela pela API. `numeros.html` mostra só os números agregados da função `painel(dias, 'lab')`.
 - Teste com o Supabase simulado: `node testes/e2e/metricas.cjs`.
+
+## Certificado do curso com código de validação
+
+- Base comum da Code Fauna (hub: `docs/certificados.md` e `supabase/certificados.sql`). O Sepia.lab está cadastrado em `certificado_cursos` como `lab` (sigla `SPL`): `progresso_sepia.dados.missoes`, contando as missões com `concluida = true`, mínimo 20 (18 principais + 2 integradoras). Ao mudar o número de missões, atualize o `minimo` na mesma entrega.
+- `js/conta.js` (`emitirCertificado`) envia o progresso, carrega `/code-fauna/js/vendor/qrcode.js` e `/code-fauna/js/certificado.js` (mesma origem) e chama `emitir_certificado`. A tela é `#/certificado/curso`.
+- Os certificados por ato continuam sem código (a base comum tem um certificado por jogo).
+- Teste com tudo simulado: `node testes/e2e/certificado-codigo.cjs`.

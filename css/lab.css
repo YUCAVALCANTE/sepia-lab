@@ -647,3 +647,16 @@ html.contraste .selo, html.contraste .conquistas h2 { color: #fff; }
 .modulo-extra small { grid-column: 2; font-weight: 400; color: var(--ambar-txt); }
 .modulo-extra.feito { background: var(--petroleo-claro); }
 .modulo-extra.feito small { color: var(--petroleo-txt); }
+
+/* Certificado do curso: código de validação e QR */
+.cert-emitir { background: var(--papel); border: 1px solid var(--linha); border-radius: 12px; padding: 14px 18px; }
+.cert-emitir h2 { font-size: 1.15rem; margin-top: 0; }
+.cert-status .ok { color: var(--petroleo-txt); font-weight: 700; }
+.cert-status .erro { color: var(--coral-txt); font-weight: 700; }
+.cert-validacao { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 14px auto 8px; text-align: left; }
+.cert-qr svg { width: 3cm; height: 3cm; display: block; background: #fff; }
+.cert-codigo-rot { font: 600 .75rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--petroleo-txt); margin: 0; }
+.cert-codigo { font: 700 1.25rem var(--mono); letter-spacing: .04em; color: var(--abissal); margin: 2px 0 6px; }
+.cert-verifique { font-size: .85rem; margin: 0; }
+.cert-aviso { margin-top: 14px; }
+@media print { .pagina-cert > .cert-emitir, .pagina-cert > .cert-aviso { display: none !important; } }
