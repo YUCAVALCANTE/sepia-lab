@@ -2,7 +2,7 @@
 // as pistas em três níveis, a transferência, o caderno de campo e o resultado.
 // Cada tipo de missão (js/missoes/*.js) só cuida da interação da sua bancada.
 import { t, tx } from './i18n.js';
-import { h, ic, fala, retorno, escolha, anunciar, som, limpar, humorLumen } from './ui.js';
+import { h, ic, fala, retorno, escolha, anunciar, som, limpar, humorLumen, calmo } from './ui.js';
 import * as E from './estado.js';
 import { TIPOS } from './missoes/index.js';
 
@@ -125,7 +125,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
         log(`✓ ${passo.fase === 'transf' ? t('transferencia') : tx(passo.def.titulo)}`);
         anunciar(`${t('certo')} ${texto || ''}`);
         prox.focus({ preventScroll: true });
-        area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        area.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'nearest' });
       },
     };
     return ctx;
@@ -154,7 +154,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
     mostrar();
     const alvo = bancada.querySelector('#titulo-etapa');
     alvo?.focus({ preventScroll: true });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: calmo() ? 'auto' : 'smooth' });
   }
 
   function faseAbertura() {

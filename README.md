@@ -42,7 +42,7 @@ Sons do fundo do mar e personagens animados (a Sepia mexe os tentáculos, a Lume
 - **Níveis por missão** (rubrica do GDD): reconhecer, aplicar, transferir, avaliar. XP mostra atividade e não libera nada.
 - **Caderno de campo** com previsões, conclusões e limites de cada investigação, exportável em Markdown.
 - **Biblioteca de conceitos** sempre à mão.
-- Sem conta, sem vidas, sem cronômetro, sem ranking. O progresso fica no seu navegador.
+- Sem vidas, sem cronômetro, sem ranking. Não precisa de conta: o progresso fica no seu navegador. Quem quiser entra com Google, GitHub ou Microsoft (a mesma conta do Coral.py) e continua de qualquer aparelho.
 - Acessível: teclado em tudo, tabela para todo gráfico, texto maior, alto contraste, movimento reduzido, nada depende só de cor ou som. Auditado com axe-core em 72 telas, sem violações WCAG 2.2 AA ([docs/auditorias/acessibilidade.md](docs/auditorias/acessibilidade.md)); faltam testes com leitores de tela reais.
 - Funciona offline depois da primeira visita.
 
@@ -61,6 +61,7 @@ node --test testes/logica.test.mjs
 # ponta a ponta (com o servidor em http://localhost:8765 e npm i --no-save playwright axe-core):
 node testes/e2e/investigacoes.cjs
 node testes/e2e/acessibilidade.cjs
+node testes/e2e/conta.cjs
 ```
 
 ## Documentação
@@ -84,6 +85,6 @@ O jogo não é uma certificação profissional.
 
 **Sepia.lab** is a free, open-source Code Fauna game for learning programming logic, data science and AI through investigation, in Portuguese and English. Sepia the cuttlefish guides you through the Nereida undersea observatory, where questions become experiments, data becomes evidence and models become justified decisions.
 
-**Version 1.0**: all 18 worlds are playable (logic, data and AI), through Acts I to IV and the final project, Operation Nereida. Each mission has three-level hints, a transfer step and a field notebook, with deep-sea sounds and animated characters. Accessibility, content, pedagogy, performance and privacy audits are in [docs/auditorias](docs/auditorias/README.md). No account, no lives, no timer; progress stays in your browser. Keyboard-accessible, every chart has a table, and nothing depends on colour or sound alone.
+**Version 1.0**: all 18 worlds are playable (logic, data and AI), through Acts I to IV and the final project, Operation Nereida. Each mission has three-level hints, a transfer step and a field notebook, with deep-sea sounds and animated characters. Accessibility, content, pedagogy, performance and privacy audits are in [docs/auditorias](docs/auditorias/README.md). No lives, no timer, and no account needed: progress stays in your browser, or sign in with Google, GitHub or Microsoft (the same Code Fauna account as Coral.py) to continue on any device. Keyboard-accessible, every chart has a table, and nothing depends on colour or sound alone.
 
 Run locally with `python3 -m http.server`. Code is AGPL-3.0; content and art are CC BY-NC-SA 4.0 (no commercial use); names and logos follow the [trademark policy](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).

@@ -1,7 +1,7 @@
 // Deixa o Sepia.lab jogável sem internet depois da primeira visita.
 // Arquivos do jogo: rede primeiro (para as atualizações chegarem), cópia guardada se estiver offline.
 // Tudo vem do próprio site (fontes incluídas): nenhuma requisição a terceiros.
-const VERSAO = 'sepia-lab-98f959cbb6';
+const VERSAO = 'sepia-lab-831a0b2c5f';
 const BASICO = [
   "./",
   "index.html",
@@ -10,6 +10,7 @@ const BASICO = [
   "css/lab.css",
   "js/app.js",
   "js/audio.js",
+  "js/conta.js",
   "js/estado.js",
   "js/grafico.js",
   "js/i18n.js",

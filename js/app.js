@@ -4,6 +4,7 @@ import { h, ic, anunciar, limpar, fala, som, srcSepia, calmo } from './ui.js';
 import { aplicarAudio } from './audio.js';
 import * as E from './estado.js';
 import { telaMissao } from './motor.js';
+import { iniciarConta, botaoConta } from './conta.js';
 
 const C = { mundos: null, eixos: null, ordem: [], missoes: {}, personagens: {}, biblioteca: [] };
 const app = document.getElementById('app');
@@ -62,6 +63,7 @@ function topo(ativa) {
       h('div', { class: 'idioma', role: 'group', 'aria-label': t('idioma') },
         ['pt', 'en'].map(l => h('button', { 'aria-pressed': String(getLang() === l), lang: l === 'pt' ? 'pt-BR' : 'en', onclick: () => trocarLang(l) }, l.toUpperCase()))),
       botaoSom(),
+      botaoConta(),
       h('button', { class: 'icbtn', 'aria-label': t('ajustes'), onclick: abrirAjustes }, ic('ajustes'))));
 }
 
@@ -337,6 +339,10 @@ async function iniciar() {
   setLang(E.estado().lang || langInicial());
   aplicarAjustes();
   particulas();
+  // O topo fixo muda de altura (celular, texto maior, conta): a rolagem até um elemento focado deixa esse espaço livre.
+  const folga = () => { const tp = document.querySelector('.topo'); if (tp) document.documentElement.style.scrollPaddingTop = `${tp.offsetHeight + 12}px`; };
+  if ('ResizeObserver' in window) new ResizeObserver(folga).observe(app);
+  window.addEventListener('resize', folga);
   // o navegador só libera o áudio depois de um gesto: o primeiro clique ou tecla liga o ambiente
   const liberar = () => aplicarAudio(E.estado().ajustes, true);
   ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, liberar, { once: true }));
@@ -349,6 +355,11 @@ async function iniciar() {
   window.addEventListener('hashchange', () => { rotear(); depoisDeRotear(); });
   document.querySelector('.pular')?.addEventListener('click', e => { e.preventDefault(); document.getElementById('conteudo')?.focus(); });
   rotear();
+  // Conta opcional: quando entra, sai ou o progresso da nuvem chega, redesenha a tela (menos no meio de uma missão).
+  iniciarConta(() => {
+    if (location.hash.startsWith('#/missao/')) { const b = document.querySelector('.conta-btn'); b?.replaceWith(botaoConta()); return; }
+    rotear();
+  });
 }
 
 iniciar();
