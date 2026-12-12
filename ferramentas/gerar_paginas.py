@@ -78,6 +78,7 @@ def pagina_mundo(i, w):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
+<header class="topo"><div class="topo-in"><a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a><a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Sepia<b>.lab</b></span></a></div></header>
 <main class="pagina-mundo largura estreita" id="conteudo">
 <p class="kicker"><a href="../../">Sepia.lab</a> · {e(eixo['ato']['pt'])} · Mundo {w['n']:02d} · {e(w['nome'])}</p>
 <h1>{e(w['competencia']['pt'])}</h1>
