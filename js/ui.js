@@ -76,7 +76,7 @@ export function ic(nome, cls = 'ic') {
 
 // Retratos dos personagens. Sepia: SVG animado (braços, barbatana, olhos); com movimento reduzido, a versão parada.
 export function srcSepia(rosto = false) {
-  return `img/sepia${rosto ? '-rosto' : ''}${calmo() ? '-parada' : ''}.svg`;
+  return `img/sepia${calmo() ? '-parada' : ''}.svg${rosto ? '#rosto' : ''}`;
 }
 
 // Lumen: robozinho flutuante com tela-rosto. Humores: neutro, feliz, pensando, erro (classe no svg).

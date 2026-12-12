@@ -47,10 +47,10 @@ function visual(v, ctx) {
   if (v.tipo === 'tabela') {
     const tab = tabela(v.colunas.map(T), v.linhas.map(l => l.map(T)), leg);
     if (v.destaques) [...tab.querySelectorAll('tbody tr')].forEach((tr, k) => { if (v.destaques.includes(k)) tr.classList.add('destaque'); });
-    return { el: h('div', { class: 'tabela-dados' }, tab), trocar: null };
+    return { el: h('div', { class: 'tabela-dados', tabindex: '0', role: 'region', 'aria-label': leg || L('Tabela de dados', 'Data table') }, tab) };
   }
   if (v.tipo === 'codigo') {
-    const pre = h('ol', { class: 'codigo', 'aria-label': leg || L('Pseudocódigo', 'Pseudocode') }, v.linhas.map((l, k) => h('li', { class: v.destaques?.includes(k) ? 'destaque' : null }, h('code', {}, T(l)))));
+    const pre = h('ol', { class: 'codigo', tabindex: '0', 'aria-label': leg || L('Pseudocódigo', 'Pseudocode') }, v.linhas.map((l, k) => h('li', { class: v.destaques?.includes(k) ? 'destaque' : null }, h('code', {}, T(l)))));
     return { el: h('figure', { class: 'figura fig-codigo' }, pre, leg ? h('figcaption', {}, h('span', {}, leg)) : null) };
   }
   if (v.tipo === 'cartoes') {

@@ -532,3 +532,5 @@ html.contraste .tabela-dados tr.destaque { background: #FFF2B3; }
 .sim-saida { margin-top: 12px; }
 .sim-saida .leitura-viva { margin-bottom: 8px; }
 .tabela-dados td { white-space: pre-wrap; }
+.codigo:focus-visible, .tabela-dados:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; }
+html { scroll-padding-top: 88px; }

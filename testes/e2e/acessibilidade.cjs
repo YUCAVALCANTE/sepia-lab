@@ -1,0 +1,26 @@
+// Auditoria automática de acessibilidade (axe-core, WCAG 2.0 a 2.2 A/AA) em todas as telas e na
+// primeira etapa de cada missão, em modo normal, alto contraste e celular.
+// Uso: python3 -m http.server 8765 e depois node testes/e2e/acessibilidade.cjs
+const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const RAIZ=path.resolve(__dirname,'../..')+'/';const BASE=process.env.BASE||'http://localhost:8765/';
+const AXE=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
+const mundos=JSON.parse(fs.readFileSync(RAIZ+'conteudo/mundos.json'));
+(async()=>{const b=await chromium.launch();
+const resultado={};
+for (const modo of ['normal','contraste','movel']){
+const p=await b.newPage(modo==='movel'?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,bypassCSP:true}:{viewport:{width:1280,height:900},bypassCSP:true});
+await p.addInitScript(m=>localStorage.setItem('sepia-lab:v1',JSON.stringify({versao:2,lang:'pt',viuAbertura:true,ajustes:{movimento:true,ambiente:false,efeitos:false,contraste:m==='contraste'}})),modo);
+const telas=['#/inicio','#/mapa','#/sobre','#/biblioteca','#/caderno','#/mundo/signal',...mundos.ordemSugerida.map(id=>'#/missao/'+id)];
+for(const h of telas){
+  await p.goto(BASE+h);await p.waitForTimeout(350);
+  // nas missões, passa da abertura para a primeira etapa
+  if(h.startsWith('#/missao/')){for(let i=0;i<4;i++){const c=p.getByRole('button',{name:'Continuar',exact:true});if(await c.count())await c.first().click();await p.waitForTimeout(60);}}
+  await p.addScriptTag({content:AXE});
+  const r=await p.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return r.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,ex:v.nodes.slice(0,3).map(n=>n.target.join(' ')+' :: '+(n.failureSummary||'').split('\n')[1])}));});
+  resultado[modo+' '+h]=r;
+}
+await p.close();}
+const resumo={};for(const [k,v] of Object.entries(resultado))for(const x of v){resumo[x.id]=resumo[x.id]||{impact:x.impact,telas:[],ex:x.ex};resumo[x.id].telas.push(k)}
+for(const [id,r] of Object.entries(resumo))console.log(id,r.impact,r.telas.length,'telas',r.telas.slice(0,4).join(' | '),'\n   ',r.ex.join('\n    '));
+console.log('telas verificadas',Object.keys(resultado).length);
+await b.close();
+const n=Object.keys(resumo).length;if(n){console.error(`${n} tipo(s) de violação`);process.exit(1);}console.log('Nenhuma violação.');})();

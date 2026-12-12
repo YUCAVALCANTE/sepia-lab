@@ -2,7 +2,7 @@
 
 Etapas do GDD (cap. 13), com o que já existe neste repositório.
 
-## Protótipo (agora)
+## Protótipo (concluído)
 
 - [x] Motor de missão: abertura, etapas, transferência, caderno de campo e resultado
 - [x] Pistas em três níveis; demonstração completa não conta como domínio
@@ -13,22 +13,25 @@ Etapas do GDD (cap. 13), com o que já existe neste repositório.
 - [x] PT e EN em tudo; ajustes de acessibilidade; funciona offline
 - [x] 5 missões: Acordar a Echo (01), O alarme que não dispara (03), A média que esconde o problema (09), Previsão ou invenção (10), Um detector aparentemente perfeito (16)
 - [ ] Testes com pessoas (critério para avançar: entendem objetivo e interações)
-- [ ] Publicar em `yucavalcante.com/sepia-lab/` e trocar "Em breve" por "Jogar" no hub e no site
+- [x] Publicar em `yucavalcante.com/sepia-lab/` e trocar "Em breve" por "Jogar" no hub e no site
 
-## MVP
+## MVP e Versão 1 (dezembro de 2026)
 
-Seis mundos centrais (01, 03, 08, 09, 13, 16), revisão espaçada e uma missão integradora curta.
+O MVP pedia seis mundos centrais; a versão 1.0 foi direto aos dezoito.
 
-- [ ] Mundo 08 · Cleaning: mesa de dados (ausentes, duplicados, unidades, junções) registrando cada decisão
-- [ ] Mundo 13 · Learning: decidir se a IA é necessária; regras fixas x aprendizado
-- [ ] Completar 01, 03, 09 e 16 com lições curtas, oficina e investigação de transferência
+- [x] Os 18 mundos jogáveis, um por competência do GDD, nos Atos I a IV
+- [x] Mundo 08 · Cleaning: registros com ausentes, duplicados, unidades e chaves, registrando cada decisão
+- [x] Mundo 13 · Learning: decidir se a IA é necessária; regras fixas x aprendizado
+- [x] Projeto final Operação Nereida (cap. 12), no mundo 18
+- [x] Motor genérico de investigação (`js/missoes/investigacao.js`): missões novas são só JSON
+- [x] Biblioteca com 57 conceitos
+- [x] Sons do fundo do mar sintetizados e personagens animados, com ajustes próprios
+- [x] Fontes no próprio site e política de segurança de conteúdo
+- [x] Auditorias automáticas de acessibilidade, conteúdo, pedagogia, desempenho e privacidade ([docs/auditorias](auditorias/README.md)), com testes ponta a ponta no CI
 - [ ] Revisão espaçada das transferências
 - [ ] Diagnóstico opcional que libera mundos sem pular a revisão de conceitos essenciais
-- [ ] Missão integradora: o protocolo de mergulho (GDD, cap. 6)
-
-## Versão 1
-
-Dezoito mundos, narrativa completa (Atos I a IV), níveis e biblioteca, com revisão pedagógica e testes de acessibilidade e usabilidade. Projeto final Operação Nereida (cap. 12).
+- [ ] Lições curtas e oficinas além da investigação principal de cada mundo
+- [ ] Revisão pedagógica por professores e testes de usabilidade e com leitores de tela, com pessoas
 
 ## Expansão
 

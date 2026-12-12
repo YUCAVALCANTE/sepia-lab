@@ -1,11 +1,12 @@
 // Deixa o Sepia.lab jogável sem internet depois da primeira visita.
 // Arquivos do jogo: rede primeiro (para as atualizações chegarem), cópia guardada se estiver offline.
-// Fontes do Google: cópia guardada primeiro, atualizada por trás.
-const VERSAO = 'sepia-lab-0a6fb7f6f0';
+// Tudo vem do próprio site (fontes incluídas): nenhuma requisição a terceiros.
+const VERSAO = 'sepia-lab-98f959cbb6';
 const BASICO = [
   "./",
   "index.html",
   "manifest.webmanifest",
+  "css/fontes.css",
   "css/lab.css",
   "js/app.js",
   "js/audio.js",
@@ -47,10 +48,14 @@ const BASICO = [
   "img/nereida-parada.svg",
   "img/nereida.svg",
   "img/sepia-parada.svg",
-  "img/sepia-rosto-parada.svg",
-  "img/sepia-rosto.svg",
   "img/sepia.svg",
-  "img/icone-192.png"
+  "img/icone-192.png",
+  "fontes/atkinson-hyperlegible-latin-400-italic.woff2",
+  "fontes/atkinson-hyperlegible-latin-400-normal.woff2",
+  "fontes/atkinson-hyperlegible-latin-700-normal.woff2",
+  "fontes/fraunces-latin-600-normal.woff2",
+  "fontes/fraunces-latin-700-normal.woff2",
+  "fontes/ibm-plex-mono-latin-500-normal.woff2"
 ];
 
 self.addEventListener('install', e => {
@@ -62,14 +67,6 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
-  if (url.hostname.endsWith('fonts.googleapis.com') || url.hostname.endsWith('fonts.gstatic.com')) {
-    e.respondWith(caches.open(VERSAO).then(async c => {
-      const guardado = await c.match(e.request);
-      const rede = fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => guardado);
-      return guardado || rede;
-    }));
-    return;
-  }
   if (url.origin !== location.origin) return;
   e.respondWith(fetch(e.request).then(r => {
     if (r.ok) { const copia = r.clone(); caches.open(VERSAO).then(c => c.put(e.request, copia)); }

@@ -5,7 +5,7 @@ As ilustrações são desenhadas por código, para serem reproduzíveis e fácei
 - `sepia.py`: a Sepia (barbatana ondulada calculada a partir do contorno do manto, braços afinando por curvas de Bézier, cromatóforos, pupila em W).
   Animada (braços, barbatana, olhos, nuvem de cromatóforos, em SMIL): `python3 sepia.py ../../img/sepia.svg --viva`
   Parada (movimento reduzido): `python3 sepia.py ../../img/sepia-parada.svg`
-  Retrato: acrescente `--rosto` (gera `sepia-rosto.svg` e `sepia-rosto-parada.svg`).
+  Retrato: o jogo usa o mesmo arquivo com o recorte `img/sepia.svg#rosto` (elemento `<view>`), sem baixar outra cópia. `--rosto` gera um arquivo recortado à parte, se precisar.
 - `cena.py`: o estudo visual do Observatório Nereida (domos, sonda Echo, linhas batimétricas, anéis de sonar).
   `python3 cena.py ../../img/nereida.svg --sem-texto --viva` (parada: sem `--viva`, em `nereida-parada.svg`) · com título: `python3 cena.py saida.svg [--en]`
 - `render.js`: gera PNG a partir de um SVG ou HTML com o Chromium do Playwright.
