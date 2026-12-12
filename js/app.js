@@ -6,6 +6,7 @@ import * as E from './estado.js';
 import { telaMissao } from './motor.js';
 import { iniciarConta, botaoConta } from './conta.js';
 import { progressoConquistas, seloSVG } from './conquistas.js';
+import { cartaoRevisao, telaRevisao } from './revisao.js';
 
 const C = { mundos: null, eixos: null, ordem: [], missoes: {}, personagens: {}, biblioteca: [] };
 const app = document.getElementById('app');
@@ -170,6 +171,7 @@ function telaMapa() {
     h('div', { class: 'mapa-cab largura' },
       h('div', {}, h('h1', { tabindex: '-1' }, t('mapaTitulo')), h('p', {}, t('mapaIntro'))),
       h('div', { class: 'mapa-sepia' }, fala('sepia', prox ? { pt: `Próxima parada: ${prox.titulo.pt}. O que você espera encontrar lá?`, en: `Next stop: ${prox.titulo.en}. What do you expect to find there?` } : { pt: 'Você recuperou todas as capacidades do observatório. Que tal refazer uma transferência para ver o quanto ficou?', en: 'You have restored every capability of the observatory. How about redoing a transfer to see how much stuck?' }, C.personagens), destaque)),
+    cartaoRevisao(C),
     painelConquistas(),
     h('div', { class: 'largura' }, secoes));
 }
@@ -343,6 +345,7 @@ function rotear() {
   if (rota === 'caderno') return telaCaderno();
   if (rota === 'biblioteca') return telaBiblioteca(arg);
   if (rota === 'sobre') return telaSobre();
+  if (rota === 'revisao') { pagina('mapa'); document.title = `${t('revTitulo')} · Sepia.lab`; return telaRevisao(app.querySelector('main'), C, { aoSair: () => navegar('mapa') }); }
   if (rota === 'missao' && C.missoes[arg]) {
     E.estado().viuAbertura = true; E.salvar();
     const i = C.ordem.indexOf(arg);
