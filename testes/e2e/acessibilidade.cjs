@@ -13,7 +13,7 @@ const telas=['#/inicio','#/mapa','#/sobre','#/biblioteca','#/caderno','#/mundo/s
 for(const h of telas){
   await p.goto(BASE+h);await p.waitForTimeout(350);
   // nas missões, passa da abertura para a primeira etapa
-  if(h.startsWith('#/missao/')){for(let i=0;i<4;i++){const c=p.getByRole('button',{name:'Continuar',exact:true});if(await c.count())await c.first().click();await p.waitForTimeout(60);}}
+  if(h.startsWith('#/missao/')){for(let i=0;i<4;i++){const c=p.getByRole('button',{name:'Continuar',exact:true});if(await c.count())await c.first().click();await p.waitForTimeout(60);}await p.waitForTimeout(400);}
   await p.addScriptTag({content:AXE});
   const r=await p.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return r.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,ex:v.nodes.slice(0,3).map(n=>n.target.join(' ')+' :: '+(n.failureSummary||'').split('\n')[1])}));});
   resultado[modo+' '+h]=r;
