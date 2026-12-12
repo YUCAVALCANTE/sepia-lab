@@ -21,7 +21,8 @@ Quem joga sem conta não tem nada pessoal enviado a ninguém: não há cookies, 
 | Armazenamento | Uma chave no `localStorage` (`sepia-lab:v1`): idioma, ajustes, progresso, caderno de campo. Com conta, também a sessão do Supabase (a mesma chave do Coral.py e do Silk.web) | `js/estado.js`, `js/conta.js` |
 | Cookies | Nenhum | registro do navegador |
 | Apagar os dados | Botão "Apagar todo o progresso" nos ajustes, com segundo toque para confirmar | `js/app.js` |
-| Exportar os dados | O caderno de campo exporta em Markdown | `js/app.js` |
+| Exportar os dados | O caderno de campo exporta em Markdown e o portfólio em uma página HTML sem scripts, gerada no próprio navegador | `js/app.js`, `js/certificado.js` |
+| Nome no certificado | Opcional, guardado só nos ajustes do aparelho; não vai para a conta nem para as métricas | `js/certificado.js`, `testes/e2e/marcos.cjs` |
 | Áudio e microfone | Só reprodução, sem microfone; o som começa após um gesto da pessoa | `js/audio.js` |
 | Execução de código digitado | Não existe: o código das missões é só leitura e representação | `js/missoes/` |
 | Conteúdo exibido | Montado com `textContent` e nós DOM (`h()` em `js/ui.js`), sem `innerHTML` com texto variável | revisão do código |

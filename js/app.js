@@ -8,6 +8,8 @@ import { iniciarConta, botaoConta } from './conta.js';
 import { progressoConquistas, seloSVG } from './conquistas.js';
 import { cartaoRevisao, telaRevisao } from './revisao.js';
 import { iniciarMetricas } from './metricas.js';
+import { telaDiagnostico } from './diagnostico.js';
+import { telaCertificado, eixoCompleto, baixarPortfolio } from './certificado.js';
 
 const C = { mundos: null, eixos: null, ordem: [], missoes: {}, personagens: {}, biblioteca: [], licoes: {} };
 const app = document.getElementById('app');
@@ -126,7 +128,7 @@ function proximaMissao() {
   const st = E.estado().missoes;
   const lista = C.ordem.map(id => C.missoes[id]);
   // primeiro a missão que ficou pela metade; depois a próxima não concluída
-  return lista.find(m => st[m.id]?.passo > 0 && !st[m.id]?.concluida) || lista.find(m => !st[m.id]?.concluida);
+  return lista.find(m => st[m.id]?.passo > 0 && !st[m.id]?.concluida) || lista.find(m => !st[m.id]?.concluida && !E.sabePeloDiagnostico(m.id)) || lista.find(m => !st[m.id]?.concluida);
 }
 
 // Mundos cuja missão principal foi concluída
@@ -165,12 +167,16 @@ function telaMapa() {
         h('p', {}, tx(eixo.resumo)),
         h('div', { class: 'eixo-prog' },
           h('progress', { max: mundos.length, value: feitos, 'aria-label': t('progressoEixo', { a: feitos, b: mundos.length, e: tx(eixo.nome) }) }),
-          h('span', {}, t('feitosDe', { a: feitos, b: mundos.length })))),
+          h('span', {}, t('feitosDe', { a: feitos, b: mundos.length }))),
+        eixoCompleto(C, eixo.id)
+          ? h('a', { class: 'btn alt mini cert-link', href: `#/certificado/${eixo.id}` }, ic('ok'), t('certVer'))
+          : h('p', { class: 'small cert-dica' }, t('certDica'))),
       h('ol', { class: 'modulos' }, mundos.map(w => cartaoMundo(w, st))));
   });
   pagina('mapa',
     h('div', { class: 'mapa-cab largura' },
-      h('div', {}, h('h1', { tabindex: '-1' }, t('mapaTitulo')), h('p', {}, t('mapaIntro'))),
+      h('div', {}, h('h1', { tabindex: '-1' }, t('mapaTitulo')), h('p', {}, t('mapaIntro')),
+        h('p', { class: 'small diag-link' }, ic('luz'), ' ', h('a', { href: '#/diagnostico' }, st.diagnosticoFeito ? t('diagRefazer') : t('diagConvite')))),
       h('div', { class: 'mapa-sepia' }, fala('sepia', prox ? { pt: `Próxima parada: ${prox.titulo.pt}. O que você espera encontrar lá?`, en: `Next stop: ${prox.titulo.en}. What do you expect to find there?` } : { pt: 'Você recuperou todas as capacidades do observatório. Que tal refazer uma transferência para ver o quanto ficou?', en: 'You have restored every capability of the observatory. How about redoing a transfer to see how much stuck?' }, C.personagens), destaque)),
     cartaoRevisao(C),
     painelConquistas(),
@@ -185,8 +191,9 @@ function cartaoMundo(w, st) {
   const concl = m && st.missoes[m.id]?.concluida;
   const passo = m && !concl && st.missoes[m.id]?.passo;
   const etapaAtual = passo ? Math.max(1, Math.min(etapasDe(m), passo)) : 0;
-  const estadoTxt = concl ? t('concluida') : passo ? t('emAndamento', { a: etapaAtual, b: etapasDe(m) }) : jogavel ? t('jogavel') : t('planejado');
-  return h('li', { class: `modulo ${jogavel ? 'jogavel' : 'planejado'} ${concl ? 'concluido' : ''}` },
+  const sabe = m && E.sabePeloDiagnostico(m.id);
+  const estadoTxt = concl ? t('concluida') : passo ? t('emAndamento', { a: etapaAtual, b: etapasDe(m) }) : sabe ? t('jaSei') : jogavel ? t('jogavel') : t('planejado');
+  return h('li', { class: `modulo ${jogavel ? 'jogavel' : 'planejado'} ${concl ? 'concluido' : ''} ${sabe ? 'sabido' : ''}` },
     h('a', { href: jogavel ? `#/missao/${m.id}` : `#/mundo/${w.id}`, class: 'modulo-link' },
       h('span', { class: 'mod-num', 'aria-hidden': 'true' }, String(w.n).padStart(2, '0')),
       h('span', { class: 'mod-corpo' },
@@ -232,7 +239,7 @@ function telaCaderno() {
   pagina('caderno', h('div', { class: 'largura estreita caderno-geral' },
     h('h1', { tabindex: '-1' }, t('cadernoTitulo')),
     h('p', {}, t('cadernoGeralIntro')),
-    feitas.length ? h('div', { class: 'acoes esq' }, h('button', { class: 'btn alt mini', onclick: () => exportarCaderno(feitas) }, ic('baixar'), t('exportar'))) : null,
+    feitas.length ? h('div', { class: 'acoes esq' }, h('button', { class: 'btn alt mini', onclick: () => exportarCaderno(feitas) }, ic('baixar'), t('exportar')), h('button', { class: 'btn alt mini', onclick: () => baixarPortfolio(C) }, ic('baixar'), t('portBaixar'))) : null,
     entradas.length ? entradas : h('p', { class: 'vazio' }, t('cadernoVazio'))));
 }
 
@@ -348,6 +355,8 @@ function rotear() {
   if (rota === 'caderno') return telaCaderno();
   if (rota === 'biblioteca') return telaBiblioteca(arg);
   if (rota === 'sobre') return telaSobre();
+  if (rota === 'diagnostico') { pagina('mapa'); document.title = `${t('diagTitulo')} · Sepia.lab`; return telaDiagnostico(app.querySelector('main'), C, { aoSair: () => navegar('mapa') }); }
+  if (rota === 'certificado') { pagina('mapa'); document.title = `${t('certTitulo')} · Sepia.lab`; return telaCertificado(app.querySelector('main'), C, arg); }
   if (rota === 'revisao') { pagina('mapa'); document.title = `${t('revTitulo')} · Sepia.lab`; return telaRevisao(app.querySelector('main'), C, { aoSair: () => navegar('mapa') }); }
   if (rota === 'missao' && C.missoes[arg]) {
     E.estado().viuAbertura = true; E.salvar();

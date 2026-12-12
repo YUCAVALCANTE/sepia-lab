@@ -42,8 +42,9 @@ Sons do fundo do mar e personagens animados (a Sepia mexe os tentáculos, a Lume
 - **Níveis por missão** (rubrica do GDD): reconhecer, aplicar, transferir, avaliar. XP mostra atividade e não libera nada.
 - **Caderno de campo** com previsões, conclusões e limites de cada investigação, exportável em Markdown.
 - **Biblioteca de conceitos** sempre à mão.
+- **Para não desistir**: cada missão começa com uma lição curta com exemplo resolvido; sair no meio retoma na mesma etapa; revisão espaçada e meta semanal opcional; selos e certificado por ato; portfólio para baixar; diagnóstico opcional para quem já sabe parte do conteúdo; lembrete na agenda (.ics), sem e-mail nem notificação.
 - Sem vidas, sem cronômetro, sem ranking. Não precisa de conta: o progresso fica no seu navegador. Quem quiser entra com Google, GitHub ou Microsoft (a mesma conta do Coral.py) e continua de qualquer aparelho.
-- Acessível: teclado em tudo, tabela para todo gráfico, texto maior, alto contraste, movimento reduzido, nada depende só de cor ou som. Auditado com axe-core em 72 telas, sem violações WCAG 2.2 AA ([docs/auditorias/acessibilidade.md](docs/auditorias/acessibilidade.md)); faltam testes com leitores de tela reais.
+- Acessível: teclado em tudo, tabela para todo gráfico, texto maior, alto contraste, movimento reduzido, nada depende só de cor ou som. Auditado com axe-core em 132 telas, sem violações WCAG 2.2 AA ([docs/auditorias/acessibilidade.md](docs/auditorias/acessibilidade.md)); faltam testes com leitores de tela reais.
 - Funciona offline depois da primeira visita.
 
 ## Rodar localmente
@@ -66,6 +67,7 @@ node testes/e2e/retencao.cjs
 node testes/e2e/revisao.cjs
 node testes/e2e/metricas.cjs
 node testes/e2e/licoes.cjs
+node testes/e2e/marcos.cjs
 ```
 
 ## Documentação
