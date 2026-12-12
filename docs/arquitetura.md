@@ -24,6 +24,8 @@ js/metricas.js             métricas anônimas e opcionais (tabela eventos, jogo
                            com Não rastrear/GPC ou no ajuste
 js/revisao.js              revisão espaçada (caixas de Leitner) e meta da semana
 js/conquistas.js           selos por ato e progresso por eixo
+js/diagnostico.js          diagnóstico opcional (#/diagnostico): uma pergunta por mundo, marca "já sei"
+js/certificado.js          certificado por ato (#/certificado/<eixo>, imprimir ou PDF) e portfólio em HTML
 js/numeros.js              numeros.html: números agregados e anônimos (função painel do Supabase)
 js/vendor/supabase.js      biblioteca do Supabase (MIT), carregada só quando alguém entra
 js/ui.js                   peças de tela: h(), ícones, retratos, falas, escolha acessível, figura com tabela

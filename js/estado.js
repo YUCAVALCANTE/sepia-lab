@@ -10,11 +10,12 @@ function novo() {
     versao: VERSAO,
     lang: null,
     viuAbertura: false,
-    ajustes: { texto: 'normal', contraste: false, movimento: false, particulas: true, ambiente: true, efeitos: true, volAmbiente: 50, volEfeitos: 70, metricas: true },
+    ajustes: { texto: 'normal', contraste: false, movimento: false, particulas: true, ambiente: true, efeitos: true, volAmbiente: 50, volEfeitos: 70, metricas: true, nome: '' },
     missoes: {}, // id -> {etapas:{}, transf:null, caderno:null, erros:[], previsoes:[], concluida:false, xp:0}
     notas: {},
     revisao: {}, // itemId -> {b: caixa 0..5, t: dia da última resposta, e: erros}
     meta: { porSemana: 0, dias: [] }, // meta semanal opcional e dias (número) com atividade
+    diagnostico: {}, // missão -> dia em que a pessoa mostrou no diagnóstico que já sabe (não conta como concluída)
     xp: 0,
     ultima: null,
   };
@@ -54,7 +55,7 @@ export function salvar() {
 // ---------- progresso na nuvem ----------
 // Só o progresso vai para a conta; idioma e ajustes são do aparelho.
 export function progresso() {
-  return { versao: VERSAO, missoes: E.missoes, notas: E.notas, revisao: E.revisao, meta: E.meta, xp: E.xp, viuAbertura: E.viuAbertura };
+  return { versao: VERSAO, missoes: E.missoes, notas: E.notas, revisao: E.revisao, meta: E.meta, diagnostico: E.diagnostico, xp: E.xp, viuAbertura: E.viuAbertura };
 }
 
 const melhorReg = (a, b) => !a ? b : !b ? a : (a.demo && !b.demo) ? b : (b.demo && !a.demo) ? a : (a.em || 0) <= (b.em || 0) ? a : b;
@@ -91,7 +92,8 @@ export function juntarProgresso(nuvem) {
   Object.entries(E.revisao || {}).forEach(([k, v]) => { if (!revisao[k] || (v.t || 0) >= (revisao[k].t || 0)) revisao[k] = v; });
   const nm = nuvem.meta || {};
   const meta = { porSemana: E.meta?.porSemana || nm.porSemana || 0, dias: [...new Set([...(nm.dias || []), ...(E.meta?.dias || [])])].sort((a, b) => a - b).slice(-120), xpRevisao: Math.max(E.meta?.xpRevisao || 0, nm.xpRevisao || 0) };
-  E.missoes = missoes; E.notas = notas; E.revisao = revisao; E.meta = meta;
+  const diagnostico = { ...(nuvem.diagnostico || {}), ...(E.diagnostico || {}) };
+  E.missoes = missoes; E.notas = notas; E.revisao = revisao; E.meta = meta; E.diagnostico = diagnostico;
   E.xp = Object.values(missoes).reduce((s, m) => s + (m.xp || 0), 0) + (meta.xpRevisao || 0);
   E.viuAbertura = !!(E.viuAbertura || nuvem.viuAbertura);
   salvar();
@@ -231,3 +233,14 @@ export function nivel(id, def) {
   if (!m.caderno || !m.caderno.ok) return 3;
   return 4;
 }
+
+// ---------- diagnóstico opcional ----------
+// Acertar a pergunta de um mundo no diagnóstico marca "já sei": o mapa sugere pular, mas a missão
+// continua aberta e os conceitos entram na revisão espaçada. Não conta como missão concluída.
+export function marcarDiagnostico(id, sabe) {
+  E.diagnostico = E.diagnostico || {};
+  if (sabe) E.diagnostico[id] = hoje(); else delete E.diagnostico[id];
+  E.diagnosticoFeito = true;
+  salvar();
+}
+export const sabePeloDiagnostico = id => !!E.diagnostico?.[id] && !E.missoes[id]?.concluida;

@@ -605,3 +605,36 @@ html.contraste .selo, html.contraste .conquistas h2 { color: #fff; }
 .licao-lateral .exemplo-resolvido { font-size: .92rem; padding: 10px 12px; }
 .aviso-pausa { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: var(--ambar-claro); color: var(--ink); }
 .aviso-pausa p { margin: 0 0 8px; }
+
+/* Diagnóstico opcional, certificado por ato e "já sei" no mapa */
+.diagnostico, .pagina-cert { color: var(--ink); background: var(--marfim); border-radius: 24px; padding: 26px; box-shadow: var(--sombra); }
+.diag-regras li { margin: 6px 0; }
+.diag-atalhos { margin-top: 18px; }
+.diag-sabidos { list-style: none; padding: 0; }
+.diag-sabidos li { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
+.diag-link { margin-top: 6px; }
+.diag-link a { color: inherit; font-weight: 700; }
+.sabido .modulo-link { border-style: dashed; border-color: var(--ambar); }
+.cert-link { margin-top: 10px; }
+.cert-dica { margin: 6px 0 0; }
+.cert-campo { display: grid; gap: 4px; max-width: 420px; }
+.cert-campo input { font: inherit; padding: 10px 12px; border: 2px solid var(--linha); border-radius: 10px; background: var(--papel); color: var(--ink); min-height: 44px; }
+.certificado { position: relative; margin: 22px 0; padding: 36px clamp(18px, 5vw, 48px); background: var(--papel); border: 3px double var(--abissal); outline: 1px solid var(--ambar); outline-offset: -12px; border-radius: 6px; text-align: center; }
+.certificado h2 { font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2.3rem); color: var(--abissal); margin: 6px 0 14px; }
+.cert-marca { font: 600 .8rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--petroleo-txt); margin: 0; }
+.cert-texto { font-size: 1.1rem; max-width: 34em; margin: 0 auto 14px; }
+.cert-nome { display: block; font-family: var(--serif); font-size: clamp(1.4rem, 3.4vw, 2rem); color: var(--abissal); margin: 8px 0; }
+.cert-mundos { list-style: none; padding: 0; margin: 0 auto 16px; max-width: 36em; text-align: left; font-size: .92rem; }
+.cert-mundos li { padding: 4px 0; border-bottom: 1px solid var(--linha); }
+.cert-selos { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 10px 0; }
+.cert-selos .selo { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.cert-selos .selo-svg { width: 56px; height: 56px; }
+.cert-data { font-family: var(--serif); margin: 10px 0 4px; }
+.cert-nota { font-size: .8rem; color: var(--mute); margin: 0; }
+@media print {
+  body { background: #fff !important; }
+  body::before, #particulas, .topo, .rodape, .pagina-cert > :not(.certificado), .pular { display: none !important; }
+  .pagina-cert { box-shadow: none; background: #fff; padding: 0; }
+  .certificado { margin: 0; break-inside: avoid; }
+}
+.cert-selos .selo small { color: var(--ink); font-weight: 700; }

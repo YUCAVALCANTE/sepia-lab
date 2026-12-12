@@ -1,7 +1,8 @@
 // Sepia.lab: revisão espaçada (GDD, cap. 11). Lembrar depois de um tempo é o que fixa.
 // As perguntas saem do próprio conteúdo das missões já concluídas:
 //  - a pergunta do caderno de campo de cada missão;
-//  - "que conceito é este?" para cada conceito da missão, a partir da biblioteca.
+//  - "que conceito é este?" para cada conceito da missão, a partir da biblioteca
+//    (também dos mundos marcados como "já sei" no diagnóstico).
 // Cada acerto empurra a pergunta para mais longe (caixas de Leitner: 1, 3, 7, 16 e 35 dias); um erro a traz de volta.
 
 import { t, tx, L } from './i18n.js';
@@ -23,9 +24,11 @@ export function itensDisponiveis(C) {
   C.ordem.forEach(mid => {
     const m = C.missoes[mid];
     const reg = st.missoes[mid];
-    if (!m || !reg?.concluida) return;
-    const desde = reg.concluidaEm ? Math.floor((reg.concluidaEm - new Date().getTimezoneOffset() * 60000) / 86400000) : E.hoje() - 1;
-    if (m.caderno) itens.push({ id: `cad:${mid}`, missao: m, desde, pergunta: m.caderno.pergunta, opcoes: m.caderno.opcoes, quem: 'sepia' });
+    const diag = st.diagnostico?.[mid];
+    if (!m || (!reg?.concluida && !diag)) return;
+    // quem mostrou no diagnóstico que já sabe revisa os conceitos do mundo (a pergunta do caderno é da missão)
+    const desde = !reg?.concluida ? diag : reg.concluidaEm ? Math.floor((reg.concluidaEm - new Date().getTimezoneOffset() * 60000) / 86400000) : E.hoje() - 1;
+    if (m.caderno && reg?.concluida) itens.push({ id: `cad:${mid}`, missao: m, desde, pergunta: m.caderno.pergunta, opcoes: m.caderno.opcoes, quem: 'sepia' });
     m.conceitos.forEach(cid => {
       const c = porId[cid];
       if (!c) return;
