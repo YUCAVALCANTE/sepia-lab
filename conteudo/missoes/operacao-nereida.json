@@ -7,10 +7,10 @@
   "en": "Operation Nereida"
  },
  "resumo": {
-  "pt": "Projeto final: o detector de anomalias vai ajudar a decidir onde a pesca será suspensa. Avalie por grupo, monitore, planeje a supervisão e decida: implantar, revisar ou recusar.",
-  "en": "Final project: the anomaly detector will help decide where fishing is suspended. Evaluate by group, monitor, plan oversight and decide: deploy, revise or refuse."
+  "pt": "Projeto final em 5 entregas: problema, dados, experimento com teste reservado, avaliação por região e no tempo, e recomendação. O detector vai ajudar a decidir onde a pesca será suspensa: implantar, revisar ou recusar?",
+  "en": "Final project in 5 deliverables: problem, data, experiment with a held-out test, evaluation by region and over time, and recommendation. The detector will help decide where fishing is suspended: deploy, revise or refuse?"
  },
- "duracao": 12,
+ "duracao": 15,
  "conceitos": [
   "vies-algoritmico",
   "drift",
@@ -35,8 +35,8 @@
   {
    "quem": "sepia",
    "texto": {
-    "pt": "No geral... e em cada região? E daqui a seis meses? E quem revisa quando ele errar? Esta é a última investigação, e a mais importante.",
-    "en": "Overall... and in each region? And six months from now? And who reviews when it's wrong? This is the last investigation, and the most important."
+    "pt": "No geral... e em cada região? E daqui a seis meses? E quem revisa quando ele errar? Vamos montar o dossiê em 5 entregas, do problema à recomendação.",
+    "en": "Overall... and in each region? And six months from now? And who reviews when it's wrong? Let's build the dossier in 5 deliverables, from problem to recommendation."
    }
   }
  ],
@@ -46,175 +46,273 @@
  },
  "etapas": [
   {
-   "id": "grupos",
+   "id": "problema",
    "titulo": {
-    "pt": "Avaliar por região",
-    "en": "Evaluate by region"
+    "pt": "Entrega 1 · Problema",
+    "en": "Deliverable 1 · Problem"
    },
    "instrucao": {
-    "pt": "Separe o desempenho por região antes de confiar na média.",
-    "en": "Split performance by region before trusting the average."
+    "pt": "Antes de qualquer dado: qual é exatamente o problema, quem é afetado e qual erro custa mais?",
+    "en": "Before any data: what exactly is the problem, who is affected and which error costs more?"
    },
-   "visual": {
-    "tipo": "barras",
-    "categorias": [
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "Qual formulação do problema é a melhor para começar?",
+     "en": "Which problem statement is the best place to start?"
+    },
+    "opcoes": [
      {
-      "pt": "Norte",
-      "en": "North"
+      "texto": {
+       "pt": "Apoiar (não substituir) a decisão de suspender a pesca: alertar áreas com possível anomalia para revisão humana. Perder uma anomalia real arrisca a saúde de quem consome o pescado; um alarme falso tira o sustento de pescadores. Os dois erros importam.",
+       "en": "Support (not replace) the decision to suspend fishing: flag areas with a possible anomaly for human review. Missing a real anomaly risks the health of people who eat the catch; a false alarm takes away fishers' livelihoods. Both errors matter."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Propósito, pessoas afetadas e custo de cada erro: com isso dá para escolher métricas e salvaguardas.",
+       "en": "Right. Purpose, affected people and the cost of each error: with that you can choose metrics and safeguards."
+      }
      },
      {
-      "pt": "Sul",
-      "en": "South"
+      "texto": {
+       "pt": "Fazer o detector com a maior acurácia possível.",
+       "en": "Build the detector with the highest possible accuracy."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Acurácia de quê, para quem? Sem dizer o custo de cada erro, a métrica pode esconder justamente o que importa.",
+       "en": "Accuracy of what, for whom? Without the cost of each error, the metric may hide exactly what matters."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Suspender automaticamente a pesca onde o detector apontar.",
+       "en": "Automatically suspend fishing wherever the detector points."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Decisão automática sobre o sustento de famílias, sem revisão nem contestação, é exatamente o que um projeto responsável evita.",
+       "en": "An automatic decision about families' livelihoods, with no review or appeal, is exactly what a responsible project avoids."
+      },
+      "parcial": true
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quem é afetado se o detector errar para um lado? E para o outro?",
+     "en": "Who is affected if the detector errs one way? And the other?"
+    },
+    {
+     "pt": "Uma boa formulação diz o propósito, se a decisão é automática ou apoiada, e o custo de cada erro.",
+     "en": "A good statement says the purpose, whether the decision is automatic or supported, and the cost of each error."
+    },
+    {
+     "pt": "A primeira: apoiar a decisão, com revisão humana, considerando os dois erros.",
+     "en": "The first one: support the decision, with human review, considering both errors."
+    }
+   ]
+  },
+  {
+   "id": "dados",
+   "titulo": {
+    "pt": "Entrega 2 · Dados",
+    "en": "Deliverable 2 · Data"
+   },
+   "instrucao": {
+    "pt": "Esta é a ficha dos dados que treinaram o detector. Encontre o que precisa ser resolvido antes de confiar nele.",
+    "en": "This is the data sheet that trained the detector. Find what must be fixed before trusting it."
+   },
+   "visual": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Item",
+      "en": "Item"
+     },
+     {
+      "pt": "Situação",
+      "en": "Status"
      }
     ],
-    "rotuloY": {
-     "pt": "Recall (%)",
-     "en": "Recall (%)"
-    },
-    "max": 100,
-    "series": [
-     {
-      "nome": {
-       "pt": "Recall",
-       "en": "Recall"
+    "linhas": [
+     [
+      {
+       "pt": "Registros por região",
+       "en": "Records by region"
       },
-      "valores": [
-       92,
-       61
-      ]
-     }
+      {
+       "pt": "Norte 900 · Sul 100",
+       "en": "North 900 · South 100"
+      }
+     ],
+     [
+      {
+       "pt": "Período",
+       "en": "Period"
+      },
+      {
+       "pt": "meses 1 a 7 (antes da troca de sensores)",
+       "en": "months 1 to 7 (before the sensor swap)"
+      }
+     ],
+     [
+      {
+       "pt": "Rótulos",
+       "en": "Labels"
+      },
+      {
+       "pt": "análise de laboratório de cada amostra",
+       "en": "lab analysis of each sample"
+      }
+     ],
+     [
+      {
+       "pt": "Colunas extras",
+       "en": "Extra columns"
+      },
+      {
+       "pt": "nome do barco e do pescador",
+       "en": "boat and fisher name"
+      }
+     ]
     ],
     "legenda": {
-     "pt": "Dados simulados · Norte: 900 registros de treino; Sul: 100",
-     "en": "Simulated data · North: 900 training records; South: 100"
+     "pt": "Dados simulados",
+     "en": "Simulated data"
     }
    },
    "atividade": {
     "modo": "selecionar",
     "pergunta": {
-     "pt": "Quais afirmações os dados sustentam?",
-     "en": "Which statements does the data support?"
+     "pt": "Marque os problemas que precisam ser resolvidos",
+     "en": "Mark the problems that need fixing"
     },
     "itens": [
      {
       "texto": {
-       "pt": "No Sul, o detector perde cerca de 4 em cada 10 anomalias reais.",
-       "en": "In the South, the detector misses about 4 in 10 real anomalies."
+       "pt": "O Sul está sub-representado: 100 registros contra 900.",
+       "en": "The South is under-represented: 100 records versus 900."
       },
       "certo": true
      },
      {
       "texto": {
-       "pt": "O Sul tinha muito menos dados de treino, o que pode explicar a diferença.",
-       "en": "The South had far fewer training records, which may explain the gap."
+       "pt": "Os dados são de antes da troca de sensores; o detector não conhece os sensores novos.",
+       "en": "The data predate the sensor swap; the detector does not know the new sensors."
       },
       "certo": true
      },
      {
       "texto": {
-       "pt": "A média geral de 88% esconde a diferença entre as regiões.",
-       "en": "The 88% overall average hides the gap between regions."
+       "pt": "Nome do barco e do pescador não servem para detectar anomalias e expõem pessoas: devem sair.",
+       "en": "Boat and fisher names do not help detect anomalies and expose people: they should go."
       },
       "certo": true
      },
      {
       "texto": {
-       "pt": "O detector funciona igualmente bem nas duas regiões.",
-       "en": "The detector works equally well in both regions."
+       "pt": "Os rótulos vêm de análise de laboratório.",
+       "en": "The labels come from lab analysis."
       },
       "certo": false,
       "fb": {
-       "pt": "92% contra 61% não é igual.",
-       "en": "92% vs 61% isn't equal."
+       "pt": "Isso é um ponto forte: rótulos confiáveis.",
+       "en": "That is a strength: reliable labels."
       }
      },
      {
       "texto": {
-       "pt": "O Sul tem menos anomalias, então o recall baixo não importa.",
-       "en": "The South has fewer anomalies, so the low recall doesn't matter."
+       "pt": "Mil registros é sempre pouco para qualquer modelo.",
+       "en": "A thousand records is always too few for any model."
       },
       "certo": false,
       "fb": {
-       "pt": "Cada anomalia perdida no Sul é um risco real para quem vive e pesca lá.",
-       "en": "Every missed anomaly in the South is a real risk for those who live and fish there."
+       "pt": "O problema não é o total, é a distribuição: o Sul tem só 100.",
+       "en": "The problem is not the total, it is the distribution: the South has only 100."
       }
      }
     ],
     "fb": {
-     "pt": "Certo. Um modelo pode ser bom \"em média\" e falhar justamente com um grupo, geralmente o que tem menos dados.",
-     "en": "Correct. A model can be good \"on average\" and fail precisely for one group, usually the one with less data."
+     "pt": "Certo. Cobertura, atualidade e privacidade: três checagens que vêm antes de treinar qualquer coisa.",
+     "en": "Right. Coverage, timeliness and privacy: three checks that come before training anything."
     }
    },
    "pistas": [
     {
-     "pt": "Compare as duas barras. E de onde vieram os dados de treino?",
-     "en": "Compare the two bars. And where did the training data come from?"
+     "pt": "Os dados representam todas as regiões, o período atual e só o necessário?",
+     "en": "Do the data represent every region, the current period and only what is needed?"
     },
     {
-     "pt": "Recall de 61% quer dizer que 39% das anomalias do Sul passam batido.",
-     "en": "61% recall means 39% of the South's anomalies go unnoticed."
+     "pt": "Compare Norte e Sul; veja o período; pergunte se o nome de alguém ajuda a achar anomalias na água.",
+     "en": "Compare North and South; look at the period; ask whether someone's name helps find anomalies in the water."
     },
     {
-     "pt": "Verdadeiras: perde ~4 em 10 no Sul; menos dados no Sul; a média esconde a diferença.",
-     "en": "True: misses ~4 in 10 in the South; less data in the South; the average hides the gap."
+     "pt": "Problemas: Sul sub-representado, dados de antes dos sensores novos, nomes de pessoas sem necessidade.",
+     "en": "Problems: South under-represented, data from before the new sensors, people's names with no need."
     }
    ]
   },
   {
-   "id": "drift",
+   "id": "experimento",
    "titulo": {
-    "pt": "Monitorar ao longo do tempo",
-    "en": "Monitor over time"
+    "pt": "Entrega 3 · Experimento",
+    "en": "Deliverable 3 · Experiment"
    },
    "instrucao": {
-    "pt": "Erro do detector mês a mês num piloto. No mês 8, os sensores das boias foram trocados por um modelo novo.",
-    "en": "The detector's error month by month in a pilot. In month 8, the buoys' sensors were replaced with a new model."
+    "pt": "A equipe separou os dados em três partes: treino, validação e um teste reservado, guardado sem olhar até o fim. Com a validação, escolheram o limiar entre seis opções.",
+    "en": "The team split the data into three parts: training, validation and a held-out test, kept unseen until the end. Using validation, they chose the threshold among six options."
    },
    "visual": {
-    "tipo": "linha",
-    "rotulos": [
-     "1",
-     "2",
-     "3",
-     "4",
-     "5",
-     "6",
-     "7",
-     "8",
-     "9",
-     "10",
-     "11",
-     "12"
-    ],
-    "rotuloX": {
-     "pt": "Mês",
-     "en": "Month"
-    },
-    "rotuloY": {
-     "pt": "Taxa de erro (%)",
-     "en": "Error rate (%)"
-    },
-    "series": [
+    "tipo": "tabela",
+    "colunas": [
      {
-      "nome": {
-       "pt": "Erro",
-       "en": "Error"
-      },
-      "valores": [
-       12,
-       11,
-       12,
-       13,
-       12,
-       11,
-       12,
-       19,
-       24,
-       27,
-       29,
-       31
-      ]
+      "pt": "Conjunto",
+      "en": "Set"
+     },
+     {
+      "pt": "Usado para",
+      "en": "Used for"
+     },
+     {
+      "pt": "Recall",
+      "en": "Recall"
      }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Treino (70%)",
+       "en": "Training (70%)"
+      },
+      {
+       "pt": "ajustar o modelo",
+       "en": "fit the model"
+      },
+      "97%"
+     ],
+     [
+      {
+       "pt": "Validação (15%)",
+       "en": "Validation (15%)"
+      },
+      {
+       "pt": "escolher o limiar entre 6",
+       "en": "choose the threshold among 6"
+      },
+      "93%"
+     ],
+     [
+      {
+       "pt": "Teste reservado (15%)",
+       "en": "Held-out test (15%)"
+      },
+      {
+       "pt": "aberto uma única vez, no fim",
+       "en": "opened only once, at the end"
+      },
+      "88%"
+     ]
     ],
     "legenda": {
      "pt": "Dados simulados",
@@ -224,41 +322,41 @@
    "atividade": {
     "modo": "escolha",
     "pergunta": {
-     "pt": "Qual é a resposta adequada?",
-     "en": "What's the appropriate response?"
+     "pt": "Qual número deve entrar no relatório como desempenho esperado?",
+     "en": "Which number should go in the report as expected performance?"
     },
     "opcoes": [
      {
       "texto": {
-       "pt": "É drift: os dados mudaram com os sensores novos. Alertar, pôr as decisões em revisão humana e retreinar com dados dos sensores novos.",
-       "en": "It's drift: the data changed with the new sensors. Raise an alert, put decisions under human review and retrain with data from the new sensors."
+       "pt": "88%, do teste reservado: é o único conjunto que não influenciou nenhuma escolha.",
+       "en": "88%, from the held-out test: it is the only set that influenced no choice."
       },
       "ok": true,
       "fb": {
-       "pt": "Isso. Um modelo bom no lançamento pode piorar quando o mundo muda; por isso se monitora.",
-       "en": "Right. A model that was good at launch can degrade when the world changes; that's why we monitor."
+       "pt": "Isso. Treino e validação ajudaram a escolher o modelo e o limiar, então são otimistas. O teste reservado imita dados novos.",
+       "en": "Right. Training and validation helped choose the model and threshold, so they are optimistic. The held-out test imitates new data."
       }
      },
      {
       "texto": {
-       "pt": "Continuar igual: o modelo foi validado no começo.",
-       "en": "Carry on: the model was validated at the start."
+       "pt": "97%, do treino: é onde o modelo tem mais dados.",
+       "en": "97%, from training: that is where the model has the most data."
       },
       "ok": false,
       "fb": {
-       "pt": "Foi validado com os sensores antigos. Desde o mês 8, o erro quase triplicou.",
-       "en": "It was validated with the old sensors. Since month 8, the error has nearly tripled."
+       "pt": "O modelo já viu esses dados; é como corrigir a prova com o gabarito na mão.",
+       "en": "The model has already seen this data; it is like grading the test with the answer key in hand."
       }
      },
      {
       "texto": {
-       "pt": "Desligar todos os sensores novos.",
-       "en": "Switch off all the new sensors."
+       "pt": "93%, da validação: foi usada para escolher o melhor limiar.",
+       "en": "93%, from validation: it was used to pick the best threshold."
       },
       "ok": false,
       "fb": {
-       "pt": "Os sensores novos podem até ser melhores; o modelo é que não conhece seus dados.",
-       "en": "The new sensors may even be better; it's the model that doesn't know their data."
+       "pt": "Justamente por ter sido usada para escolher, ela favorece o limiar escolhido.",
+       "en": "Precisely because it was used to choose, it favours the chosen threshold."
       },
       "parcial": true
      }
@@ -266,28 +364,243 @@
    },
    "pistas": [
     {
-     "pt": "O que acontece com o erro antes e depois do mês 8?",
-     "en": "What happens to the error before and after month 8?"
+     "pt": "Quais conjuntos influenciaram alguma decisão da equipe?",
+     "en": "Which sets influenced any team decision?"
     },
     {
-     "pt": "Antes: estável em ~12%. Depois: subindo até 31%. O que mudou nos dados?",
-     "en": "Before: steady at ~12%. After: rising to 31%. What changed in the data?"
+     "pt": "Treino ajustou o modelo e validação escolheu o limiar. Só um conjunto ficou de fora de tudo.",
+     "en": "Training fitted the model and validation chose the threshold. Only one set stayed out of everything."
     },
     {
-     "pt": "Drift pelos sensores novos: alertar, revisão humana, retreinar.",
-     "en": "Drift from the new sensors: alert, human review, retrain."
+     "pt": "88%, o do teste reservado.",
+     "en": "88%, the held-out test."
+    }
+   ]
+  },
+  {
+   "id": "grupos",
+   "titulo": {
+    "pt": "Entrega 4 · Avaliação",
+    "en": "Deliverable 4 · Evaluation"
+   },
+   "instrucao": {
+    "pt": "Os 88% são a média geral. Agora avalie por região e ao longo do tempo.",
+    "en": "The 88% is the overall average. Now evaluate by region and over time."
+   },
+   "partes": [
+    {
+     "visual": {
+      "tipo": "barras",
+      "categorias": [
+       {
+        "pt": "Norte",
+        "en": "North"
+       },
+       {
+        "pt": "Sul",
+        "en": "South"
+       }
+      ],
+      "rotuloY": {
+       "pt": "Recall (%)",
+       "en": "Recall (%)"
+      },
+      "max": 100,
+      "series": [
+       {
+        "nome": {
+         "pt": "Recall",
+         "en": "Recall"
+        },
+        "valores": [
+         92,
+         61
+        ]
+       }
+      ],
+      "legenda": {
+       "pt": "Dados simulados · Norte: 900 registros de treino; Sul: 100",
+       "en": "Simulated data · North: 900 training records; South: 100"
+      }
+     },
+     "atividade": {
+      "modo": "selecionar",
+      "pergunta": {
+       "pt": "Quais afirmações os dados sustentam?",
+       "en": "Which statements does the data support?"
+      },
+      "itens": [
+       {
+        "texto": {
+         "pt": "No Sul, o detector perde cerca de 4 em cada 10 anomalias reais.",
+         "en": "In the South, the detector misses about 4 in 10 real anomalies."
+        },
+        "certo": true
+       },
+       {
+        "texto": {
+         "pt": "O Sul tinha muito menos dados de treino, o que pode explicar a diferença.",
+         "en": "The South had far fewer training records, which may explain the gap."
+        },
+        "certo": true
+       },
+       {
+        "texto": {
+         "pt": "A média geral de 88% esconde a diferença entre as regiões.",
+         "en": "The 88% overall average hides the gap between regions."
+        },
+        "certo": true
+       },
+       {
+        "texto": {
+         "pt": "O detector funciona igualmente bem nas duas regiões.",
+         "en": "The detector works equally well in both regions."
+        },
+        "certo": false,
+        "fb": {
+         "pt": "92% contra 61% não é igual.",
+         "en": "92% vs 61% isn't equal."
+        }
+       },
+       {
+        "texto": {
+         "pt": "O Sul tem menos anomalias, então o recall baixo não importa.",
+         "en": "The South has fewer anomalies, so the low recall doesn't matter."
+        },
+        "certo": false,
+        "fb": {
+         "pt": "Cada anomalia perdida no Sul é um risco real para quem vive e pesca lá.",
+         "en": "Every missed anomaly in the South is a real risk for those who live and fish there."
+        }
+       }
+      ],
+      "fb": {
+       "pt": "Certo. Um modelo pode ser bom \"em média\" e falhar justamente com um grupo, geralmente o que tem menos dados.",
+       "en": "Correct. A model can be good \"on average\" and fail precisely for one group, usually the one with less data."
+      }
+     }
+    },
+    {
+     "visual": {
+      "tipo": "linha",
+      "rotulos": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12"
+      ],
+      "rotuloX": {
+       "pt": "Mês",
+       "en": "Month"
+      },
+      "rotuloY": {
+       "pt": "Taxa de erro (%)",
+       "en": "Error rate (%)"
+      },
+      "series": [
+       {
+        "nome": {
+         "pt": "Erro",
+         "en": "Error"
+        },
+        "valores": [
+         12,
+         11,
+         12,
+         13,
+         12,
+         11,
+         12,
+         19,
+         24,
+         27,
+         29,
+         31
+        ]
+       }
+      ],
+      "legenda": {
+       "pt": "Dados simulados · Erro do detector mês a mês num piloto. No mês 8, os sensores das boias foram trocados por um modelo novo.",
+       "en": "Simulated data · The detector's error month by month in a pilot. In month 8, the buoys' sensors were replaced with a new model."
+      }
+     },
+     "atividade": {
+      "modo": "escolha",
+      "pergunta": {
+       "pt": "Qual é a resposta adequada?",
+       "en": "What's the appropriate response?"
+      },
+      "opcoes": [
+       {
+        "texto": {
+         "pt": "É drift: os dados mudaram com os sensores novos. Alertar, pôr as decisões em revisão humana e retreinar com dados dos sensores novos.",
+         "en": "It's drift: the data changed with the new sensors. Raise an alert, put decisions under human review and retrain with data from the new sensors."
+        },
+        "ok": true,
+        "fb": {
+         "pt": "Isso. Um modelo bom no lançamento pode piorar quando o mundo muda; por isso se monitora.",
+         "en": "Right. A model that was good at launch can degrade when the world changes; that's why we monitor."
+        }
+       },
+       {
+        "texto": {
+         "pt": "Continuar igual: o modelo foi validado no começo.",
+         "en": "Carry on: the model was validated at the start."
+        },
+        "ok": false,
+        "fb": {
+         "pt": "Foi validado com os sensores antigos. Desde o mês 8, o erro quase triplicou.",
+         "en": "It was validated with the old sensors. Since month 8, the error has nearly tripled."
+        }
+       },
+       {
+        "texto": {
+         "pt": "Desligar todos os sensores novos.",
+         "en": "Switch off all the new sensors."
+        },
+        "ok": false,
+        "fb": {
+         "pt": "Os sensores novos podem até ser melhores; o modelo é que não conhece seus dados.",
+         "en": "The new sensors may even be better; it's the model that doesn't know their data."
+        },
+        "parcial": true
+       }
+      ]
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Compare as duas regiões. Depois, compare o erro antes e depois do mês 8.",
+     "en": "Compare the two regions. Then compare the error before and after month 8."
+    },
+    {
+     "pt": "Recall de 61% no Sul quer dizer que 39% das anomalias passam batido. Do mês 8 em diante, o erro quase triplica.",
+     "en": "61% recall in the South means 39% of anomalies go unnoticed. From month 8 on, the error nearly triples."
+    },
+    {
+     "pt": "Por região: perde ~4 em 10 no Sul, que tem menos dados, e a média esconde isso. No tempo: drift pelos sensores novos; alertar, revisão humana, retreinar.",
+     "en": "By region: misses ~4 in 10 in the South, which has less data, and the average hides it. Over time: drift from the new sensors; alert, human review, retrain."
     }
    ]
   },
   {
    "id": "governanca",
    "titulo": {
-    "pt": "Antes de implantar",
-    "en": "Before deploying"
+    "pt": "Entrega 5 · Recomendação",
+    "en": "Deliverable 5 · Recommendation"
    },
    "instrucao": {
-    "pt": "Ponha as etapas de governança na ordem.",
-    "en": "Put the governance steps in order."
+    "pt": "A recomendação inclui o caminho para implantar com responsabilidade. Ponha as etapas na ordem.",
+    "en": "The recommendation includes the path to deploy responsibly. Put the steps in order."
    },
    "atividade": {
     "modo": "ordenar",

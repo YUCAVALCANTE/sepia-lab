@@ -173,7 +173,8 @@
     "en": "Find the cause and validate the fix on new cases."
    },
    "missoes": [
-    "protocolo"
+    "protocolo",
+    "protocolo-mergulho"
    ]
   },
   {
@@ -301,7 +302,8 @@
     "en": "Defend a conclusion with limits and evidence."
    },
    "missoes": [
-    "filtro"
+    "filtro",
+    "mare-evidencias"
    ]
   },
   {
@@ -440,12 +442,14 @@
   "escaneamento",
   "inventario",
   "protocolo",
+  "protocolo-mergulho",
   "coleta",
   "registros",
   "media-mediana",
   "lumen-causa",
   "sonar-acaso",
   "filtro",
+  "mare-evidencias",
   "regra-ou-modelo",
   "turbidez",
   "grupos-de-sons",

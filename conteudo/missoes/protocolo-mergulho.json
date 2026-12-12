@@ -1,0 +1,606 @@
+{
+ "id": "protocolo-mergulho",
+ "mundo": 6,
+ "tipo": "investigacao",
+ "integradora": true,
+ "titulo": {
+  "pt": "O protocolo de mergulho",
+  "en": "The dive protocol"
+ },
+ "resumo": {
+  "pt": "Junte tudo do Ato I: ordene os passos de um mergulho, escreva a condição de subida e conserte a repetição que pula a parada de segurança.",
+  "en": "Bring Act I together: order the steps of a dive, write the ascent condition and fix the loop that skips the safety stop."
+ },
+ "duracao": 10,
+ "conceitos": [
+  "algoritmo",
+  "condicao",
+  "repeticao",
+  "caso-limite"
+ ],
+ "simulado": true,
+ "abertura": [
+  {
+   "quem": "ada",
+   "texto": {
+    "pt": "A Echo vai acompanhar a primeira mergulhadora desde que o Nereida acordou. O protocolo tem que estar certo em todos os casos, não só no caso comum.",
+    "en": "Echo will escort the first diver since Nereida woke up. The protocol has to be right in every case, not just the usual one."
+   }
+  },
+  {
+   "quem": "echo",
+   "texto": {
+    "pt": "Tenho os passos, a regra de subida e o laço da volta. Mas escrevi tudo com pressa...",
+    "en": "I have the steps, the ascent rule and the loop for the way back. But I wrote it all in a hurry..."
+   }
+  },
+  {
+   "quem": "sepia",
+   "texto": {
+    "pt": "Sequência, condição e repetição, juntas e com casos novos. É assim que se sabe se o Ato I ficou.",
+    "en": "Sequence, condition and repetition, together and with new cases. That is how we know Act I stuck."
+   }
+  }
+ ],
+ "pergunta": {
+  "pt": "O protocolo de mergulho faz a coisa certa em todos os casos, inclusive nos limites?",
+  "en": "Does the dive protocol do the right thing in every case, including at the limits?"
+ },
+ "etapas": [
+  {
+   "id": "sequencia",
+   "titulo": {
+    "pt": "Os passos na ordem",
+    "en": "The steps in order"
+   },
+   "instrucao": {
+    "pt": "A Echo misturou os passos do mergulho. Coloque-os na ordem segura.",
+    "en": "Echo mixed up the dive steps. Put them in a safe order."
+   },
+   "atividade": {
+    "modo": "ordenar",
+    "pergunta": {
+     "pt": "Do primeiro ao último passo",
+     "en": "From first to last step"
+    },
+    "itens": [
+     {
+      "id": "a",
+      "texto": {
+       "pt": "Conferir o equipamento e o oxigênio",
+       "en": "Check the equipment and oxygen"
+      }
+     },
+     {
+      "id": "b",
+      "texto": {
+       "pt": "Descer até 20 m",
+       "en": "Descend to 20 m"
+      }
+     },
+     {
+      "id": "c",
+      "texto": {
+       "pt": "Coletar a amostra",
+       "en": "Collect the sample"
+      }
+     },
+     {
+      "id": "d",
+      "texto": {
+       "pt": "Subir até 5 m",
+       "en": "Ascend to 5 m"
+      }
+     },
+     {
+      "id": "e",
+      "texto": {
+       "pt": "Fazer a parada de segurança de 3 minutos",
+       "en": "Make the 3-minute safety stop"
+      }
+     },
+     {
+      "id": "f",
+      "texto": {
+       "pt": "Subir até a superfície",
+       "en": "Ascend to the surface"
+      }
+     }
+    ],
+    "embaralhado": [
+     "c",
+     "a",
+     "f",
+     "b",
+     "e",
+     "d"
+    ],
+    "fb": {
+     "pt": "Certo. Conferir antes de descer, coletar no fundo e só voltar à superfície depois da parada a 5 m: a ordem é parte da segurança.",
+     "en": "Right. Check before descending, collect at the bottom and only surface after the stop at 5 m: the order is part of the safety."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "O que precisa acontecer antes de entrar na água? E o que nunca pode vir antes da parada de segurança?",
+     "en": "What must happen before getting in the water? And what can never come before the safety stop?"
+    },
+    {
+     "pt": "Começa com a conferência e termina na superfície. A parada acontece a 5 m, então \"subir até 5 m\" vem logo antes dela.",
+     "en": "It starts with the check and ends at the surface. The stop happens at 5 m, so \"ascend to 5 m\" comes just before it."
+    },
+    {
+     "pt": "Conferir, descer até 20 m, coletar, subir até 5 m, parada de 3 minutos, subir até a superfície.",
+     "en": "Check, descend to 20 m, collect, ascend to 5 m, 3-minute stop, ascend to the surface."
+    }
+   ]
+  },
+  {
+   "id": "condicao",
+   "titulo": {
+    "pt": "Quando subir?",
+    "en": "When to ascend?"
+   },
+   "instrucao": {
+    "pt": "A regra da Echo diz quando a mergulhadora deve começar a subir. Aplique-a a cada caso, com atenção aos limites.",
+    "en": "Echo's rule says when the diver must start ascending. Apply it to each case, paying attention to the limits."
+   },
+   "visual": {
+    "tipo": "codigo",
+    "linhas": [
+     "se oxigenio < 30 OU minutos > 40:",
+     "    subir",
+     "senão:",
+     "    continuar"
+    ],
+    "legenda": {
+     "pt": "Regra de subida (oxigênio em %, tempo em minutos)",
+     "en": "Ascent rule (oxygen in %, time in minutes)"
+    }
+   },
+   "atividade": {
+    "modo": "valores",
+    "campos": [
+     {
+      "rotulo": {
+       "pt": "Oxigênio 45 %, 20 minutos",
+       "en": "Oxygen 45%, 20 minutes"
+      },
+      "opcoes": [
+       {
+        "pt": "subir",
+        "en": "ascend"
+       },
+       {
+        "pt": "continuar",
+        "en": "continue"
+       }
+      ],
+      "resposta": 1
+     },
+     {
+      "rotulo": {
+       "pt": "Oxigênio 28 %, 10 minutos",
+       "en": "Oxygen 28%, 10 minutes"
+      },
+      "opcoes": [
+       {
+        "pt": "subir",
+        "en": "ascend"
+       },
+       {
+        "pt": "continuar",
+        "en": "continue"
+       }
+      ],
+      "resposta": 0
+     },
+     {
+      "rotulo": {
+       "pt": "Oxigênio 30 %, 40 minutos",
+       "en": "Oxygen 30%, 40 minutes"
+      },
+      "opcoes": [
+       {
+        "pt": "subir",
+        "en": "ascend"
+       },
+       {
+        "pt": "continuar",
+        "en": "continue"
+       }
+      ],
+      "resposta": 1,
+      "fb": {
+       "pt": "30 não é menor que 30, e 40 não é maior que 40: os dois limites ficam de fora.",
+       "en": "30 is not less than 30, and 40 is not greater than 40: both limits stay out."
+      }
+     },
+     {
+      "rotulo": {
+       "pt": "Oxigênio 60 %, 41 minutos",
+       "en": "Oxygen 60%, 41 minutes"
+      },
+      "opcoes": [
+       {
+        "pt": "subir",
+        "en": "ascend"
+       },
+       {
+        "pt": "continuar",
+        "en": "continue"
+       }
+      ],
+      "resposta": 0,
+      "fb": {
+       "pt": "Com OU, basta uma condição: 41 minutos já passa de 40.",
+       "en": "With OR, one condition is enough: 41 minutes is already over 40."
+      }
+     }
+    ],
+    "fb": {
+     "pt": "Certo. O caso 30 % e 40 minutos é o mais traiçoeiro: está exatamente nos limites e, por esta regra, ainda continua.",
+     "en": "Right. The 30% and 40-minute case is the trickiest: it sits exactly on the limits and, under this rule, still continues."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Leia cada condição separada. Com OU, basta uma ser verdadeira para subir.",
+     "en": "Read each condition separately. With OR, one true condition is enough to ascend."
+    },
+    {
+     "pt": "\"Menor que 30\" não inclui o 30. \"Maior que 40\" não inclui o 40.",
+     "en": "\"Less than 30\" does not include 30. \"Greater than 40\" does not include 40."
+    },
+    {
+     "pt": "Continuar, subir, continuar, subir.",
+     "en": "Continue, ascend, continue, ascend."
+    }
+   ]
+  },
+  {
+   "id": "repeticao",
+   "titulo": {
+    "pt": "A volta que pula a parada",
+    "en": "The way up that skips the stop"
+   },
+   "instrucao": {
+    "pt": "No teste, a mergulhadora virtual chegou à superfície sem fazer a parada de segurança. Acompanhe o laço da subida.",
+    "en": "In the test, the virtual diver reached the surface without the safety stop. Trace the ascent loop."
+   },
+   "partes": [
+    {
+     "visual": {
+      "tipo": "codigo",
+      "linhas": [
+       "profundidade ← 20",
+       "enquanto profundidade > 0:",
+       "    profundidade ← profundidade − 4",
+       "    se profundidade = 5:",
+       "        parar 3 minutos"
+      ],
+      "legenda": {
+       "pt": "Laço de subida da Echo",
+       "en": "Echo's ascent loop"
+      }
+     },
+     "atividade": {
+      "modo": "escolha",
+      "previsao": true,
+      "pergunta": {
+       "pt": "Antes de rodar: em que profundidades a mergulhadora passa?",
+       "en": "Before running: which depths does the diver pass through?"
+      },
+      "opcoes": [
+       {
+        "texto": {
+         "pt": "20, 16, 12, 8, 4, 0",
+         "en": "20, 16, 12, 8, 4, 0"
+        }
+       },
+       {
+        "texto": {
+         "pt": "20, 15, 10, 5, 0",
+         "en": "20, 15, 10, 5, 0"
+        }
+       },
+       {
+        "texto": {
+         "pt": "Fica parada a 5 m para sempre",
+         "en": "Stays at 5 m forever"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "visual": {
+      "tipo": "tabela",
+      "colunas": [
+       {
+        "pt": "Volta",
+        "en": "Round"
+       },
+       {
+        "pt": "profundidade",
+        "en": "depth"
+       },
+       {
+        "pt": "profundidade = 5?",
+        "en": "depth = 5?"
+       }
+      ],
+      "linhas": [
+       [
+        "1",
+        "16",
+        {
+         "pt": "não",
+         "en": "no"
+        }
+       ],
+       [
+        "2",
+        "12",
+        {
+         "pt": "não",
+         "en": "no"
+        }
+       ],
+       [
+        "3",
+        "8",
+        {
+         "pt": "não",
+         "en": "no"
+        }
+       ],
+       [
+        "4",
+        "4",
+        {
+         "pt": "não",
+         "en": "no"
+        }
+       ],
+       [
+        "5",
+        "0",
+        {
+         "pt": "não",
+         "en": "no"
+        }
+       ]
+      ],
+      "legenda": {
+       "pt": "Execução passo a passo",
+       "en": "Step-by-step run"
+      }
+     },
+     "atividade": {
+      "modo": "escolha",
+      "pergunta": {
+       "pt": "Qual correção garante a parada em qualquer passo de subida?",
+       "en": "Which fix guarantees the stop for any ascent step?"
+      },
+      "opcoes": [
+       {
+        "texto": {
+         "pt": "Trocar a condição por \"se profundidade ≤ 5 e ainda não parou\" e marcar que parou.",
+         "en": "Change the condition to \"if depth ≤ 5 and has not stopped yet\" and record that it stopped."
+        },
+        "ok": true,
+        "fb": {
+         "pt": "Isso. A igualdade exata só funciona se o passo acertar o 5 em cheio; \"≤ 5\" com um marcador funciona para passos de 4, 3 ou 7.",
+         "en": "Right. Exact equality only works if the step hits 5 exactly; \"≤ 5\" with a flag works for steps of 4, 3 or 7."
+        }
+       },
+       {
+        "texto": {
+         "pt": "Trocar o passo para 5 metros.",
+         "en": "Change the step to 5 metres."
+        },
+        "ok": false,
+        "fb": {
+         "pt": "Resolve este caso, mas basta alguém mudar a profundidade inicial para 22 m e a parada some de novo.",
+         "en": "It fixes this case, but if someone changes the starting depth to 22 m the stop disappears again."
+        },
+        "parcial": true
+       },
+       {
+        "texto": {
+         "pt": "Trocar \"profundidade > 0\" por \"profundidade > 5\".",
+         "en": "Change \"depth > 0\" to \"depth > 5\"."
+        },
+        "ok": false,
+        "fb": {
+         "pt": "Aí o laço termina antes de chegar a 5 m e a mergulhadora nem completa a subida.",
+         "en": "Then the loop ends before reaching 5 m and the diver never finishes the ascent."
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Escreva a profundidade a cada volta. Ela passa exatamente pelo 5?",
+     "en": "Write the depth on each round. Does it pass exactly through 5?"
+    },
+    {
+     "pt": "20 − 4 − 4... nunca dá 5. A condição precisa funcionar mesmo quando o passo não acerta o número em cheio.",
+     "en": "20 − 4 − 4... never makes 5. The condition must work even when the step doesn't hit the number exactly."
+    },
+    {
+     "pt": "Usar \"≤ 5\" com um marcador de que já parou, para parar uma vez só.",
+     "en": "Use \"≤ 5\" with a flag that it already stopped, so it stops only once."
+    }
+   ]
+  }
+ ],
+ "transferencia": {
+  "id": "transferencia",
+  "titulo": {
+   "pt": "Os casos que provam",
+   "en": "The cases that prove it"
+  },
+  "fala": {
+   "quem": "ada",
+   "texto": {
+    "pt": "A sonda de superfície ganhou uma regra parecida. Quais testes você rodaria antes de soltá-la no mar?",
+    "en": "The surface probe got a similar rule. Which tests would you run before releasing it at sea?"
+   }
+  },
+  "instrucao": {
+   "pt": "Regra da sonda: \"voltar se bateria < 20 OU distância > 500\". Escolha os casos de teste que mais provam a regra.",
+   "en": "Probe rule: \"return if battery < 20 OR distance > 500\". Pick the test cases that best prove the rule."
+  },
+  "visual": {
+   "tipo": "codigo",
+   "linhas": [
+    "se bateria < 20 OU distancia > 500:",
+    "    voltar"
+   ],
+   "legenda": {
+    "pt": "Regra da sonda de superfície",
+    "en": "Surface probe rule"
+   }
+  },
+  "atividade": {
+   "modo": "selecionar",
+   "pergunta": {
+    "pt": "Marque os casos que testam os limites da regra",
+    "en": "Mark the cases that test the rule's limits"
+   },
+   "itens": [
+    {
+     "texto": {
+      "pt": "bateria 20, distância 100 (não volta)",
+      "en": "battery 20, distance 100 (does not return)"
+     },
+     "certo": true
+    },
+    {
+     "texto": {
+      "pt": "bateria 19, distância 100 (volta)",
+      "en": "battery 19, distance 100 (returns)"
+     },
+     "certo": true
+    },
+    {
+     "texto": {
+      "pt": "bateria 80, distância 500 (não volta)",
+      "en": "battery 80, distance 500 (does not return)"
+     },
+     "certo": true
+    },
+    {
+     "texto": {
+      "pt": "bateria 80, distância 501 (volta)",
+      "en": "battery 80, distance 501 (returns)"
+     },
+     "certo": true
+    },
+    {
+     "texto": {
+      "pt": "bateria 70, distância 200 (não volta)",
+      "en": "battery 70, distance 200 (does not return)"
+     },
+     "certo": false,
+     "fb": {
+      "pt": "É um caso válido, mas fica longe dos limites: um erro de < trocado por ≤ passaria despercebido.",
+      "en": "It is a valid case, but far from the limits: a < swapped for ≤ would slip through."
+     }
+    },
+    {
+     "texto": {
+      "pt": "bateria 75, distância 250 (não volta)",
+      "en": "battery 75, distance 250 (does not return)"
+     },
+     "certo": false,
+     "fb": {
+      "pt": "Outro caso do meio: não testa nenhum limite.",
+      "en": "Another middle case: it tests no limit."
+     }
+    }
+   ],
+   "fb": {
+    "pt": "Certo. Um caso de cada lado de cada limite: é o mínimo para saber que a regra está certa onde costuma quebrar.",
+    "en": "Right. One case on each side of each limit: the minimum to know the rule is right where it usually breaks."
+   }
+  },
+  "pistas": [
+   {
+    "pt": "Onde as regras costumam quebrar?",
+    "en": "Where do rules usually break?"
+   },
+   {
+    "pt": "Os limites são 20 e 500. Teste um valor exatamente no limite e outro logo do lado.",
+    "en": "The limits are 20 and 500. Test one value exactly on the limit and one right beside it."
+   },
+   {
+    "pt": "Bateria 20 e 19; distância 500 e 501.",
+    "en": "Battery 20 and 19; distance 500 and 501."
+   }
+  ]
+ },
+ "caderno": {
+  "pergunta": {
+   "pt": "O que esta missão juntou?",
+   "en": "What did this mission bring together?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "A ordem dos passos, uma condição com limites exatos e uma repetição que precisa funcionar em qualquer caso, provada com testes nos limites.",
+     "en": "The order of steps, a condition with exact limits and a loop that must work in any case, proven with tests at the limits."
+    },
+    "ok": true,
+    "fb": {
+     "pt": "Isso é o Ato I inteiro num protocolo só.",
+     "en": "That is the whole of Act I in one protocol."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Que basta o protocolo funcionar no caso comum.",
+     "en": "That it is enough for the protocol to work in the usual case."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "O caso comum passava; quem salvou o mergulho foram os casos-limite.",
+     "en": "The usual case passed; the edge cases are what saved the dive."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Que repetições são perigosas e devem ser evitadas.",
+     "en": "That loops are dangerous and should be avoided."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "A repetição era necessária; o problema era a condição dentro dela.",
+     "en": "The loop was needed; the problem was the condition inside it."
+    }
+   }
+  ],
+  "limites": {
+   "pt": "O protocolo é simplificado: mergulhos reais seguem tabelas de descompressão e treinamento certificado.",
+   "en": "The protocol is simplified: real dives follow decompression tables and certified training."
+  }
+ },
+ "fecho": {
+  "quem": "echo",
+  "texto": {
+   "pt": "Parada de segurança feita, mergulhadora na superfície. Agora eu testo os limites antes de qualquer mergulho.",
+   "en": "Safety stop done, diver at the surface. Now I test the limits before any dive."
+  }
+ },
+ "gancho": {
+  "quem": "marea",
+  "texto": {
+   "pt": "Com a lógica de pé, chegou a hora de medir o oceano. Mas onde coletar para a amostra contar a história certa?",
+   "en": "With the logic standing, it is time to measure the ocean. But where should we sample so the data tells the right story?"
+  }
+ }
+}

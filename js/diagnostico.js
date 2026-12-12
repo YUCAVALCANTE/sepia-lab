@@ -8,7 +8,7 @@ import * as E from './estado.js';
 import { ev } from './metricas.js';
 
 export function telaDiagnostico(main, C, { aoSair }) {
-  const ids = C.ordem.filter(id => C.licoes[id] && C.missoes[id]);
+  const ids = C.ordem.filter(id => C.licoes[id] && C.missoes[id] && !C.missoes[id].integradora);
   const resultado = {}; // id -> true/false
   let i = 0;
   const palco = h('div', { class: 'palco diagnostico-palco' });

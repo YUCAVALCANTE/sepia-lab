@@ -79,5 +79,15 @@ async function pagina(b,estado){const ctx=await b.newContext({acceptDownloads:tr
       ok(logica.every(id=>html.includes(T(missao(id).titulo).replace(/'/g,'&#39;').replace(/"/g,'&quot;'))),'portfólio com as 6 missões');
       ok(!/<script/i.test(html),'portfólio sem scripts');
       erros.push(...e);await ctx.close();}}
+  // 4) missões integradoras no mapa e Operação Nereida concluída antes das 5 entregas
+  {const m={'prologo-echo':feito(2),'sensor-variaveis':feito(2),alarme:feito(2),escaneamento:feito(2),inventario:feito(2),protocolo:feito(2),'operacao-nereida':{...feito(5),etapas:{grupos:{ok:true,pistaMax:0,demo:false},drift:{ok:true,pistaMax:0,demo:false},governanca:{ok:true,pistaMax:0,demo:false}},transf:{ok:true,demo:false},caderno:{ok:true,escolha:0}}};
+    const {ctx,p,erros:e}=await pagina(b,base(m));
+    await p.goto(BASE+'#/mapa');await p.waitForTimeout(300);
+    ok(await p.getByRole('link',{name:/Missão integradora: O protocolo de mergulho/}).count()===1,'mapa mostra a integradora do Ato I');
+    ok(await p.getByRole('link',{name:/Missão integradora: Maré de evidências/}).count()===1,'mapa mostra a integradora do Ato II');
+    ok(await p.locator('.modulo',{hasText:'Operação Nereida'}).getByText('Concluída').count()===1,'Nereida antiga continua concluída');
+    ok(await p.locator('.modulo',{hasText:'Operação Nereida'}).locator('.pips i.on').count()===4,'e mantém o nível 4');
+    ok(await p.getByRole('link',{name:/Continuar:.*O protocolo de mergulho/}).count()===1,'a integradora entra no caminho sugerido');
+    erros.push(...e);await ctx.close();}
   ok(erros.length===0,'sem erros de página '+erros.join(' | '));
   await b.close();if(falhas.length){console.error(falhas.length+' falha(s)');process.exit(1)}console.log('Marcos ok.');})();

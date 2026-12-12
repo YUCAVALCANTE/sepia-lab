@@ -520,8 +520,8 @@
  "gancho": {
   "quem": "sepia",
   "texto": {
-   "pt": "A lógica do observatório está de pé. Agora o oceano quer ser medido: onde coletar para a amostra contar a história certa?",
-   "en": "The observatory’s logic is back. Now the ocean wants to be measured: where should we sample so the data tells the right story?"
+   "pt": "A lógica do observatório está de pé. Falta um teste final: a Echo vai acompanhar a primeira mergulhadora, e o protocolo tem que funcionar em todos os casos.",
+   "en": "The observatory’s logic is back. One final test remains: Echo will escort the first diver, and the protocol has to work in every case."
   }
  }
 }

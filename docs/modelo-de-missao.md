@@ -20,6 +20,10 @@ Depois das falas de abertura, cada missão mostra uma lição curta, guardada em
 
 Em missões longas, o jogo sugere uma pausa antes da transferência (e antes da última etapa, se a visita já passou de 12 minutos), lembrando que o progresso está salvo.
 
+## Missões integradoras
+
+Um mundo pode ter mais de uma missão em `missoes` (em `mundos.json`). A primeira é a principal: é ela que conta para selos e certificado. As seguintes aparecem no mapa abaixo do cartão do mundo. Missões com `"integradora": true` juntam o conteúdo de um ato inteiro, ficam fora do diagnóstico e entram no caminho sugerido (`ordemSugerida`). Nas métricas, as etapas delas aparecem como `<mundo>i.<etapa>`.
+
 ## Campos comuns
 
 ```json

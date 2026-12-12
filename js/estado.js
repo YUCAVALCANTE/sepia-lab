@@ -226,7 +226,9 @@ export function nivel(id, def) {
   const m = E.missoes[id];
   if (!m || !def) return 0;
   const etapas = def.etapas.map(e => m.etapas[e.id]).filter(Boolean);
-  if (etapas.length < def.etapas.length) return 0;
+  // missão concluída antes de ganhar etapas novas (ex.: Operação Nereida em 5 entregas) mantém o nível pelo que foi feito
+  if (etapas.length < def.etapas.length && !m.concluida) return 0;
+  if (!etapas.length) return m.concluida ? 2 : 0;
   const usouDemo = etapas.some(e => e.demo);
   if (usouDemo) return 1;
   if (!m.transf || m.transf.demo) return 2;
