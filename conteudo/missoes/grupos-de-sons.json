@@ -706,5 +706,12 @@
    "pt": "Três grupos registrados como hipóteses, com dez exemplos de cada para os biólogos ouvirem. Ótimo ponto de partida.",
    "en": "Three groups logged as hypotheses, with ten examples of each for the biologists to hear. A great starting point."
   }
+ },
+ "gancho": {
+  "quem": "ada",
+  "texto": {
+   "pt": "Chegou um detector de anomalias com 99% de acerto. Bom demais para ser verdade?",
+   "en": "An anomaly detector arrived with 99% accuracy. Too good to be true?"
+  }
  }
 }

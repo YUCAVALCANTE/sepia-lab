@@ -516,5 +516,12 @@
    "pt": "O protocolo agora calcula médias com qualquer número de leituras, e você tem os casos para provar.",
    "en": "The protocol now averages any number of readings, and you have the cases to prove it."
   }
+ },
+ "gancho": {
+  "quem": "sepia",
+  "texto": {
+   "pt": "A lógica do observatório está de pé. Agora o oceano quer ser medido: onde coletar para a amostra contar a história certa?",
+   "en": "The observatory’s logic is back. Now the ocean wants to be measured: where should we sample so the data tells the right story?"
+  }
  }
 }

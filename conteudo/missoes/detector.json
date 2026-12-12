@@ -90,5 +90,6 @@
     ],
     "limites": { "pt": "Os limiares foram escolhidos olhando estes mesmos 100 registros. Para valer, a escolha precisa ser confirmada em dados separados, nunca usados no ajuste. Dados simulados.", "en": "The thresholds were chosen by looking at these same 100 records. To count, the choice must be confirmed on separate data never used for tuning. Simulated data." }
   },
-  "fecho": { "quem": "sepia", "texto": { "pt": "Às vezes a melhor decisão é não colocar um sistema em uso ainda. Avaliar bem é o que permite decidir isso.", "en": "Sometimes the best decision is not to deploy a system yet. Evaluating well is what lets you decide that." } }
+  "fecho": { "quem": "sepia", "texto": { "pt": "Às vezes a melhor decisão é não colocar um sistema em uso ainda. Avaliar bem é o que permite decidir isso.", "en": "Sometimes the best decision is not to deploy a system yet. Evaluating well is what lets you decide that." } },
+  "gancho": { "quem": "lumen", "texto": { "pt": "Vocês já avaliaram meus resultados. Querem ver por dentro como eu aprendo? Prometo não ficar envergonhada.", "en": "You have evaluated my results. Want to see how I learn on the inside? I promise not to get embarrassed." } }
 }

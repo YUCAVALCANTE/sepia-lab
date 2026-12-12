@@ -647,5 +647,12 @@
    "pt": "Agora a média é de dados que existem, e quem abrir o arquivo sabe exatamente o que mudou.",
    "en": "Now the average comes from data that exists, and anyone opening the archive knows exactly what changed."
   }
+ },
+ "gancho": {
+  "quem": "marea",
+  "texto": {
+   "pt": "Os registros estão limpos. A média diz que está tudo bem, e eu não acredito nela.",
+   "en": "The records are clean. The average says everything is fine, and I don’t believe it."
+  }
  }
 }

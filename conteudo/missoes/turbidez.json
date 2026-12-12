@@ -524,5 +524,12 @@
    "pt": "Agora sim: o modelo do porto Norte ganha da referência, e o do Sul volta para a bancada.",
    "en": "Now we're talking: the North harbour model beats the baseline, and the South one goes back to the workbench."
   }
+ },
+ "gancho": {
+  "quem": "echo",
+  "texto": {
+   "pt": "Gravei centenas de sons do fundo do mar e ninguém rotulou nenhum. Será que eles se agrupam sozinhos?",
+   "en": "I recorded hundreds of deep-sea sounds and nobody labelled any. Do they group themselves?"
+  }
  }
 }

@@ -129,5 +129,6 @@
     ],
     "limites": { "pt": "Cinco valores são uma amostra pequena: um único atraso muda muito as medidas. Dados simulados.", "en": "Five values is a small sample: a single delay changes the measures a lot. Simulated data." }
   },
-  "fecho": { "quem": "sepia", "texto": { "pt": "O jogo não recompensa a hipótese mais dramática. Recompensa a conclusão que os dados sustentam.", "en": "The game doesn't reward the most dramatic hypothesis. It rewards the conclusion the data supports." } }
+  "fecho": { "quem": "sepia", "texto": { "pt": "O jogo não recompensa a hipótese mais dramática. Recompensa a conclusão que os dados sustentam.", "en": "The game doesn't reward the most dramatic hypothesis. It rewards the conclusion the data supports." } },
+  "gancho": { "quem": "lumen", "texto": { "pt": "Encontrei um padrão incrível! Eu acho. Talvez. Vocês conferem minha previsão?", "en": "I found an amazing pattern! I think. Maybe. Can you check my prediction?" } }
 }

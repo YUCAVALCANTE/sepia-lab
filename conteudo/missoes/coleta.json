@@ -567,5 +567,12 @@
    "pt": "Plano registrado: 40 amostras por área, com local, hora, profundidade e instrumento. Assim o arquivo vai servir para o ano que vem.",
    "en": "Plan recorded: 40 samples by area, with location, time, depth and instrument. That way the archive will serve next year."
   }
+ },
+ "gancho": {
+  "quem": "ada",
+  "texto": {
+   "pt": "As coletas chegaram… com unidades misturadas, linhas repetidas e buracos. A mesa de dados está esperando você.",
+   "en": "The samples arrived… with mixed units, repeated rows and gaps. The data table is waiting for you."
+  }
  }
 }

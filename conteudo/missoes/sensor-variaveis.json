@@ -440,5 +440,12 @@
    "pt": "Você não adivinhou o 128: você seguiu cada caixinha até ele. É assim que se lê um programa.",
    "en": "You didn't guess the 128: you followed each box to it. That's how you read a program."
   }
+ },
+ "gancho": {
+  "quem": "marea",
+  "texto": {
+   "pt": "As leituras voltaram a bater. Só que o alarme de pressão deveria ter tocado ontem à noite, e ficou mudo.",
+   "en": "The readings match again. But the pressure alarm should have gone off last night, and it stayed silent."
+  }
  }
 }

@@ -62,6 +62,7 @@ node --test testes/logica.test.mjs
 node testes/e2e/investigacoes.cjs
 node testes/e2e/acessibilidade.cjs
 node testes/e2e/conta.cjs
+node testes/e2e/retencao.cjs
 ```
 
 ## Documentação

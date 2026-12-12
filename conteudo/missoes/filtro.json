@@ -417,5 +417,12 @@
    "pt": "Gostei: em vez de \"funciona\" ou \"não funciona\", agora sabemos quanto, com que certeza e onde.",
    "en": "I like it: instead of \"it works\" or \"it doesn't\", we now know how much, how sure, and where."
   }
+ },
+ "gancho": {
+  "quem": "lumen",
+  "texto": {
+   "pt": "Vocês querem me usar para tudo? Às vezes uma regra simples resolve. Vamos descobrir quando eu sou mesmo necessária.",
+   "en": "You want to use me for everything? Sometimes a simple rule does the job. Let’s find out when I’m really needed."
+  }
  }
 }

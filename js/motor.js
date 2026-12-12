@@ -5,9 +5,29 @@ import { t, tx } from './i18n.js';
 import { h, ic, fala, retorno, escolha, anunciar, som, limpar, humorLumen, calmo } from './ui.js';
 import * as E from './estado.js';
 import { TIPOS } from './missoes/index.js';
+import { seloSVG } from './conquistas.js';
 
-export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair, apenasTransferencia = false }) {
+// Lembrete na agenda: evento às 19h do dia escolhido, com link para continuar.
+function baixarLembrete(dias, proxima) {
+  const d = new Date(); d.setDate(d.getDate() + dias); d.setHours(19, 0, 0, 0);
+  const p = n => String(n).padStart(2, '0');
+  const f = x => `${x.getFullYear()}${p(x.getMonth() + 1)}${p(x.getDate())}T${p(x.getHours())}${p(x.getMinutes())}00`;
+  const fim = new Date(d.getTime() + 20 * 60000);
+  const url = location.origin + location.pathname + (proxima ? `#/missao/${proxima.id}` : '#/mapa');
+  const titulo = proxima ? t('lembreteTitulo', { m: tx(proxima.titulo) }) : t('lembreteTituloGeral');
+  const esc = s => String(s).replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Code Fauna//Sepia.lab//PT', 'BEGIN:VEVENT',
+    `UID:sepia-lab-${Date.now()}@yucavalcante.com`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(d)}`, `DTEND:${f(fim)}`,
+    `SUMMARY:${esc(titulo)}`, `DESCRIPTION:${esc(t('lembreteDesc') + ' ' + url)}`, `URL:${url}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(titulo)}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = h('a', { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: 'sepia-lab-lembrete.ics' });
+  document.body.append(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair, apenasTransferencia = false, conquistas: opcoesConquistas }) {
   const tipo = TIPOS[def.tipo];
+  const conquistasAntes = new Set((opcoesConquistas?.() || []).map(c => c.id));
   const passos = [];
   if (!apenasTransferencia) {
     passos.push({ fase: 'abertura' });
@@ -22,6 +42,10 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
   let pistaMax = 0;
   let demo = false;
   let xpVisita = 0;
+  // Retomar de onde parou: quem saiu no meio volta direto para a etapa em que estava.
+  const salvo = E.estado().missoes[def.id];
+  const retomando = !apenasTransferencia && salvo && !salvo.concluida && salvo.passo > 0 && salvo.passo < passos.length - 1;
+  if (retomando) atual = salvo.passo;
 
   // ---------- estrutura da tela ----------
   const progresso = h('ol', { class: 'trilha', 'aria-label': t('etapa', { a: '', b: '' }).trim() });
@@ -151,6 +175,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
 
   function avancar() {
     atual++;
+    if (!apenasTransferencia && passos[atual].fase !== 'resultado') E.salvarPasso(def.id, atual);
     mostrar();
     const alvo = bancada.querySelector('#titulo-etapa');
     alvo?.focus({ preventScroll: true });
@@ -230,6 +255,25 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
       fim);
   }
 
+  // Selos ganhos agora (comparando com antes da missão).
+  function novasConquistas() {
+    const novas = (opcoesConquistas?.() || []).filter(c => !conquistasAntes.has(c.id));
+    if (!novas.length) return null;
+    som('fim');
+    return h('section', { class: 'nota-caderno conquista-nova', role: 'status' },
+      h('h3', {}, t('conquistaNova')),
+      h('ul', { class: 'selos' }, novas.map(c => h('li', { class: 'selo ganho' }, seloSVG(c), h('span', {}, h('b', {}, tx(c.nome)), h('small', {}, tx(c.desc)))))));
+  }
+
+  // "Quando você volta?": a própria pessoa marca na agenda (arquivo .ics), sem e-mail nem notificação.
+  function quandoVolta() {
+    const opcoes = [[1, t('voltaAmanha')], [3, t('volta3')], [7, t('volta7')]];
+    return h('section', { class: 'nota-caderno quando-volta' },
+      h('h3', {}, t('quandoVolta')),
+      h('p', { class: 'small' }, t('quandoVoltaTx')),
+      h('div', { class: 'acoes esq' }, opcoes.map(([d, rot]) => h('button', { class: 'btn alt mini', onclick: () => { baixarLembrete(d, proxima); anunciar(t('lembreteBaixado')); } }, ic('baixar'), rot))));
+  }
+
   function faseResultado() {
     montarPistas(null);
     const n = E.nivel(def.id, def);
@@ -250,6 +294,9 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
         h('ul', { class: 'conceitos-res' }, conceitos.map(c => h('li', {}, h('a', { href: `#/biblioteca/${c.id}` }, tx(c.nome)))))),
       h('section', { class: 'nota-caderno' }, h('h3', {}, t('erroRelevante')), h('p', {}, erro ? `“${erro.texto}”` : t('semErro'))),
       h('section', { class: 'nota-caderno' }, h('h3', {}, t('revisao')), h('p', {}, usouDemo ? t('revisaoDemo') : t('revisaoOk'))),
+      novasConquistas(),
+      proxima && def.gancho ? h('section', { class: 'gancho' }, h('h3', {}, t('enquantoIsso')), fala(def.gancho.quem, def.gancho.texto, personagens)) : null,
+      quandoVolta(),
       h('div', { class: 'acoes' },
         proxima ? h('a', { class: 'btn', href: `#/missao/${proxima.id}` }, t('proxima', { m: tx(proxima.titulo) }), ic('seta')) : null,
         h('a', { class: 'btn alt', href: `#/missao/${def.id}/transferencia` }, t('refazerTransf')),
@@ -257,5 +304,9 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
   }
 
   mostrar();
+  if (retomando) {
+    const aviso = h('p', { class: 'aviso-retomada', role: 'status' }, ic('play'), t('retomando'));
+    bancada.prepend(aviso);
+  }
   raiz.querySelector('#titulo-missao')?.focus({ preventScroll: true });
 }

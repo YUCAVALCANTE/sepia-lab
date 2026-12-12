@@ -577,5 +577,12 @@
    "pt": "Entendido: vou propor modelos só quando houver algo para aprender. A regra de 30 °C já está no ar.",
    "en": "Understood: I'll propose models only when there's something to learn. The 30 °C rule is already live."
   }
+ },
+ "gancho": {
+  "quem": "marea",
+  "texto": {
+   "pt": "Precisamos prever a turbidez de amanhã. Antes de qualquer modelo: qual é o palpite mais simples possível?",
+   "en": "We need to predict tomorrow’s turbidity. Before any model: what is the simplest possible guess?"
+  }
  }
 }

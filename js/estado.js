@@ -73,6 +73,7 @@ function juntarMissao(a, b) {
     previsoes: unir(b.previsoes, a.previsoes, 12, x => x),
     concluida: !!(a.concluida || b.concluida), concluidaEm: em.length ? Math.min(...em) : undefined,
     xp: Math.max(a.xp || 0, b.xp || 0),
+    passo: (a.concluida || b.concluida) ? undefined : Math.max(a.passo || 0, b.passo || 0) || undefined,
   };
 }
 
@@ -160,8 +161,17 @@ export function registrarCaderno(id, { escolha, ok, primeira }) {
 
 export function concluirMissao(id) {
   const m = missao(id);
+  delete m.passo;
   m.concluida = true;
   m.concluidaEm = m.concluidaEm || Date.now();
+  salvar();
+}
+
+// Onde a pessoa parou dentro da missão (índice do passo), para retomar dali.
+export function salvarPasso(id, passo) {
+  const m = missao(id);
+  if (m.concluida) return;
+  m.passo = passo;
   salvar();
 }
 
