@@ -64,6 +64,7 @@ node testes/e2e/acessibilidade.cjs
 node testes/e2e/conta.cjs
 node testes/e2e/retencao.cjs
 node testes/e2e/revisao.cjs
+node testes/e2e/metricas.cjs
 ```
 
 ## Documentação

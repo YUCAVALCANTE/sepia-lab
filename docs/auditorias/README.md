@@ -8,7 +8,7 @@
 | [Conteúdo](conteudo.md) | 18 missões, 57 conceitos, tudo em PT e EN; todas as 18 missões jogadas até o fim por robô | `python3 testes/verificar_conteudo.py` e `node testes/e2e/investigacoes.cjs` |
 | [Pedagogia](pedagogia.md) | Os 18 critérios de domínio do GDD têm atividade correspondente; [matriz completa](matriz-pedagogica.md) | `python3 ferramentas/gerar_matriz.py` |
 | [Desempenho](desempenho.md) | 460 KB comprimidos para jogar tudo offline; nenhum build | ver o script no relatório |
-| [Privacidade e segurança](privacidade-e-seguranca.md) | Sem conta, nenhuma requisição a terceiros; conta opcional só com progresso; sem cookies ou métricas; política de segurança de conteúdo | `node testes/e2e/conta.cjs` |
+| [Privacidade e segurança](privacidade-e-seguranca.md) | Sem conta, só métricas anônimas e opcionais (desligáveis, respeitam Não rastrear); conta opcional só com progresso; sem cookies; política de segurança de conteúdo | `node testes/e2e/conta.cjs`, `node testes/e2e/metricas.cjs` |
 
 Os testes ponta a ponta precisam de um servidor local na raiz (`python3 -m http.server 8765`) e do Playwright; o de acessibilidade também usa `axe-core` (`npm i --no-save playwright axe-core`). O CI roda os dois a cada envio (`.github/workflows/testes.yml`).
 

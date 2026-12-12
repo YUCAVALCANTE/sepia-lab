@@ -7,6 +7,7 @@ import { telaMissao } from './motor.js';
 import { iniciarConta, botaoConta } from './conta.js';
 import { progressoConquistas, seloSVG } from './conquistas.js';
 import { cartaoRevisao, telaRevisao } from './revisao.js';
+import { iniciarMetricas } from './metricas.js';
 
 const C = { mundos: null, eixos: null, ordem: [], missoes: {}, personagens: {}, biblioteca: [] };
 const app = document.getElementById('app');
@@ -324,6 +325,8 @@ function abrirAjustes() {
     volume('volAmbiente', t('ajVolAmbiente')),
     alternar('efeitos', t('ajEfeitos')),
     volume('volEfeitos', t('ajVolEfeitos')),
+    alternar('metricas', t('ajMetricas')),
+    h('p', { class: 'small' }, t('ajMetricasTx'), ' ', h('a', { href: 'numeros.html' }, t('verNumeros'))),
     h('p', { class: 'small' }, t('ajSalvo')),
     apagar);
   dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
@@ -390,6 +393,7 @@ async function iniciar() {
   window.addEventListener('hashchange', () => { rotear(); depoisDeRotear(); });
   document.querySelector('.pular')?.addEventListener('click', e => { e.preventDefault(); document.getElementById('conteudo')?.focus(); });
   rotear();
+  iniciarMetricas();
   // Conta opcional: quando entra, sai ou o progresso da nuvem chega, redesenha a tela (menos no meio de uma missão).
   iniciarConta(() => {
     if (location.hash.startsWith('#/missao/')) { const b = document.querySelector('.conta-btn'); b?.replaceWith(botaoConta()); return; }

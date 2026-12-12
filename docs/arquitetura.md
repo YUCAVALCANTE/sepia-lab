@@ -20,6 +20,11 @@ js/i18n.js                 textos fixos da interface em PT e EN; tx() lê textos
 js/estado.js               progresso e ajustes no localStorage, com versão e migração; rubrica de níveis 1 a 4;
                            junta o progresso local com o da conta
 js/conta.js                conta opcional (Supabase): entrar, sair, sincronizar, baixar dados, apagar conta
+js/metricas.js             métricas anônimas e opcionais (tabela eventos, jogo 'lab'); desligadas no localhost,
+                           com Não rastrear/GPC ou no ajuste
+js/revisao.js              revisão espaçada (caixas de Leitner) e meta da semana
+js/conquistas.js           selos por ato e progresso por eixo
+js/numeros.js              numeros.html: números agregados e anônimos (função painel do Supabase)
 js/vendor/supabase.js      biblioteca do Supabase (MIT), carregada só quando alguém entra
 js/ui.js                   peças de tela: h(), ícones, retratos, falas, escolha acessível, figura com tabela
 js/grafico.js              gráficos SVG feitos à mão (pontos, dispersão, barras, linha, grade 10×10)

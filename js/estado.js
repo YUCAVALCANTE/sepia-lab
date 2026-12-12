@@ -10,7 +10,7 @@ function novo() {
     versao: VERSAO,
     lang: null,
     viuAbertura: false,
-    ajustes: { texto: 'normal', contraste: false, movimento: false, particulas: true, ambiente: true, efeitos: true, volAmbiente: 50, volEfeitos: 70 },
+    ajustes: { texto: 'normal', contraste: false, movimento: false, particulas: true, ambiente: true, efeitos: true, volAmbiente: 50, volEfeitos: 70, metricas: true },
     missoes: {}, // id -> {etapas:{}, transf:null, caderno:null, erros:[], previsoes:[], concluida:false, xp:0}
     notas: {},
     revisao: {}, // itemId -> {b: caixa 0..5, t: dia da última resposta, e: erros}

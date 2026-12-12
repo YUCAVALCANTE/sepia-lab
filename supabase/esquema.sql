@@ -46,4 +46,13 @@ $$;
 revoke all on function public.apagar_minha_conta() from public, anon;
 grant execute on function public.apagar_minha_conta() to authenticated;
 
--- O Sepia.lab não grava métricas: não usa a tabela eventos.
+------------------------------------------------------------------------------------------
+-- 3. Métricas anônimas: a mesma tabela eventos do Coral.py, do Silk.web e do Hermit.rs, com jogo = 'lab'.
+--    A tabela e a função painel já existem (code-fauna-tudo.sql). Aqui só se libera o 'lab' (e os
+--    códigos dos próximos jogos, para ninguém precisar mexer nisso de novo) na regra da coluna jogo.
+--    Sem nome, e-mail, IP ou identificador; ninguém lê a tabela pela API, só os números agregados.
+------------------------------------------------------------------------------------------
+alter table public.eventos drop constraint if exists eventos_jogo;
+alter table public.eventos drop constraint if exists eventos_jogo_check;
+alter table public.eventos add constraint eventos_jogo
+  check (jogo in ('py', 'web', 'lab', 'rs', 'sql', 'flow', 'sec', 'net', 'sh', 'math', 'ux'));

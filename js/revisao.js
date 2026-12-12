@@ -7,6 +7,7 @@
 import { t, tx, L } from './i18n.js';
 import { h, ic, escolha, retorno, anunciar, som, fala, limpar } from './ui.js';
 import * as E from './estado.js';
+import { ev } from './metricas.js';
 
 const INTERV = [1, 1, 3, 7, 16, 35];
 const POR_SESSAO = 5;
@@ -140,6 +141,7 @@ export function telaRevisao(main, C, { aoSair }) {
     limpar(palco);
     E.registrarAtividade();
     const xp = E.xpRevisao();
+    ev('treino', { acertou: deprimeira === total, detalhe: `${deprimeira}/${total}${treino ? ':livre' : ''}` });
     som('fim');
     const em = proximaRevisaoEm(C);
     palco.append(
