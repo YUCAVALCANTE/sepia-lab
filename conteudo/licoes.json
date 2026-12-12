@@ -1278,6 +1278,148 @@
           }
         ]
       }
+    },
+    "protocolo-mergulho": {
+      "ideia": {
+        "pt": "Programas reais juntam tudo: passos em ordem, condições que escolhem o caminho e repetições que precisam terminar no lugar certo. O teste que importa é o dos limites, onde as três coisas se encontram.",
+        "en": "Real programs combine everything: steps in order, conditions that choose the path and loops that must end in the right place. The test that matters is at the limits, where all three meet."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "Um alarme de cozinha conta de 10 em 10 segundos até 60 e deve apitar \"quando chegar a 45\".",
+          "en": "A kitchen timer counts in steps of 10 seconds up to 60 and should beep \"when it reaches 45\"."
+        },
+        "passos": [
+          {
+            "pt": "Sequência: começar em 0, somar 10, verificar, repetir.",
+            "en": "Sequence: start at 0, add 10, check, repeat."
+          },
+          {
+            "pt": "Repetição: 0, 10, 20, 30, 40, 50, 60. O número 45 nunca aparece.",
+            "en": "Loop: 0, 10, 20, 30, 40, 50, 60. The number 45 never appears."
+          },
+          {
+            "pt": "Condição: \"se tempo = 45\" nunca é verdade. Com \"se tempo ≥ 45 e ainda não apitou\", apita no 50, uma vez só.",
+            "en": "Condition: \"if time = 45\" is never true. With \"if time ≥ 45 and has not beeped yet\", it beeps at 50, once."
+          }
+        ],
+        "conclusao": {
+          "pt": "Igualdade exata dentro de um laço é uma armadilha clássica. É ela que você vai caçar no protocolo de mergulho.",
+          "en": "Exact equality inside a loop is a classic trap. That is what you will hunt in the dive protocol."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Um laço sobe de 3 em 3 a partir de 0 e deve avisar \"quando passar de 10\". Qual condição funciona?",
+          "en": "A loop climbs by 3 from 0 and should warn \"when it goes past 10\". Which condition works?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "se valor > 10 e ainda não avisou",
+              "en": "if value > 10 and has not warned yet"
+            },
+            "ok": true,
+            "fb": {
+              "pt": "Avisa no 12, uma vez só.",
+              "en": "It warns at 12, once."
+            }
+          },
+          {
+            "texto": {
+              "pt": "se valor = 10",
+              "en": "if value = 10"
+            },
+            "ok": false,
+            "fb": {
+              "pt": "0, 3, 6, 9, 12: o 10 nunca aparece.",
+              "en": "0, 3, 6, 9, 12: 10 never appears."
+            }
+          },
+          {
+            "texto": {
+              "pt": "se valor > 10",
+              "en": "if value > 10"
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Avisa no 12, mas também em todas as voltas seguintes.",
+              "en": "It warns at 12, but also on every later round."
+            }
+          }
+        ]
+      }
+    },
+    "mare-evidencias": {
+      "ideia": {
+        "pt": "Antes de aceitar uma afirmação, faça três perguntas: os dados foram coletados de forma comparável? Há outra explicação? O teste foi grande o bastante? Se alguma falha, \"evidência insuficiente\" é uma resposta certa.",
+        "en": "Before accepting a claim, ask three questions: were the data collected comparably? Is there another explanation? Was the test big enough? If any fails, \"insufficient evidence\" is a right answer."
+      },
+      "exemplo": {
+        "situacao": {
+          "pt": "\"O novo cardápio da cantina fez as pessoas comerem mais peixe\": antes, 1 semana de inverno; depois, 1 semana com a festa do peixe.",
+          "en": "\"The canteen's new menu made people eat more fish\": before, 1 winter week; after, 1 week with the fish festival."
+        },
+        "passos": [
+          {
+            "pt": "Comparável? Uma semana comum contra a semana da festa: não.",
+            "en": "Comparable? An ordinary week versus festival week: no."
+          },
+          {
+            "pt": "Outra explicação? A festa do peixe, sozinha, aumentaria o consumo.",
+            "en": "Another explanation? The fish festival alone would raise consumption."
+          },
+          {
+            "pt": "Grande o bastante? Uma semana de cada lado é pouco. Parecer: evidência insuficiente; comparar várias semanas comuns.",
+            "en": "Big enough? One week on each side is too little. Opinion: insufficient evidence; compare several ordinary weeks."
+          }
+        ],
+        "conclusao": {
+          "pt": "Dizer \"ainda não dá para saber, e eis o que mediria\" é ciência, não fuga. Você vai fazer três pareceres assim.",
+          "en": "Saying \"we cannot tell yet, and here is what I would measure\" is science, not dodging. You will write three opinions like that."
+        }
+      },
+      "teste": {
+        "pergunta": {
+          "pt": "Uma escola diz que um aplicativo melhorou as notas: a turma que usou já tinha as melhores notas antes. O que dizer?",
+          "en": "A school says an app improved grades: the class that used it already had the best grades before. What should you say?"
+        },
+        "opcoes": [
+          {
+            "texto": {
+              "pt": "Evidência insuficiente: a turma já era melhor; falta comparar grupos parecidos.",
+              "en": "Insufficient evidence: the class was already better; similar groups need to be compared."
+            },
+            "ok": true,
+            "fb": {
+              "pt": "A diferença pode vir de antes do aplicativo.",
+              "en": "The gap may come from before the app."
+            }
+          },
+          {
+            "texto": {
+              "pt": "O aplicativo funciona.",
+              "en": "The app works."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "A turma já tinha as melhores notas antes de usá-lo.",
+              "en": "The class already had the best grades before using it."
+            }
+          },
+          {
+            "texto": {
+              "pt": "O aplicativo piora as notas.",
+              "en": "The app makes grades worse."
+            },
+            "ok": false,
+            "fb": {
+              "pt": "Os dados não mostram isso.",
+              "en": "The data do not show that."
+            }
+          }
+        ]
+      }
     }
   }
 }

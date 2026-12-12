@@ -71,7 +71,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
   const topo = h('header', { class: 'missao-topo' },
     h('button', { class: 'btn fantasma mini', onclick: aoSair }, ic('voltar'), t('voltarMapa')),
     h('div', { class: 'missao-titulo' },
-      h('p', { class: 'kicker' }, `${t('mundo')} ${String(def.mundo).padStart(2, '0')}`),
+      h('p', { class: 'kicker' }, `${t('mundo')} ${String(def.mundo).padStart(2, '0')}${def.integradora ? ` · ${t('integradora')}` : ''}`),
       h('h1', { id: 'titulo-missao', tabindex: '-1' }, tx(def.titulo))),
     progresso);
 
@@ -154,11 +154,11 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
       transf: passo.fase === 'transf',
       pistas: (p, aoDemonstrar) => montarPistas(p, aoDemonstrar),
       previsao: texto => E.registrarPrevisao(def.id, texto),
-      erro: texto => { E.registrarErro(def.id, idEtapa, texto); ev('resposta', { licao: def.id, exercicio: `${def.mundo}.${idEtapa}`, acertou: false }); },
+      erro: texto => { E.registrarErro(def.id, idEtapa, texto); ev('resposta', { licao: def.id, exercicio: `${def.mundo}${def.integradora ? 'i' : ''}.${idEtapa}`, acertou: false }); },
       retorno: (tipoR, titulo, texto) => { limpar(area).append(retorno(tipoR, titulo, texto)); if (tipoR === 'nao') { som('erro'); humorLumen('erro'); } else if (tipoR === 'quase') humorLumen('pensando'); },
       concluir: (texto) => {
         const xp = E.registrarEtapa(def.id, idEtapa, { pistaMax, demo, transf: passo.fase === 'transf' });
-        ev('resposta', { licao: def.id, exercicio: `${def.mundo}.${idEtapa}`, acertou: true, detalhe: `pistas:${pistaMax}${demo ? ':demo' : ''}` });
+        ev('resposta', { licao: def.id, exercicio: `${def.mundo}${def.integradora ? 'i' : ''}.${idEtapa}`, acertou: true, detalhe: `pistas:${pistaMax}${demo ? ':demo' : ''}` });
         xpVisita += xp;
         som('ok'); humorLumen('feliz');
         const ultimo = passos[atual + 1]?.fase === 'caderno';
@@ -232,7 +232,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
       opcoes: licao.teste.opcoes, rotulo: tx(licao.teste.pergunta),
       aoResponder: (op, i, area) => {
         limpar(area);
-        ev('resposta', { licao: def.id, exercicio: `${def.mundo}.licao`, acertou: !!op.ok, detalhe: primeira ? 'licao:1' : 'licao' });
+        ev('resposta', { licao: def.id, exercicio: `${def.mundo}${def.integradora ? 'i' : ''}.licao`, acertou: !!op.ok, detalhe: primeira ? 'licao:1' : 'licao' });
         if (op.ok) {
           area.append(retorno('ok', t('certo'), tx(op.fb)));
           som('ok'); humorLumen('feliz');

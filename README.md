@@ -10,7 +10,7 @@ O Observatório Nereida perdeu parte da capacidade de interpretar os sinais do o
 
 ## Estado: versão 1.0, os 18 mundos
 
-Os **18 mundos** dos três eixos (lógica, dados e IA) estão jogáveis, com a narrativa dos Atos I a IV e o projeto final Operação Nereida. Toda missão tem dados simulados, pistas em três níveis, uma etapa de transferência e o caderno de campo.
+Os **18 mundos** dos três eixos (lógica, dados e IA) estão jogáveis, com a narrativa dos Atos I a IV, duas missões integradoras (o protocolo de mergulho e maré de evidências) e o projeto final Operação Nereida, em 5 entregas. Toda missão tem dados simulados, pistas em três níveis, uma etapa de transferência e o caderno de campo.
 
 | Ato | Mundo | Missão | O que se aprende |
 |---|---|---|---|
@@ -19,19 +19,19 @@ Os **18 mundos** dos três eixos (lógica, dados e IA) estão jogáveis, com a n
 | I | 03 · Gates | O alarme que não dispara | condições, `<` x `≤`, casos-limite, E/OU |
 | I | 04 · Loops | O escaneamento sem fim | contadores, repetição, condição de parada |
 | I | 05 · Structures | O inventário do observatório | listas, mapas, funções, busca e ordenação |
-| I | 06 · Debug | O protocolo com defeito | rastreamento, casos de teste, erros lógicos |
+| I | 06 · Debug | O protocolo com defeito + integradora: O protocolo de mergulho | rastreamento, casos de teste, erros lógicos; sequência, condição e repetição juntas |
 | II | 07 · Sampling | Onde coletar | população, amostra, representatividade |
 | II | 08 · Cleaning | Registros bagunçados | ausentes, duplicados, unidades, chaves, junção |
 | II | 09 · Distribution | A média que esconde o problema | média, mediana, quantis e valores extremos |
 | II | 10 · Patterns | Previsão ou invenção | associação x causalidade, verificar uma IA generativa |
 | II | 11 · Chance | Ruído ou cardume? | probabilidade, simulação, variação do acaso |
-| II | 12 · Evidence | O teste do novo filtro | hipótese, grupo de comparação, randomização, efeito |
+| II | 12 · Evidence | O teste do novo filtro + integradora: Maré de evidências | hipótese, grupo de comparação, randomização, efeito; quando a evidência é insuficiente |
 | III | 13 · Learning | Regra ou aprendizado? | quando uma regra basta e quando a IA é necessária |
 | III | 14 · Prediction | Prever a turbidez | baseline, regressão, erro médio, árvore de decisão |
 | III | 15 · Discovery | Grupos de sons | distância, escala, k-means, escolher k |
 | III | 16 · Validation | Um detector aparentemente perfeito | matriz de confusão, acurácia, recall, precisão, limiar |
 | IV | 17 · Neural | Dentro da Lumen | pesos, perda, gradiente, tokens e geração |
-| IV | 18 · Stewardship | Operação Nereida | viés, privacidade, drift, supervisão humana |
+| IV | 18 · Stewardship | Operação Nereida (5 entregas) | problema, dados, teste reservado, viés, drift, supervisão humana |
 
 Sons do fundo do mar e personagens animados (a Sepia mexe os tentáculos, a Lumen reage aos acertos e erros) têm ajustes próprios e respeitam o movimento reduzido. As auditorias de acessibilidade, conteúdo, pedagogia, desempenho e privacidade estão em [docs/auditorias](docs/auditorias/README.md).
 

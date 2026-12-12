@@ -201,7 +201,13 @@ function cartaoMundo(w, st) {
         h('span', { class: 'mod-comp' }, tx(w.competencia)),
         m ? h('span', { class: 'mod-missao' }, `${tx(m.titulo)} · ${t('minutos', { n: m.duracao })}`) : null),
       h('span', { class: 'mod-estado' }, estadoTxt,
-        jogavel && niv ? h('span', { class: 'pips', 'aria-label': t('nivel', { n: niv }) }, [1, 2, 3, 4].map(k => h('i', { class: k <= niv ? 'on' : '' }))) : null)));
+        jogavel && niv ? h('span', { class: 'pips', 'aria-label': t('nivel', { n: niv }) }, [1, 2, 3, 4].map(k => h('i', { class: k <= niv ? 'on' : '' }))) : null)),
+    // missões extras do mundo (as integradoras de cada ato)
+    ms.slice(1).map(x => {
+      const r = st.missoes[x.id];
+      const est = r?.concluida ? t('concluida') : r?.passo ? t('emAndamento', { a: Math.max(1, Math.min(etapasDe(x), r.passo)), b: etapasDe(x) }) : t('minutos', { n: x.duracao });
+      return h('a', { class: `modulo-extra${r?.concluida ? ' feito' : ''}`, href: `#/missao/${x.id}` }, ic(r?.concluida ? 'ok' : 'seta'), h('span', {}, x.integradora ? `${t('integradora')}: ${tx(x.titulo)}` : tx(x.titulo)), h('small', {}, est));
+    }));
 }
 
 function telaMundo(id) {

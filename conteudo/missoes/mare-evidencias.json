@@ -1,0 +1,565 @@
+{
+ "id": "mare-evidencias",
+ "mundo": 12,
+ "tipo": "investigacao",
+ "integradora": true,
+ "titulo": {
+  "pt": "Maré de evidências",
+  "en": "Tide of evidence"
+ },
+ "resumo": {
+  "pt": "Três afirmações sobre a baía chegam ao mesmo tempo. Para cada uma, julgue a amostra, os dados e o teste. Às vezes, a resposta certa é \"evidência insuficiente\".",
+  "en": "Three claims about the bay arrive at once. For each one, judge the sample, the data and the test. Sometimes the right answer is \"insufficient evidence\"."
+ },
+ "duracao": 10,
+ "conceitos": [
+  "populacao-amostra",
+  "confundimento",
+  "hipotese",
+  "tamanho-efeito"
+ ],
+ "simulado": true,
+ "abertura": [
+  {
+   "quem": "marea",
+   "texto": {
+    "pt": "A rádio da costa pediu um parecer do Nereida sobre três afirmações. Querem resposta hoje.",
+    "en": "The coastal radio asked Nereida for an opinion on three claims. They want an answer today."
+   }
+  },
+  {
+   "quem": "lumen",
+   "texto": {
+    "pt": "Já escrevi as três respostas: sim, sim e sim! Ficou muito convincente.",
+    "en": "I already wrote all three answers: yes, yes and yes! It sounds very convincing."
+   }
+  },
+  {
+   "quem": "sepia",
+   "texto": {
+    "pt": "Convincente não é o mesmo que sustentado. Para cada afirmação, vamos ver de onde vêm os dados, o que eles mostram e com que segurança.",
+    "en": "Convincing is not the same as supported. For each claim, let's see where the data come from, what they show and how sure we can be."
+   }
+  }
+ ],
+ "pergunta": {
+  "pt": "O que os dados sustentam em cada afirmação, e quando a resposta honesta é \"ainda não dá para saber\"?",
+  "en": "What do the data support for each claim, and when is the honest answer \"we cannot tell yet\"?"
+ },
+ "etapas": [
+  {
+   "id": "amostra",
+   "titulo": {
+    "pt": "Afirmação 1: a água esquentou",
+    "en": "Claim 1: the water warmed up"
+   },
+   "instrucao": {
+    "pt": "\"A água da baía está 2 °C mais quente que no ano passado.\" Veja como as medidas foram feitas.",
+    "en": "\"The bay water is 2 °C warmer than last year.\" See how the readings were taken."
+   },
+   "visual": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Ano",
+      "en": "Year"
+     },
+     {
+      "pt": "Onde",
+      "en": "Where"
+     },
+     {
+      "pt": "Quando",
+      "en": "When"
+     },
+     {
+      "pt": "Medidas",
+      "en": "Readings"
+     },
+     {
+      "pt": "Média",
+      "en": "Mean"
+     }
+    ],
+    "linhas": [
+     [
+      "2025",
+      {
+       "pt": "12 pontos da baía",
+       "en": "12 points across the bay"
+      },
+      {
+       "pt": "o ano todo",
+       "en": "all year"
+      },
+      "480",
+      "18,1 °C"
+     ],
+     [
+      "2026",
+      {
+       "pt": "só o cais do porto",
+       "en": "only the harbour pier"
+      },
+      {
+       "pt": "só no verão",
+       "en": "only in summer"
+      },
+      "60",
+      "20,1 °C"
+     ]
+    ],
+    "legenda": {
+     "pt": "Dados simulados",
+     "en": "Simulated data"
+    }
+   },
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "O que os dados sustentam?",
+     "en": "What do the data support?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Evidência insuficiente: as medidas de 2026 vêm de outro lugar e outra estação; a diferença pode ser só do jeito de medir.",
+       "en": "Insufficient evidence: the 2026 readings come from another place and season; the gap may just be how it was measured."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Para comparar anos, é preciso medir do mesmo jeito: mesmos pontos, mesma época.",
+       "en": "Right. To compare years you must measure the same way: same points, same season."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim, a água está 2 °C mais quente.",
+       "en": "Yes, the water is 2 °C warmer."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Verão no cais contra o ano todo na baía inteira: a comparação não é justa.",
+       "en": "Summer at the pier versus all year across the bay: the comparison is not fair."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não, a água não esquentou.",
+       "en": "No, the water did not warm up."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os dados também não mostram isso. Eles simplesmente não permitem responder.",
+       "en": "The data do not show that either. They simply do not allow an answer."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "As duas linhas foram medidas do mesmo jeito?",
+     "en": "Were the two rows measured the same way?"
+    },
+    {
+     "pt": "Compare onde, quando e quantas medidas. Um cais no verão é mais quente que a baía no ano todo, mesmo sem aquecimento.",
+     "en": "Compare where, when and how many readings. A pier in summer is warmer than the whole bay all year, even with no warming."
+    },
+    {
+     "pt": "Evidência insuficiente: a amostra de 2026 não é comparável à de 2025.",
+     "en": "Insufficient evidence: the 2026 sample is not comparable to 2025."
+    }
+   ]
+  },
+  {
+   "id": "causa",
+   "titulo": {
+    "pt": "Afirmação 2: os barcos espantam os peixes",
+    "en": "Claim 2: boats scare the fish away"
+   },
+   "instrucao": {
+    "pt": "\"Onde há mais barcos, há menos peixes. Os barcos espantam os peixes.\" Veja os dados por área.",
+    "en": "\"Where there are more boats, there are fewer fish. Boats scare fish away.\" See the data by area."
+   },
+   "visual": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Área",
+      "en": "Area"
+     },
+     {
+      "pt": "Barcos por dia",
+      "en": "Boats per day"
+     },
+     {
+      "pt": "Peixes contados",
+      "en": "Fish counted"
+     },
+     {
+      "pt": "Profundidade",
+      "en": "Depth"
+     }
+    ],
+    "linhas": [
+     [
+      "A",
+      "40",
+      "120",
+      {
+       "pt": "rasa",
+       "en": "shallow"
+      }
+     ],
+     [
+      "B",
+      "35",
+      "140",
+      {
+       "pt": "rasa",
+       "en": "shallow"
+      }
+     ],
+     [
+      "C",
+      "8",
+      "610",
+      {
+       "pt": "funda",
+       "en": "deep"
+      }
+     ],
+     [
+      "D",
+      "5",
+      "650",
+      {
+       "pt": "funda",
+       "en": "deep"
+      }
+     ]
+    ],
+    "legenda": {
+     "pt": "Dados simulados",
+     "en": "Simulated data"
+    }
+   },
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "Qual conclusão é proporcional à evidência?",
+     "en": "Which conclusion is proportionate to the evidence?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Há associação, mas a profundidade muda junto: áreas rasas têm mais barcos e menos peixes. Os dados não separam as duas explicações.",
+       "en": "There is an association, but depth changes too: shallow areas have more boats and fewer fish. The data cannot separate the two explanations."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. A profundidade é um possível fator de confusão; para falar em causa, seria preciso comparar áreas de mesma profundidade.",
+       "en": "Right. Depth is a possible confounder; to speak of cause you would need to compare areas of the same depth."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os barcos espantam os peixes.",
+       "en": "Boats scare the fish away."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Pode ser, mas as áreas com muitos barcos também são as rasas. A associação não prova a causa.",
+       "en": "Maybe, but the areas with many boats are also the shallow ones. Association does not prove cause."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não há nenhuma relação entre barcos e peixes.",
+       "en": "There is no relationship between boats and fish."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Há associação clara; o que não dá é dizer qual é a causa.",
+       "en": "There is a clear association; what we cannot say is the cause."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Além de barcos e peixes, o que mais muda de uma área para outra?",
+     "en": "Besides boats and fish, what else changes from one area to the next?"
+    },
+    {
+     "pt": "Olhe a coluna de profundidade. As áreas com muitos barcos são todas rasas.",
+     "en": "Look at the depth column. The areas with many boats are all shallow."
+    },
+    {
+     "pt": "Associação com possível confundimento pela profundidade: não dá para afirmar causa.",
+     "en": "Association with possible confounding by depth: we cannot claim cause."
+    }
+   ]
+  },
+  {
+   "id": "teste",
+   "titulo": {
+    "pt": "Afirmação 3: a rede nova pega menos tartarugas",
+    "en": "Claim 3: the new net catches fewer turtles"
+   },
+   "instrucao": {
+    "pt": "\"A rede nova reduz pela metade as tartarugas presas por engano.\" Houve um teste com sorteio dos barcos.",
+    "en": "\"The new net halves the turtles caught by mistake.\" There was a test with boats drawn at random."
+   },
+   "visual": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Grupo (sorteado)",
+      "en": "Group (random)"
+     },
+     {
+      "pt": "Barcos",
+      "en": "Boats"
+     },
+     {
+      "pt": "Saídas",
+      "en": "Trips"
+     },
+     {
+      "pt": "Tartarugas presas",
+      "en": "Turtles caught"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Rede antiga",
+       "en": "Old net"
+      },
+      "3",
+      "6",
+      "4"
+     ],
+     [
+      {
+       "pt": "Rede nova",
+       "en": "New net"
+      },
+      "3",
+      "6",
+      "2"
+     ]
+    ],
+    "legenda": {
+     "pt": "Dados simulados",
+     "en": "Simulated data"
+    }
+   },
+   "atividade": {
+    "modo": "escolha",
+    "pergunta": {
+     "pt": "O que dá para dizer?",
+     "en": "What can be said?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O desenho é bom (sorteio), mas 4 contra 2 em 6 saídas é pouco: a diferença pode ser acaso. Evidência insuficiente; é preciso um teste maior.",
+       "en": "The design is good (random draw), but 4 versus 2 in 6 trips is too few: the gap may be chance. Insufficient evidence; a bigger test is needed."
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Sortear resolve o viés, mas não o tamanho: com números tão pequenos, uma tartaruga a mais ou a menos muda tudo.",
+       "en": "Right. Random assignment solves bias, but not size: with numbers this small, one turtle more or less changes everything."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim: caiu pela metade, e o teste foi sorteado.",
+       "en": "Yes: it halved, and the test was randomised."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O sorteio é ótimo, mas 6 saídas por grupo é pouco para separar efeito de acaso.",
+       "en": "The draw is great, but 6 trips per group is too few to separate effect from chance."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não: a rede nova não funciona.",
+       "en": "No: the new net does not work."
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os dados não mostram isso. Mostram uma diferença pequena demais para concluir.",
+       "en": "The data do not show that. They show a gap too small to conclude."
+      },
+      "parcial": true
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O teste foi justo? E foi grande o bastante?",
+     "en": "Was the test fair? And was it big enough?"
+    },
+    {
+     "pt": "Imagine trocar uma única tartaruga de grupo: 3 contra 3. Uma conclusão que muda com um caso é frágil.",
+     "en": "Imagine moving a single turtle between groups: 3 versus 3. A conclusion that flips with one case is fragile."
+    },
+    {
+     "pt": "Bom desenho, amostra pequena demais: evidência insuficiente, repetir com mais saídas.",
+     "en": "Good design, sample too small: insufficient evidence, repeat with more trips."
+    }
+   ]
+  }
+ ],
+ "transferencia": {
+  "id": "transferencia",
+  "titulo": {
+   "pt": "O parecer para a rádio",
+   "en": "The opinion for the radio"
+  },
+  "fala": {
+   "quem": "marea",
+   "texto": {
+    "pt": "Uma quarta afirmação chegou agora. Monte o parecer do jeito que aprendemos hoje.",
+    "en": "A fourth claim just arrived. Build the opinion the way we learned today."
+   }
+  },
+  "instrucao": {
+   "pt": "\"O novo quebra-mar acabou com a erosão da praia.\" Antes do quebra-mar, 3 anos de medidas; depois, 1 inverno, que foi o mais calmo da década.",
+   "en": "\"The new breakwater ended beach erosion.\" Before the breakwater, 3 years of measurements; after, 1 winter, which was the calmest of the decade."
+  },
+  "atividade": {
+   "modo": "selecionar",
+   "pergunta": {
+    "pt": "Marque o que deve entrar no parecer",
+    "en": "Mark what should go in the opinion"
+   },
+   "itens": [
+    {
+     "texto": {
+      "pt": "Um só inverno depois é pouco para comparar com 3 anos antes.",
+      "en": "A single winter after is too little to compare with 3 years before."
+     },
+     "certo": true
+    },
+    {
+     "texto": {
+      "pt": "O inverno foi calmo: o mar fraco pode explicar a erosão menor, com ou sem quebra-mar.",
+      "en": "The winter was calm: weak seas may explain lower erosion, with or without the breakwater."
+     },
+     "certo": true
+    },
+    {
+     "texto": {
+      "pt": "Conclusão: evidência insuficiente por enquanto; medir mais invernos, e comparar com uma praia sem quebra-mar.",
+      "en": "Conclusion: insufficient evidence for now; measure more winters, and compare with a beach without a breakwater."
+     },
+     "certo": true
+    },
+    {
+     "texto": {
+      "pt": "Conclusão: o quebra-mar acabou com a erosão.",
+      "en": "Conclusion: the breakwater ended erosion."
+     },
+     "certo": false,
+     "fb": {
+      "pt": "Com um inverno calmo só, essa afirmação vai além dos dados.",
+      "en": "With a single calm winter, this claim goes beyond the data."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Conclusão: o quebra-mar não funciona.",
+      "en": "Conclusion: the breakwater does not work."
+     },
+     "certo": false,
+     "fb": {
+      "pt": "Os dados também não mostram isso.",
+      "en": "The data do not show that either."
+     }
+    }
+   ],
+   "fb": {
+    "pt": "Certo. \"Ainda não dá para saber, e eis o que mediria\" é um parecer científico completo.",
+    "en": "Right. \"We cannot tell yet, and here is what we would measure\" is a complete scientific opinion."
+   }
+  },
+  "pistas": [
+   {
+    "pt": "Quanto tempo de dados há depois do quebra-mar? E o que mais mudou nesse período?",
+    "en": "How much data is there after the breakwater? And what else changed in that period?"
+   },
+   {
+    "pt": "Um inverno calmo é um fator de confusão, e um só inverno é pouco.",
+    "en": "A calm winter is a confounder, and a single winter is too little."
+   },
+   {
+    "pt": "Marque as três frases sobre pouco tempo, inverno calmo e evidência insuficiente com plano de medir mais.",
+    "en": "Mark the three sentences about too little time, the calm winter and insufficient evidence with a plan to measure more."
+   }
+  ]
+ },
+ "caderno": {
+  "pergunta": {
+   "pt": "Quando \"evidência insuficiente\" é a resposta certa?",
+   "en": "When is \"insufficient evidence\" the right answer?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "Quando a amostra não é comparável, há outra explicação possível ou o teste é pequeno demais. Dizer isso, e o que mediria, é uma conclusão.",
+     "en": "When the sample is not comparable, there is another possible explanation or the test is too small. Saying so, and what you would measure, is a conclusion."
+    },
+    "ok": true,
+    "fb": {
+     "pt": "Isso. Não saber, e explicar por quê, é diferente de não ter feito o trabalho.",
+     "en": "Right. Not knowing, and explaining why, is different from not doing the work."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Nunca: um bom cientista sempre dá um sim ou um não.",
+     "en": "Never: a good scientist always gives a yes or a no."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Forçar sim ou não com dados fracos é exatamente o erro da Lumen.",
+     "en": "Forcing yes or no with weak data is exactly Lumen's mistake."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Sempre que os dados forem simulados.",
+     "en": "Whenever the data are simulated."
+    },
+    "ok": false,
+    "fb": {
+     "pt": "Dados simulados ensinam a mesma coisa; o que conta é como foram obtidos e o que mostram.",
+     "en": "Simulated data teach the same thing; what counts is how they were obtained and what they show."
+    }
+   }
+  ],
+  "limites": {
+   "pt": "As três afirmações são exemplos simulados; casos reais pedem também incerteza estatística e revisão por especialistas.",
+   "en": "The three claims are simulated examples; real cases also need statistical uncertainty and expert review."
+  }
+ },
+ "fecho": {
+  "quem": "lumen",
+  "texto": {
+   "pt": "Reescrevi: \"inconclusivo, inconclusivo e inconclusivo, e eis o que mediríamos em cada caso\". Parece menos impressionante... e muito mais verdadeiro.",
+   "en": "I rewrote it: \"inconclusive, inconclusive and inconclusive, and here is what we would measure in each case\". It sounds less impressive... and much more true."
+  }
+ },
+ "gancho": {
+  "quem": "echo",
+  "texto": {
+   "pt": "Os dados agora falam com honestidade. Próxima pergunta: quando vale a pena uma máquina aprender sozinha?",
+   "en": "The data now speak honestly. Next question: when is it worth letting a machine learn on its own?"
+  }
+ }
+}

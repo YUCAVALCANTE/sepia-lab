@@ -42,7 +42,7 @@ async function carregarConteudo() {
     const d = await (await fetch(`conteudo/missoes/${id}.json`)).json();
     const etapas = { transferencia: { pt: 'Transferência', en: 'Transfer' } };
     for (const e of d.etapas || []) etapas[e.id] = e.titulo || e.id;
-    missoes[id] = { titulo: d.titulo, mundo: m.n, nomeMundo: m.nome, etapas };
+    missoes[id] = { titulo: d.titulo, mundo: m.n, chave: `${m.n}${d.integradora ? 'i' : ''}`, nomeMundo: m.nome, etapas };
   })));
 }
 
@@ -85,10 +85,10 @@ function desenhar() {
   const dif = dados.mais_erradas || [];
   if (!dif.length) saida.append(el('p', {}, t('vazio')));
   else {
-    // o exercício vem como "<mundo>.<etapa>" (há uma missão por mundo)
+    // o exercício vem como "<mundo>.<etapa>" (ou "<mundo>i.<etapa>" nas missões integradoras)
     const achar = ex => {
       const [n, etapa] = String(ex).split(/\.(.*)/s);
-      const m = Object.values(missoes).find(m => String(m.mundo) === n);
+      const m = Object.values(missoes).find(m => m.chave === n);
       return m ? `${nome(m.titulo)}: ${nome(m.etapas[etapa] ?? etapa)}` : ex;
     };
     saida.append(tabela([t('etapa'), t('respostas'), t('pctErro')], dif.map(d => [achar(d.exercicio), fmt(d.respostas), `${d.pct_erro}%`]), [1, 2]));

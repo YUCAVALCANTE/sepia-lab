@@ -638,3 +638,12 @@ html.contraste .selo, html.contraste .conquistas h2 { color: #fff; }
   .certificado { margin: 0; break-inside: avoid; }
 }
 .cert-selos .selo small { color: var(--ink); font-weight: 700; }
+
+/* Missão integradora: link extra abaixo do cartão do mundo */
+.modulo { display: flex; flex-direction: column; gap: 6px; }
+.modulo > .modulo-link { flex: 1; height: auto; }
+.modulo-extra { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 8px; padding: 8px 12px; min-height: 44px; border-radius: 12px; background: var(--ambar-claro); color: var(--ink); text-decoration: none; font-weight: 700; font-size: .9rem; border: 2px solid transparent; }
+.modulo-extra:hover { border-color: var(--ambar); }
+.modulo-extra small { grid-column: 2; font-weight: 400; color: var(--ambar-txt); }
+.modulo-extra.feito { background: var(--petroleo-claro); }
+.modulo-extra.feito small { color: var(--petroleo-txt); }
