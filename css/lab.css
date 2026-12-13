@@ -678,3 +678,11 @@ html.contraste .selo, html.contraste .conquistas h2 { color: #fff; }
 .pagina-mundo li { margin: 6px 0; }
 .mundo-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 28px 0 12px; padding-top: 14px; border-top: 1px solid var(--linha); }
 .mundo-nav a { color: var(--petroleo-txt); font-weight: 700; min-height: 24px; }
+
+/* Telas estreitas (auditoria de acessibilidade de 13/12/2026, WCAG 1.4.10): nada passa da largura da tela. */
+.partes, .parte, .campos, .campo, .campo-in { min-width: 0; }
+.campo { grid-template-columns: minmax(0, 1fr) auto 1.4em; }
+.campo-in { flex-wrap: wrap; max-width: 100%; }
+.campo-in select, .campo-in input { max-width: 100%; }
+@media (max-width: 640px) { .campo { grid-template-columns: minmax(0, 1fr) 1.4em; } }
+@media (max-width: 380px) { .topo nav { flex-wrap: wrap; justify-content: center; } }

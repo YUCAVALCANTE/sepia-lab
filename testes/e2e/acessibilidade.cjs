@@ -6,8 +6,8 @@ const AXE=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
 const mundos=JSON.parse(fs.readFileSync(RAIZ+'conteudo/mundos.json'));
 (async()=>{const b=await chromium.launch();
 const resultado={};
-for (const modo of ['normal','contraste','movel']){
-const p=await b.newPage(modo==='movel'?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,bypassCSP:true}:{viewport:{width:1280,height:900},bypassCSP:true});
+for (const modo of ['normal','contraste','movel','320px']){
+const p=await b.newPage(modo==='movel'?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,bypassCSP:true}:modo==='320px'?{viewport:{width:320,height:640},isMobile:true,hasTouch:true,bypassCSP:true}:{viewport:{width:1280,height:900},bypassCSP:true});
 await p.addInitScript(m=>localStorage.setItem('sepia-lab:v1',JSON.stringify({versao:2,lang:'pt',viuAbertura:true,ajustes:{movimento:true,ambiente:false,efeitos:false,contraste:m==='contraste'}})),modo);
 const telas=['#/inicio','#/mapa','#/revisao','#/diagnostico','mundos/decomposicao-e-algoritmos/','mundos/etica-limites-monitoramento-e-projeto-final/','#/sobre','#/biblioteca','#/caderno','#/mundo/signal',...mundos.ordemSugerida.flatMap(id=>['#/missao/'+id,'#/missao/'+id+'@etapa'])];
 for(const h of telas){
@@ -17,7 +17,11 @@ for(const h of telas){
     if(h.endsWith('@etapa')){const pular=p.getByRole('button',{name:'Já sei isso, pular a lição'});if(await pular.count())await pular.click();}
     await p.waitForTimeout(400);}
   await p.addScriptTag({content:AXE});
-  const r=await p.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return r.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,ex:v.nodes.slice(0,3).map(n=>n.target.join(' ')+' :: '+(n.failureSummary||'').split('\n')[1])}));});
+  const r=await p.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}});const v=r.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,ex:v.nodes.slice(0,3).map(n=>n.target.join(' ')+' :: '+(n.failureSummary||'').split('\n')[1])}));
+    // Reflow (WCAG 1.4.10): nenhuma rolagem lateral. Alvos de toque (WCAG 2.5.8): pelo menos 24 px, exceto links no meio do texto.
+    const sobra=document.documentElement.scrollWidth-document.documentElement.clientWidth;if(sobra>0)v.push({id:'rolagem-horizontal',impact:'serious',n:1,ex:[sobra+'px']});
+    const peq=[...document.querySelectorAll('button,a,summary,input,select,[role=button],[role=tab]')].filter(e=>{const q=e.getBoundingClientRect();return q.width>0&&getComputedStyle(e).visibility!=='hidden'&&(q.width<24||q.height<24)&&!e.closest('p, li, td, dd, figcaption')&&!(e.tagName==='INPUT'&&e.closest('label'))}).map(e=>(e.textContent||e.getAttribute('aria-label')||e.tagName).trim().slice(0,30));
+    if(peq.length)v.push({id:'alvo-menor-que-24px',impact:'serious',n:peq.length,ex:peq.slice(0,3)});return v;});
   resultado[modo+' '+h]=r;
 }
 await p.close();}
