@@ -71,11 +71,12 @@ def pagina_mundo(i, w):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="../../css/fontes.css">
 <link rel="stylesheet" href="../../css/lab.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
 <header class="topo"><div class="topo-in"><a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a><a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Sepia<b>.lab</b></span></a></div></header>
