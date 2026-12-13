@@ -21,6 +21,8 @@ let fila = [], timer = null;
 // tipo: inicio | licao_inicio | licao_fim | resposta | treino | erro (os mesmos da tabela)
 export function ev(tipo, dados = {}) {
   if (!metricasPermitidas()) return;
+  // contagem de visitas da Code Fauna (GoatCounter): só os passos da jornada, com o id da missão
+  if (/^(licao_inicio|licao_fim|desafio_ok)$/.test(tipo)) globalThis.CodeFaunaMedicao?.evento('sepia-lab', tipo, dados.licao);
   fila.push({ jogo: 'lab', tipo, idioma: getLang() === 'en' ? 'en' : 'pt',
     licao: corta(dados.licao, 20), exercicio: corta(dados.exercicio, 20), acertou: dados.acertou, detalhe: corta(dados.detalhe, 300) });
   clearTimeout(timer);
