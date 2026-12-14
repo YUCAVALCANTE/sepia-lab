@@ -6,7 +6,8 @@ import * as E from './estado.js';
 import { telaMissao } from './motor.js';
 import { iniciarConta, botaoConta } from './conta.js';
 import { progressoConquistas, seloSVG } from './conquistas.js';
-import { cartaoRevisao, telaRevisao } from './revisao.js';
+import { cartaoRevisao, telaRevisao, itensDevidos } from './revisao.js';
+import { tubos, mostrador, vitrine, escotilhaSepia } from './observatorio.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaDiagnostico } from './diagnostico.js';
 import { telaCertificado, eixoCompleto, baixarPortfolio, cursoCompleto } from './certificado.js';
@@ -148,9 +149,26 @@ function painelConquistas() {
   const lista = progressoConquistas(mundosFeitos());
   return h('section', { class: 'conquistas largura', 'aria-labelledby': 'cq-t' },
     h('h2', { id: 'cq-t' }, t('conquistas')),
-    h('ul', { class: 'selos' }, lista.map(c => h('li', { class: `selo${c.ganha ? ' ganho' : ''}` },
-      seloSVG(c, c.ganha),
-      h('span', {}, h('b', {}, tx(c.nome)), h('small', {}, c.ganha ? tx(c.desc) : t('faltamMundos', { n: c.total - c.feitos, a: c.feitos, b: c.total })))))));
+    h('p', { class: 'small vitrines-intro' }, t('vitrinesIntro')),
+    h('ul', { class: 'vitrines' }, lista.map(c => vitrine(c, seloSVG, tx(c.nome), c.ganha ? tx(c.desc) : t('faltamMundos', { n: c.total - c.feitos, a: c.feitos, b: c.total })))));
+}
+
+// Painel de instrumentos do observatório: mostradores com o progresso e, ao lado, a revisão do dia.
+function painelInstrumentos() {
+  const st = E.estado();
+  const feitos = mundosFeitos().size;
+  const selos = progressoConquistas(mundosFeitos()).filter(c => c.ganha).length;
+  const devidas = Math.min(itensDevidos(C).length, 5);
+  const teto = Math.max(500, Math.ceil((st.xp + 1) / 500) * 500);
+  return h('section', { class: 'instrumentos largura', 'aria-labelledby': 'inst-t' },
+    h('h2', { id: 'inst-t', class: 'sr' }, t('instrumentos')),
+    h('div', { class: 'console' },
+      h('div', { class: 'mostradores' },
+        mostrador({ valor: feitos, max: C.mundos.length, leitura: `${feitos}/${C.mundos.length}`, rotulo: t('instModulos') }),
+        mostrador({ valor: selos, max: 5, leitura: `${selos}/5`, rotulo: t('instSelos'), cor: 'coral' }),
+        mostrador({ valor: devidas, max: 5, leitura: String(devidas), rotulo: t('instRevisoes'), cor: 'petroleo' }),
+        mostrador({ valor: st.xp, max: teto, leitura: String(st.xp), rotulo: t('instEnergia') })),
+      cartaoRevisao(C)));
 }
 
 function telaMapa() {
@@ -164,7 +182,7 @@ function telaMapa() {
     const mundos = C.mundos.filter(w => w.eixo === eixo.id);
     const feitos = mundos.filter(w => st.missoes[w.missoes[0]]?.concluida).length;
     return h('section', { class: `eixo eixo-${eixo.id}`, 'aria-labelledby': `eixo-${eixo.id}` },
-      h('div', { class: 'eixo-cab' },
+      h('div', { class: 'eixo-cab placa' },
         h('p', { class: 'kicker' }, tx(eixo.ato)),
         h('h2', { id: `eixo-${eixo.id}` }, tx(eixo.nome)),
         h('p', {}, tx(eixo.resumo)),
@@ -180,10 +198,11 @@ function telaMapa() {
     h('div', { class: 'mapa-cab largura' },
       h('div', {}, h('h1', { tabindex: '-1' }, t('mapaTitulo')), h('p', {}, t('mapaIntro')),
         h('p', { class: 'small diag-link' }, ic('luz'), ' ', h('a', { href: '#/diagnostico' }, st.diagnosticoFeito ? t('diagRefazer') : t('diagConvite')))),
-      h('div', { class: 'mapa-sepia' }, fala('sepia', prox ? { pt: `Próxima parada: ${prox.titulo.pt}. O que você espera encontrar lá?`, en: `Next stop: ${prox.titulo.en}. What do you expect to find there?` } : { pt: 'Você recuperou todas as capacidades do observatório. Que tal refazer uma transferência para ver o quanto ficou?', en: 'You have restored every capability of the observatory. How about redoing a transfer to see how much stuck?' }, C.personagens), destaque)),
-    cartaoRevisao(C),
+      h('div', { class: 'mapa-sepia' }, escotilhaSepia('grande'), fala('sepia', prox ? { pt: `Próxima parada: ${prox.titulo.pt}. O que você espera encontrar lá?`, en: `Next stop: ${prox.titulo.en}. What do you expect to find there?` } : { pt: 'Você recuperou todas as capacidades do observatório. Que tal refazer uma transferência para ver o quanto ficou?', en: 'You have restored every capability of the observatory. How about redoing a transfer to see how much stuck?' }, C.personagens), destaque)),
+    painelInstrumentos(),
     painelConquistas(),
-    h('div', { class: 'largura' }, secoes));
+    h('div', { class: 'largura observatorio' }, secoes));
+  app.querySelectorAll('.modulos').forEach(tubos);
 }
 
 function cartaoMundo(w, st) {
@@ -196,9 +215,9 @@ function cartaoMundo(w, st) {
   const etapaAtual = passo ? Math.max(1, Math.min(etapasDe(m), passo)) : 0;
   const sabe = m && E.sabePeloDiagnostico(m.id);
   const estadoTxt = concl ? t('concluida') : passo ? t('emAndamento', { a: etapaAtual, b: etapasDe(m) }) : sabe ? t('jaSei') : jogavel ? t('jogavel') : t('planejado');
-  return h('li', { class: `modulo ${jogavel ? 'jogavel' : 'planejado'} ${concl ? 'concluido' : ''} ${sabe ? 'sabido' : ''}` },
+  return h('li', { class: `modulo ${jogavel ? 'jogavel' : 'planejado'} ${concl ? 'concluido' : ''} ${passo ? 'em-andamento' : ''} ${sabe ? 'sabido' : ''}` },
     h('a', { href: jogavel ? `#/missao/${m.id}` : `#/mundo/${w.id}`, class: 'modulo-link' },
-      h('span', { class: 'mod-num', 'aria-hidden': 'true' }, String(w.n).padStart(2, '0')),
+      h('span', { class: 'mod-porta', 'aria-hidden': 'true' }, h('span', { class: 'mod-num' }, String(w.n).padStart(2, '0')), h('i', { class: 'mod-luz' })),
       h('span', { class: 'mod-corpo' },
         h('span', { class: 'mod-nome' }, h('span', { class: 'sr' }, `${t('mundo')} ${w.n}: `), w.nome),
         h('span', { class: 'mod-comp' }, tx(w.competencia)),
@@ -354,6 +373,16 @@ function abrirAjustes() {
 function navegar(r) { location.hash = `#/${r}`; }
 
 function rotear() {
+  rotearTela();
+  // Telas de leitura (caderno, biblioteca, revisão, diagnóstico, certificado, sobre): um painel do casco com a Sepia na escotilha.
+  const painel = app.querySelector('main > article.largura, main > div.largura.estreita, main > div.largura.biblioteca');
+  if (painel && !app.querySelector('.missao, .abertura')) {
+    painel.classList.add('casco');
+    if (!painel.querySelector(':scope > .escotilha')) painel.prepend(escotilhaSepia('casco-sepia'));
+  }
+}
+
+function rotearTela() {
   const partes = location.hash.replace(/^#\/?/, '').split('/');
   const [rota, arg, extra] = partes;
   document.querySelectorAll('dialog').forEach(d => d.remove());
