@@ -7,6 +7,7 @@ import * as E from './estado.js';
 import { TIPOS } from './missoes/index.js';
 import { seloSVG } from './conquistas.js';
 import { ev } from './metricas.js';
+import { escotilhaSepia, instrumentosBancada } from './observatorio.js';
 
 // Lembrete na agenda: evento às 19h do dia escolhido, com link para continuar.
 function baixarLembrete(dias, proxima) {
@@ -84,7 +85,14 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
     h('section', { class: 'cartao-lateral' }, h('h2', {}, ic('luz'), t('pistas')), caixaPistas),
     h('section', { class: 'cartao-lateral' }, h('h2', {}, t('registro')), listaRegistro));
 
-  limpar(raiz).append(h('div', { class: 'missao' }, topo, h('div', { class: 'missao-corpo' }, bancada, lateral)));
+  // Painel de instrumentos da bancada: lâmpadas, leitura da etapa e a escotilha da Sepia (decorativo; a trilha já diz a etapa).
+  const leituraEtapa = h('span', { class: 'lcd' });
+  const painelBancada = h('div', { class: 'bancada-painel', 'aria-hidden': 'true' },
+    h('span', { class: 'lampadas' }, h('i'), h('i'), h('i')),
+    h('span', { class: 'bancada-rotulo' }, `${t('bancadaRotulo')} · ${t('mundo')} ${String(def.mundo).padStart(2, '0')}`),
+    leituraEtapa,
+    escotilhaSepia('bancada-sepia'));
+  limpar(raiz).append(h('div', { class: 'missao' }, topo, h('div', { class: 'missao-corpo' }, h('div', { class: 'estacao' }, painelBancada, bancada, h('div', { class: 'bancada-borda', 'aria-hidden': 'true' }, instrumentosBancada())), lateral)));
 
   function log(texto) {
     const vazio = listaRegistro.querySelector('.vazio');
@@ -100,6 +108,9 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
       li.className = i < idx || (idx < 0 && atual > 0 && passos[atual].fase !== 'abertura') ? 'feito' : i === idx ? 'atual' : '';
       if (i === idx) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
     });
+    const feitas = [...progresso.children].filter(li => li.classList.contains('feito')).length;
+    const fase = passos[atual].fase;
+    leituraEtapa.textContent = fase === 'abertura' ? t('lcdAbertura') : fase === 'caderno' ? t('lcdCaderno') : fase === 'resultado' ? t('lcdResultado') : `${t('lcdEtapa')} ${Math.min(feitas + 1, contagem.length)}/${contagem.length}`;
   }
 
   // ---------- pistas em três níveis ----------

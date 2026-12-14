@@ -20,7 +20,7 @@ const feito=()=>({etapas:{},transf:{ok:true,demo:false,em:1},caderno:{ok:true},e
     ok(await p.getByRole('link',{name:/Continuar de onde parou: A leitura que dobrou/}).count()===1,'mapa oferece continuar de onde parou');
     ok(await p.getByText(/Em andamento · etapa 1 de 4/).count()===1,'cartão mostra em andamento');
     ok(await p.locator('progress').count()===3,'barra de progresso nos três atos');
-    ok(await p.locator('.selo').count()===5,'cinco selos no mapa');
+    ok(await p.locator('.vitrine').count()===5,'cinco selos (frascos na vitrine) no mapa');
     await p.getByRole('link',{name:/Continuar de onde parou/}).click();await p.waitForTimeout(300);
     ok(await p.locator('.aviso-retomada').count()===1,'avisa que está retomando');
     ok((await p.locator('#titulo-etapa').textContent())===etapa1,'voltou para a mesma etapa: '+etapa1);

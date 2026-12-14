@@ -180,12 +180,24 @@ export function fala(quem, texto, personagens) {
       h('p', {}, tx(texto))));
 }
 
+// A Sepia, na escotilha, reage ao retorno: muda de cor como uma sépia de verdade (decorativo).
+let temporizadorSepia;
+export function reagirSepia(tipo) {
+  const humor = { ok: 'feliz', nao: 'tinta', quase: 'curiosa' }[tipo];
+  if (!humor) return;
+  const todas = document.querySelectorAll('.escotilha');
+  todas.forEach(e => { e.dataset.humor = ''; void e.offsetWidth; e.dataset.humor = humor; });
+  clearTimeout(temporizadorSepia);
+  temporizadorSepia = setTimeout(() => todas.forEach(e => { e.dataset.humor = ''; }), 1800);
+}
+
 // Caixa de retorno (feedback) com estado: ok, quase, nao, info
 export function retorno(tipo, titulo, texto) {
   const cls = { ok: 'ret-ok', quase: 'ret-quase', nao: 'ret-nao', info: 'ret-info' }[tipo] || 'ret-info';
   const box = h('div', { class: `retorno ${cls}`, role: tipo === 'info' ? 'status' : 'alert' },
     titulo ? h('strong', {}, titulo) : null,
     texto ? h('p', {}, texto) : null);
+  setTimeout(() => reagirSepia(tipo), 0);
   return box;
 }
 
