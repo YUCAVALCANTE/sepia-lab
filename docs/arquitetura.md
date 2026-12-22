@@ -34,6 +34,12 @@ js/grafico.js              gráficos SVG feitos à mão (pontos, dispersão, bar
 js/audio.js                sons sintetizados com WebAudio: fundo do mar e efeitos, sem arquivos de áudio
 js/logica.js               regras de avaliação puras, testadas no Node (sem nada de tela)
 js/motor.js                o fluxo de uma missão: abertura → etapas → transferência → caderno → resultado
+js/observatorio.js         peças do Observatório Nereida: tubos do mapa, mostradores, frascos dos selos,
+                           escotilha da Sepia e instrumentos da bancada
+js/oficina.js              tela da oficina livre de cada mundo (#/oficina/<n>): controles, resultado ao vivo,
+                           ideias para testar e anotação (sem certo nem errado, sem XP)
+js/oficinas.js             as 18 oficinas: controles, cálculo do resultado e ideias, com dados simulados fixos
+js/oficina-graficos.js     barras, pontos e séries pequenos das oficinas (decorativos; a leitura em texto diz o mesmo)
 js/missoes/*.js            um arquivo por tipo de missão (rota, alarme, distribuicao, lumen, detector)
                            e investigacao.js, o motor genérico que monta missões só a partir do JSON
 conteudo/mundos.json       os 18 mundos, 3 eixos e a ordem sugerida das missões

@@ -15,6 +15,7 @@ function novo() {
     notas: {},
     revisao: {}, // itemId -> {b: caixa 0..5, t: dia da última resposta, e: erros}
     meta: { porSemana: 0, dias: [] }, // meta semanal opcional e dias (número) com atividade
+    oficinas: {}, // mundo -> {ideias: [índices testados], nota, visitas, em} (oficinas livres; não dão XP)
     diagnostico: {}, // missão -> dia em que a pessoa mostrou no diagnóstico que já sabe (não conta como concluída)
     xp: 0,
     ultima: null,
@@ -55,7 +56,7 @@ export function salvar() {
 // ---------- progresso na nuvem ----------
 // Só o progresso vai para a conta; idioma e ajustes são do aparelho.
 export function progresso() {
-  return { versao: VERSAO, missoes: E.missoes, notas: E.notas, revisao: E.revisao, meta: E.meta, diagnostico: E.diagnostico, xp: E.xp, viuAbertura: E.viuAbertura };
+  return { versao: VERSAO, missoes: E.missoes, notas: E.notas, revisao: E.revisao, meta: E.meta, diagnostico: E.diagnostico, oficinas: E.oficinas, xp: E.xp, viuAbertura: E.viuAbertura };
 }
 
 const melhorReg = (a, b) => !a ? b : !b ? a : (a.demo && !b.demo) ? b : (b.demo && !a.demo) ? a : (a.em || 0) <= (b.em || 0) ? a : b;
@@ -93,7 +94,13 @@ export function juntarProgresso(nuvem) {
   const nm = nuvem.meta || {};
   const meta = { porSemana: E.meta?.porSemana || nm.porSemana || 0, dias: [...new Set([...(nm.dias || []), ...(E.meta?.dias || [])])].sort((a, b) => a - b).slice(-120), xpRevisao: Math.max(E.meta?.xpRevisao || 0, nm.xpRevisao || 0) };
   const diagnostico = { ...(nuvem.diagnostico || {}), ...(E.diagnostico || {}) };
-  E.missoes = missoes; E.notas = notas; E.revisao = revisao; E.meta = meta; E.diagnostico = diagnostico;
+  const oficinas = { ...(nuvem.oficinas || {}) };
+  Object.entries(E.oficinas || {}).forEach(([k, o]) => {
+    const n = oficinas[k] || {};
+    oficinas[k] = { ...n, ...o, ideias: [...new Set([...(n.ideias || []), ...(o.ideias || [])])].sort((a, b) => a - b),
+      nota: (o.em || 0) >= (n.em || 0) ? (o.nota || n.nota || '') : (n.nota || o.nota || ''), visitas: Math.max(o.visitas || 0, n.visitas || 0), em: Math.max(o.em || 0, n.em || 0) };
+  });
+  E.missoes = missoes; E.notas = notas; E.revisao = revisao; E.meta = meta; E.diagnostico = diagnostico; E.oficinas = oficinas;
   E.xp = Object.values(missoes).reduce((s, m) => s + (m.xp || 0), 0) + (meta.xpRevisao || 0);
   E.viuAbertura = !!(E.viuAbertura || nuvem.viuAbertura);
   salvar();
