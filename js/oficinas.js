@@ -300,7 +300,7 @@ export const OFICINAS = [
       const m = media(dados), md = mediana(dados), dp = Math.sqrt(media(dados.map(x => (x - m) ** 2)));
       return {
         leitura: L(`Média: ${n1(m)} min. Mediana: ${n1(md)} min.${v.dp ? ` Desvio-padrão: ${n1(dp)} min.` : ''}`, `Mean: ${n1(m)} min. Median: ${n1(md)} min.${v.dp ? ` Standard deviation: ${n1(dp)} min.` : ''}`),
-        visual: [pontos(dados.map((x, i) => ({ x, y: 0, g: i === 6 ? 1 : 0 })), { min: 0, max: 120, uma: true, marcas: [{ x: m, nome: L('média', 'mean'), classe: 'm-coral' }, { x: md, nome: L('mediana', 'median'), classe: 'm-ambar' }], rotuloX: L('atraso (min)', 'delay (min)') })],
+        visual: [pontos(dados.map((x, i) => ({ x, y: 0, g: i === 6 ? 1 : 0 })), { min: 0, max: 120, uma: true, marcas: [{ x: m, nome: L('média', 'mean'), classe: 'mk-coral' }, { x: md, nome: L('mediana', 'median'), classe: 'mk-ambar' }], rotuloX: L('atraso (min)', 'delay (min)') })],
         sinais: { m, md, dp },
       };
     },
@@ -415,7 +415,7 @@ export const OFICINAS = [
       const erros = d.filter(p => (p.tam >= v.lim ? 1 : 0) !== p.rotulo).length;
       return {
         leitura: L(`Com limite em ${v.lim} cm, a regra erra ${erros} de ${d.length} peixes.${mem.aprendido ? ` O modelo aprendeu ${mem.aprendido} cm.` : ''}`, `With the limit at ${v.lim} cm, the rule gets ${erros} of ${d.length} fish wrong.${mem.aprendido ? ` The model learned ${mem.aprendido} cm.` : ''}`),
-        visual: [pontos(d.map(p => ({ x: p.tam, y: 0, g: p.rotulo })), { min: 5, max: 50, uma: true, marcas: [{ x: v.lim, nome: L('limite', 'limit'), classe: 'm-ambar' }], rotuloX: L('tamanho (cm)', 'size (cm)'), legenda: [L('rotulado pequeno', 'labelled small'), L('rotulado grande', 'labelled large')] })],
+        visual: [pontos(d.map(p => ({ x: p.tam, y: 0, g: p.rotulo })), { min: 5, max: 50, uma: true, marcas: [{ x: v.lim, nome: L('limite', 'limit'), classe: 'mk-ambar' }], rotuloX: L('tamanho (cm)', 'size (cm)'), legenda: [L('rotulado pequeno', 'labelled small'), L('rotulado grande', 'labelled large')] })],
         sinais: { erros },
       };
     },

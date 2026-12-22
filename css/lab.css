@@ -963,9 +963,9 @@ html.contraste .casco { background: #fff; box-shadow: 0 0 0 3px #000; }
 .of-ref { stroke: var(--coral-txt); stroke-width: 2; stroke-dasharray: 6 4; }
 .of-reta { stroke: var(--ambar-txt); stroke-width: 3; }
 .of-marca { stroke-width: 2.5; stroke-dasharray: 5 4; stroke: var(--ink); }
-.of-marca.m-coral { stroke: var(--coral-txt); } .of-marca.m-ambar { stroke: var(--ambar-txt); }
+.of-marca.mk-coral { stroke: var(--coral-txt); } .of-marca.mk-ambar { stroke: var(--ambar-txt); }
 .of-marca-txt { font: 700 12px var(--sans); fill: var(--ink); }
-.of-marca-txt.m-coral { fill: var(--coral-txt); } .of-marca-txt.m-ambar { fill: var(--ambar-txt); }
+.of-marca-txt.mk-coral { fill: var(--coral-txt); } .of-marca-txt.mk-ambar { fill: var(--ambar-txt); }
 .of-txt { font: 500 12px var(--mono); fill: #4D5F63; }
 .of-rotulo { font: 700 13px var(--sans); fill: var(--ink); }
 .of-pt { stroke: var(--papel); stroke-width: 2; }
