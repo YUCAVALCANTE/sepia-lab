@@ -8,6 +8,7 @@ import { iniciarConta, botaoConta } from './conta.js';
 import { progressoConquistas, seloSVG } from './conquistas.js';
 import { cartaoRevisao, telaRevisao, itensDevidos } from './revisao.js';
 import { tubos, mostrador, vitrine, escotilhaSepia } from './observatorio.js';
+import { telaOficina, resumoOficina, oficinaDoMundo } from './oficina.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaDiagnostico } from './diagnostico.js';
 import { telaCertificado, eixoCompleto, baixarPortfolio, cursoCompleto } from './certificado.js';
@@ -229,7 +230,15 @@ function cartaoMundo(w, st) {
       const r = st.missoes[x.id];
       const est = r?.concluida ? t('concluida') : r?.passo ? t('emAndamento', { a: Math.max(1, Math.min(etapasDe(x), r.passo)), b: etapasDe(x) }) : t('minutos', { n: x.duracao });
       return h('a', { class: `modulo-extra${r?.concluida ? ' feito' : ''}`, href: `#/missao/${x.id}` }, ic(r?.concluida ? 'ok' : 'seta'), h('span', {}, x.integradora ? `${t('integradora')}: ${tx(x.titulo)}` : tx(x.titulo)), h('small', {}, est));
-    }));
+    }),
+    // oficina livre do mundo: sem certo nem errado
+    (() => {
+      const o = resumoOficina(w.n);
+      if (!o) return null;
+      const tudo = o.feitas === o.total;
+      return h('a', { class: `modulo-extra oficina-link${tudo ? ' feito' : ''}`, href: `#/oficina/${w.n}` }, ic(tudo ? 'ok' : 'onda'),
+        h('span', {}, h('span', { class: 'sr' }, `${t('mundo')} ${w.n}: `), t('ofMapa')), h('small', {}, o.feitas ? t('ofMapaIdeias', { a: o.feitas, b: o.total }) : t('ofMapaTx')));
+    })());
 }
 
 function telaMundo(id) {
@@ -268,7 +277,17 @@ function telaCaderno() {
     h('h1', { tabindex: '-1' }, t('cadernoTitulo')),
     h('p', {}, t('cadernoGeralIntro')),
     feitas.length ? h('div', { class: 'acoes esq' }, h('button', { class: 'btn alt mini', onclick: () => exportarCaderno(feitas) }, ic('baixar'), t('exportar')), h('button', { class: 'btn alt mini', onclick: () => baixarPortfolio(C) }, ic('baixar'), t('portBaixar'))) : null,
-    entradas.length ? entradas : h('p', { class: 'vazio' }, t('cadernoVazio'))));
+    entradas.length ? entradas : h('p', { class: 'vazio' }, t('cadernoVazio')),
+    notasOficinas()));
+}
+
+function notasOficinas() {
+  const ofs = E.estado().oficinas || {};
+  const com = C.mundos.filter(w => ofs[w.n]?.nota?.trim());
+  if (!com.length) return null;
+  return h('section', { class: 'notas-oficinas' }, h('h2', {}, t('ofCaderno')), com.map(w => h('article', { class: 'entrada-caderno' },
+    h('p', { class: 'kicker' }, `${t('mundo')} ${String(w.n).padStart(2, '0')} · ${t('ofLivre')}`),
+    h('h3', {}, tx(oficinaDoMundo(w.n).titulo)), h('p', { class: 'notas' }, ofs[w.n].nota))));
 }
 
 function exportarCaderno(feitas) {
@@ -395,6 +414,7 @@ function rotearTela() {
   if (rota === 'sobre') return telaSobre();
   if (rota === 'diagnostico') { pagina('mapa'); document.title = `${t('diagTitulo')} · Sepia.lab`; return telaDiagnostico(app.querySelector('main'), C, { aoSair: () => navegar('mapa') }); }
   if (rota === 'certificado') { pagina('mapa'); document.title = `${t('certTitulo')} · Sepia.lab`; return telaCertificado(app.querySelector('main'), C, arg); }
+  if (rota === 'oficina' && oficinaDoMundo(arg)) { pagina('mapa'); const d = oficinaDoMundo(arg); document.title = `${tx(d.titulo)} · ${t('ofLivre')} · Sepia.lab`; return telaOficina(app.querySelector('main'), C, arg); }
   if (rota === 'revisao') { pagina('mapa'); document.title = `${t('revTitulo')} · Sepia.lab`; return telaRevisao(app.querySelector('main'), C, { aoSair: () => navegar('mapa') }); }
   if (rota === 'missao' && C.missoes[arg]) {
     E.estado().viuAbertura = true; E.salvar();

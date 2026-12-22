@@ -9,7 +9,7 @@ const resultado={};
 for (const modo of ['normal','contraste','movel','320px']){
 const p=await b.newPage(modo==='movel'?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,bypassCSP:true}:modo==='320px'?{viewport:{width:320,height:640},isMobile:true,hasTouch:true,bypassCSP:true}:{viewport:{width:1280,height:900},bypassCSP:true});
 await p.addInitScript(m=>localStorage.setItem('sepia-lab:v1',JSON.stringify({versao:2,lang:'pt',viuAbertura:true,ajustes:{movimento:true,ambiente:false,efeitos:false,contraste:m==='contraste'}})),modo);
-const telas=['#/inicio','#/mapa','#/revisao','#/diagnostico','mundos/decomposicao-e-algoritmos/','mundos/etica-limites-monitoramento-e-projeto-final/','#/sobre','#/biblioteca','#/caderno','#/mundo/signal',...mundos.ordemSugerida.flatMap(id=>['#/missao/'+id,'#/missao/'+id+'@etapa'])];
+const telas=['#/inicio','#/mapa','#/revisao','#/diagnostico','mundos/decomposicao-e-algoritmos/','mundos/etica-limites-monitoramento-e-projeto-final/','#/sobre','#/biblioteca','#/caderno','#/mundo/signal',...Array.from({length:18},(_,i)=>'#/oficina/'+(i+1)),...mundos.ordemSugerida.flatMap(id=>['#/missao/'+id,'#/missao/'+id+'@etapa'])];
 for(const h of telas){
   await p.goto(BASE+h.replace('@etapa',''));await p.waitForTimeout(350);
   // nas missões, passa da abertura para a lição curta e, em '@etapa', pula a lição até a primeira etapa

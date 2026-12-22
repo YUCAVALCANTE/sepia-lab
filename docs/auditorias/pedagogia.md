@@ -22,7 +22,7 @@ Referência: GDD do Sepia.lab v1.0 (competências e critérios de domínio dos 1
 
 ## Escolhas e limites
 
-- **Uma missão por mundo.** O GDD prevê lições curtas, oficina e investigação; aqui cada mundo tem uma investigação completa (3 etapas, transferência e caderno, 7 a 12 minutos). Lições curtas extras e revisão espaçada ficam para a próxima versão (ver `docs/roadmap.md`).
+- **Uma missão por mundo.** O GDD prevê lições curtas, oficina e investigação; aqui cada mundo tem uma investigação completa (3 etapas, transferência e caderno, 7 a 12 minutos). Depois vieram a lição curta antes de cada investigação, a revisão espaçada e a oficina livre de cada mundo (`#/oficina/<n>`), em que a pessoa manipula o conceito sem nota antes ou depois da investigação.
 - **Código opcional respeitado:** o pseudocódigo aparece como representação para ler e rastrear; ninguém precisa escrever sintaxe.
 - **Equívocos atacados de propósito:** `+` que concatena texto, laço sem término, divisão por tamanho fixo, valor inicial que inventa dados, coletar onde é fácil, apagar o que é estranho, confundir P(A|B) com P(B|A), falácia do apostador, efeito sem incerteza, IA onde uma regra basta, modelo pior que a referência, agrupar sem padronizar, fluência como verdade, média que esconde um grupo.
 

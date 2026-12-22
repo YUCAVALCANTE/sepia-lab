@@ -377,6 +377,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
       novasConquistas(),
       proxima && def.gancho ? h('section', { class: 'gancho' }, h('h3', {}, t('enquantoIsso')), fala(def.gancho.quem, def.gancho.texto, personagens)) : null,
       quandoVolta(),
+      h('p', { class: 'of-res-link' }, ic('onda'), ' ', h('a', { href: `#/oficina/${def.mundo}` }, t('ofResLink'))),
       h('div', { class: 'acoes' },
         proxima ? h('a', { class: 'btn', href: `#/missao/${proxima.id}` }, t('proxima', { m: tx(proxima.titulo) }), ic('seta')) : null,
         h('a', { class: 'btn alt', href: `#/missao/${def.id}/transferencia` }, t('refazerTransf')),

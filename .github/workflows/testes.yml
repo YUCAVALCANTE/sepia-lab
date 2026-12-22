@@ -68,3 +68,5 @@ jobs:
         run: node testes/e2e/marcos.cjs
       - name: Certificado do curso com código de validação
         run: node testes/e2e/certificado-codigo.cjs
+      - name: Oficinas livres (18 mundos, todas as ideias alcançáveis)
+        run: node testes/e2e/oficinas.cjs

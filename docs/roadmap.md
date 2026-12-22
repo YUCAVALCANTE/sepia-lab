@@ -34,7 +34,7 @@ O MVP pedia seis mundos centrais; a versão 1.0 foi direto aos dezoito.
 - [x] Lição curta com exemplo resolvido antes de cada investigação
 - [x] Selos por ato, certificado por ato e portfólio exportável
 - [x] Métricas anônimas e opcionais com números abertos (`numeros.html`)
-- [ ] Oficinas livres por mundo, além da investigação
+- [x] Oficinas livres por mundo, além da investigação: 18 instrumentos sem certo nem errado, com ideias opcionais para testar e anotação no caderno
 - [ ] Revisão pedagógica por professores e testes de usabilidade e com leitores de tela, com pessoas
 
 ## Expansão
