@@ -7,7 +7,7 @@ import * as E from './estado.js';
 import { TIPOS } from './missoes/index.js';
 import { seloSVG } from './conquistas.js';
 import { ev } from './metricas.js';
-import { escotilhaSepia, instrumentosBancada } from './observatorio.js';
+import { escotilhaSepia, peDaBancada } from './observatorio.js';
 
 // Lembrete na agenda: evento às 19h do dia escolhido, com link para continuar.
 function baixarLembrete(dias, proxima) {
@@ -92,7 +92,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
     h('span', { class: 'bancada-rotulo' }, `${t('bancadaRotulo')} · ${t('mundo')} ${String(def.mundo).padStart(2, '0')}`),
     leituraEtapa,
     escotilhaSepia('bancada-sepia'));
-  limpar(raiz).append(h('div', { class: 'missao' }, topo, h('div', { class: 'missao-corpo' }, h('div', { class: 'estacao' }, painelBancada, bancada, h('div', { class: 'bancada-borda', 'aria-hidden': 'true' }, instrumentosBancada())), lateral)));
+  limpar(raiz).append(h('div', { class: 'missao' }, topo, h('div', { class: 'missao-corpo' }, h('div', { class: 'estacao' }, painelBancada, bancada, peDaBancada(def.mundo)), lateral)));
 
   function log(texto) {
     const vazio = listaRegistro.querySelector('.vazio');

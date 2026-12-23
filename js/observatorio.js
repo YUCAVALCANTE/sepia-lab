@@ -1,46 +1,65 @@
 // Sepia.lab: peças visuais do Observatório Nereida, que fazem cada tela parecer um lugar e não um formulário.
-// Tubos entre os módulos do mapa, mostradores de instrumentos, vitrines de amostras (selos)
+// Pranchas de zoologia no mapa (um espécime por mundo, em pontilhado: ferramentas/arte/pontilhado.js), rota da sonda entre elas, mostradores de instrumentos, vitrines de amostras (selos)
 // e a escotilha da Sepia, que reage aos acertos e erros. Tudo é decorativo (aria-hidden):
 // a informação continua no texto ao lado de cada peça.
 import { h, s, srcSepia } from './ui.js';
+import { L } from './i18n.js';
 
-// ---------- tubos entre os módulos ----------
-// Desenha um SVG atrás da lista de módulos ligando cada escotilha à seguinte.
-// Na mesma linha: tubo reto na altura das escotilhas. Mudando de linha: desce pelo vão entre as linhas.
-// O trecho que sai de um módulo concluído leva bolhas âmbar (a energia já voltou até ali).
-export function tubos(lista) {
-  const svg = s('svg', { class: 'tubos', 'aria-hidden': 'true', focusable: 'false' });
+// ---------- espécimes ----------
+// Cada mundo tem um bicho real que faz lembrar o assunto (a vieira abre e fecha como uma porta lógica,
+// o isópode é o "bug" do Debug, o ouriço tem um espinho fora da curva em Distribution).
+const ESPECIES = [
+  ['peixe-lanterna', 'lanternfish', 'Myctophum punctatum'],
+  ['água-viva-coroa', 'crown jellyfish', 'Atolla wyvillei'],
+  ['vieira', 'great scallop', 'Pecten maximus'],
+  ['cavalo-marinho', 'longsnout seahorse', 'Hippocampus reidi'],
+  ['cesto-de-vênus', 'Venus’ flower basket', 'Euplectella aspergillum'],
+  ['isópode-gigante', 'giant isopod', 'Bathynomus giganteus'],
+  ['radiolário', 'radiolarian', 'Hexacontium sp.'],
+  ['camarão-limpador', 'cleaner shrimp', 'Lysmata amboinensis'],
+  ['ouriço-de-espinhos-longos', 'long-spined urchin', 'Diadema antillarum'],
+  ['cone-têxtil', 'textile cone', 'Conus textile'],
+  ['bolacha-do-mar', 'keyhole sand dollar', 'Mellita quinquiesperforata'],
+  ['estrela-do-mar', 'common starfish', 'Asterias rubens'],
+  ['golfinho-nariz-de-garrafa', 'bottlenose dolphin', 'Tursiops truncatus'],
+  ['tamboril-de-profundidade', 'black seadevil', 'Melanocetus johnsonii'],
+  ['dragão-azul', 'blue dragon', 'Glaucus atlanticus'],
+  ['límulo', 'horseshoe crab', 'Limulus polyphemus'],
+  ['estrela-cesto', 'basket star', 'Gorgonocephalus caputmedusae'],
+  ['baleia-jubarte', 'humpback whale', 'Megaptera novaeangliae'],
+];
+const dois = n => String(n).padStart(2, '0');
+export const atoDoMundo = n => Math.ceil(n / 6);
+export function especime(n, classe = '') {
+  return h('img', { class: `especime ${classe}`.trim(), src: `img/pranchas/mundo-${dois(n)}.webp`, alt: '', width: 500, height: 500, decoding: 'async', draggable: 'false' });
+}
+export function legendaEspecime(n) {
+  const [pt, en, latim] = ESPECIES[n - 1];
+  return h('span', { class: 'mod-especie' }, L(pt, en), ' · ', h('i', { lang: 'la' }, latim));
+}
+
+// ---------- rota da sonda ----------
+// Linha tracejada de sondagem que passa de um espécime ao vizinho, atrás deles.
+// O trecho que sai de um mundo concluído fica âmbar.
+export function rota(lista) {
+  const svg = s('svg', { class: 'rota', 'aria-hidden': 'true', focusable: 'false' });
   lista.prepend(svg);
   const desenhar = () => {
     const base = lista.getBoundingClientRect();
     if (!base.width) return;
-    const itens = [...lista.querySelectorAll(':scope > .modulo')];
-    const pts = itens.map(li => {
-      const r = li.getBoundingClientRect();
-      const porta = li.querySelector('.mod-porta')?.getBoundingClientRect() || r;
-      return { x: porta.left + porta.width / 2 - base.left, y: porta.top + porta.height / 2 - base.top,
-        top: r.top - base.top, bottom: r.bottom - base.top, left: r.left - base.left, right: r.right - base.left,
-        feito: li.classList.contains('concluido') };
+    const pts = [...lista.querySelectorAll(':scope > .modulo')].map(li => {
+      const r = li.querySelector('.mod-porta').getBoundingClientRect();
+      return { e: r.left - base.left, d: r.right - base.left, y: r.top + r.height / 2 - base.top, feito: li.classList.contains('concluido') };
     });
     svg.setAttribute('viewBox', `0 0 ${base.width} ${base.height}`);
     svg.setAttribute('width', base.width); svg.setAttribute('height', base.height);
     svg.replaceChildren();
-    for (let i = 0; i < pts.length - 1; i++) {
-      const a = pts[i], b = pts[i + 1];
-      let d;
-      if (Math.abs(a.y - b.y) < 4) d = `M${a.x} ${a.y} H${b.x}`;
-      else {
-        const meio = (a.bottom + b.top) / 2, raio = 14;
-        const dir = b.x < a.x ? -1 : 1;
-        const curva = Math.min(raio, Math.abs(b.x - a.x) / 2);
-        d = `M${a.x} ${a.bottom - 6} V${meio - curva} Q${a.x} ${meio} ${a.x + dir * curva} ${meio} H${b.x - dir * curva} Q${b.x} ${meio} ${b.x} ${meio + curva} V${b.top + 6}`;
-      }
-      svg.append(
-        s('path', { d, class: 'tubo-casca' }),
-        s('path', { d, class: 'tubo-vidro' }),
-        s('path', { d, class: 'tubo-brilho' }),
-        a.feito ? s('path', { d, class: 'tubo-fluxo' }) : null);
-    }
+    pts.slice(1).forEach((b, i) => {
+      const a = pts[i];
+      if (b.e < a.d + 20) return; // outra linha da prancha
+      const x0 = a.d + 8, x1 = b.e - 8, m = (x0 + x1) / 2;
+      svg.append(s('path', { d: `M${x0} ${a.y} C${m} ${a.y} ${m} ${b.y} ${x1} ${b.y}`, class: a.feito ? 'feita' : '' }), s('circle', { cx: x1, cy: b.y, r: 4, class: a.feito ? 'feita' : '' }));
+    });
   };
   const ro = new ResizeObserver(() => requestAnimationFrame(desenhar));
   ro.observe(lista);
@@ -93,33 +112,15 @@ export function vitrine(c, seloSVG, nome, estadoTxt) {
 export function escotilhaSepia(classe = '') {
   return h('span', { class: `escotilha ${classe}`.trim(), 'aria-hidden': 'true' },
     h('span', { class: 'escotilha-vidro' },
-      h('img', { class: 'sepia-viva', src: srcSepia(true), alt: '', width: 96, height: 96, draggable: 'false' }),
+      h('img', { class: 'sepia-viva', src: srcSepia(), alt: '', width: 860, height: 475, draggable: 'false' }),
       h('span', { class: 'tinta' }, h('i'), h('i'), h('i'))),
     ...[0, 1, 2, 3, 4, 5].map(i => h('i', { class: 'rebite', style: `--r:${i * 60}deg` })));
 }
 
 export { reagirSepia } from './ui.js';
 
-// ---------- instrumentos sobre a bancada (decorativo) ----------
-// Erlenmeyer com bolhas, estante de tubos de ensaio e um microscópio de latão.
-export function instrumentosBancada() {
-  return s('svg', { class: 'instrumentos-bancada', viewBox: '0 0 240 80', 'aria-hidden': 'true', focusable: 'false' },
-    // erlenmeyer
-    s('path', { d: 'M22 10h14v18l16 40a6 6 0 0 1-5.5 8h-35a6 6 0 0 1-5.5-8l16-40z', class: 'i-vidro' }),
-    s('path', { d: 'M14.5 52h43l5 12a6 6 0 0 1-5.5 8h-42a6 6 0 0 1-5.5-8z', class: 'i-liquido-petroleo', transform: 'translate(0 2) scale(1 .9)', 'transform-origin': '36 76' }),
-    s('circle', { cx: 30, cy: 62, r: 2.2, class: 'i-bolha' }), s('circle', { cx: 40, cy: 66, r: 1.6, class: 'i-bolha b2' }), s('circle', { cx: 35, cy: 58, r: 1.3, class: 'i-bolha b3' }),
-    s('rect', { x: 20, y: 6, width: 18, height: 6, rx: 2, class: 'i-latao' }),
-    // estante de tubos
-    s('rect', { x: 78, y: 44, width: 62, height: 6, rx: 2, class: 'i-latao' }),
-    s('rect', { x: 78, y: 70, width: 62, height: 6, rx: 2, class: 'i-latao' }),
-    s('rect', { x: 81, y: 44, width: 4, height: 32, class: 'i-latao' }), s('rect', { x: 133, y: 44, width: 4, height: 32, class: 'i-latao' }),
-    ...[0, 1, 2].map(i => s('g', {},
-      s('path', { d: `M${91 + i * 15} 22v38a5 5 0 0 0 10 0V22z`, class: 'i-vidro' }),
-      s('path', { d: `M${91 + i * 15} ${40 + i * 4}v20a5 5 0 0 0 10 0V${40 + i * 4}z`, class: ['i-liquido-ambar', 'i-liquido-coral', 'i-liquido-petroleo'][i] }))),
-    // microscópio
-    s('path', { d: 'M168 76h56v-6h-56z', class: 'i-metal' }),
-    s('path', { d: 'M206 70V40a16 16 0 0 0-16-16', class: 'i-braco' }),
-    s('rect', { x: 176, y: 8, width: 12, height: 34, rx: 3, class: 'i-latao', transform: 'rotate(-18 182 25)' }),
-    s('rect', { x: 186, y: 50, width: 26, height: 4, rx: 1, class: 'i-metal' }),
-    s('circle', { cx: 190, cy: 46, r: 3, class: 'i-luz' }));
+// ---------- pé da bancada (decorativo) ----------
+// O fundo do mar do ato, em pontilhado, com o espécime do mundo.
+export function peDaBancada(n) {
+  return h('div', { class: `bancada-borda fundo-${atoDoMundo(n)}`, 'aria-hidden': 'true' }, especime(n), legendaEspecime(n));
 }

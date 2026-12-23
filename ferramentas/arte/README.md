@@ -2,6 +2,12 @@
 
 As ilustrações são desenhadas por código, para serem reproduzíveis e fáceis de ajustar.
 
+- `pontilhado.js`: a técnica das pranchas de zoologia. Cada bicho entra em três folhas (tom, lavagem de cor e traço) e o tom vira pontos de tinta, mais juntos onde há sombra. Aqui estão os 18 espécimes do mapa, a Sepia, a sonda Echo, a Ada (caranguejo-eremita), a Marea (moreia-pintada), o módulo N-03 e os três fundos do mar.
+- `gerar_pranchas.cjs`: desenha tudo no Chromium do Playwright e grava `img/pranchas/*.webp`.
+  `node ferramentas/arte/gerar_pranchas.cjs` (tudo) ou `node ferramentas/arte/gerar_pranchas.cjs mundo-04 sepia` (só algumas). Depois, `python3 ferramentas/gerar_sw.py`.
+
+Da primeira versão (SVG), guardados como referência:
+
 - `sepia.py`: a Sepia (barbatana ondulada calculada a partir do contorno do manto, braços afinando por curvas de Bézier, cromatóforos, pupila em W).
   Animada (braços, barbatana, olhos, nuvem de cromatóforos, em SMIL): `python3 sepia.py ../../img/sepia.svg --viva`
   Parada (movimento reduzido): `python3 sepia.py ../../img/sepia-parada.svg`

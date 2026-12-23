@@ -4,7 +4,7 @@
 import { t, tx } from './i18n.js';
 import { h, ic, fala, limpar, anunciar, som, tabela, reagirSepia } from './ui.js';
 import * as E from './estado.js';
-import { escotilhaSepia, instrumentosBancada } from './observatorio.js';
+import { escotilhaSepia, peDaBancada } from './observatorio.js';
 import { OFICINAS } from './oficinas.js';
 
 const T = v => (v && typeof v === 'object' ? tx(v) : v ?? '');
@@ -141,7 +141,7 @@ export function telaOficina(main, C, n) {
     h('section', { class: 'cartao-lateral' }, h('h2', {}, t('ofDepois')),
       missao ? h('a', { class: 'btn mini', href: `#/missao/${missao.id}` }, t('ofIrMissao', { m: tx(missao.titulo) }), ic('seta')) : null));
   limpar(main).append(h('div', { class: 'missao oficina-tela' }, topo,
-    h('div', { class: 'missao-corpo' }, h('div', { class: 'estacao' }, painel, bancada, h('div', { class: 'bancada-borda', 'aria-hidden': 'true' }, instrumentosBancada())), lateral)));
+    h('div', { class: 'missao-corpo' }, h('div', { class: 'estacao' }, painel, bancada, peDaBancada(w.n)), lateral)));
   guardar(n, o => { o.visitas = (o.visitas || 0) + 1; });
   desenhar();
 }
