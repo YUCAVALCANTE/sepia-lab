@@ -140,8 +140,8 @@
      },
      {
       "texto": {
-       "pt": "Os sensores mandaram valores errados nos casos curtos.",
-       "en": "The sensors sent wrong values in the short cases."
+       "pt": "Os sensores mandaram valores errados nos casos curtos, e a média saiu errada.",
+       "en": "The sensors sent wrong values in the short cases, so the average came out wrong."
       },
       "ok": false,
       "fb": {
@@ -484,8 +484,8 @@
    },
    {
     "texto": {
-     "pt": "Reescrevendo o programa todo: se mudou, deve ter melhorado.",
-     "en": "By rewriting the whole program: if it changed, it must be better."
+     "pt": "Reescrevendo o programa todo com mais cuidado: se tudo mudou, o erro antigo sumiu junto.",
+     "en": "By rewriting the whole program more carefully: if everything changed, the old error went too."
     },
     "ok": false,
     "fb": {

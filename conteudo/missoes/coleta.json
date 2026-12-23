@@ -175,8 +175,8 @@
      },
      {
       "texto": {
-       "pt": "A baía inteira tem água clara: 50 amostras é bastante.",
-       "en": "The whole bay has clear water: 50 samples is plenty."
+       "pt": "A baía inteira tem água clara: 50 amostras é bastante, e a maioria delas mostrou o mesmo resultado.",
+       "en": "The whole bay has clear water: 50 samples is plenty, and the majority of them showed the very same result."
       },
       "ok": false,
       "fb": {
@@ -479,8 +479,8 @@
     },
     {
      "texto": {
-      "pt": "A baía inteira esquentou 2 °C, porque as 4 regiões foram amostradas.",
-      "en": "The whole bay warmed 2 °C, because all 4 regions were sampled."
+      "pt": "A baía inteira esquentou 2 °C desde o ano passado, porque as 4 regiões foram amostradas e a média deste ano ficou mais alta.",
+      "en": "The whole bay has warmed 2 °C since last year, because all 4 regions were sampled and this year's average came out higher."
      },
      "ok": false,
      "fb": {

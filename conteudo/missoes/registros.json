@@ -351,8 +351,8 @@
      },
      {
       "texto": {
-       "pt": "Preencher com a média das outras, sem avisar.",
-       "en": "Fill in the average of the others, without saying so."
+       "pt": "Preencher com a média das outras leituras da mesma estação, para a tabela ficar completa, sem avisar.",
+       "en": "Fill in the average of the other readings from the same station, so the table is complete, without saying so."
       },
       "ok": false,
       "fb": {
@@ -559,8 +559,8 @@
     },
     {
      "texto": {
-      "pt": "As estações C-1 e C-4 não existem no cadastro.",
-      "en": "Stations C-1 and C-4 aren't in the register."
+      "pt": "As estações C-1 e C-4 não existem no cadastro: foram desligadas, e a junção sempre descarta o que vem de estações antigas do observatório.",
+      "en": "Stations C-1 and C-4 aren't in the register: they were switched off, and the join always discards what comes from old stations."
      },
      "ok": false,
      "fb": {
@@ -626,8 +626,8 @@
    },
    {
     "texto": {
-     "pt": "Tirar também os valores muito diferentes dos outros.",
-     "en": "Also remove values very different from the others."
+     "pt": "Apagar toda linha com problema e tirar também os valores muito diferentes dos outros, para a tabela ficar limpa e fácil de ler.",
+     "en": "Delete every row with a problem and also remove values very different from the others, so the table is clean and easy to read."
     },
     "ok": false,
     "fb": {

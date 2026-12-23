@@ -86,8 +86,8 @@
      },
      {
       "texto": {
-       "pt": "Instalar nas 20 boias mais novas e comparar com as 20 mais velhas.",
-       "en": "Install it on the 20 newest buoys and compare with the 20 oldest."
+       "pt": "Instalar nas 20 boias mais novas, que estão em melhor estado, e comparar o ruído delas com o das 20 mais velhas.",
+       "en": "Install it on the 20 newest buoys, which are in better condition, and compare their noise with that of the 20 oldest ones."
       },
       "ok": false,
       "fb": {
@@ -242,8 +242,8 @@
      },
      {
       "texto": {
-       "pt": "O filtro funciona: o grupo com filtro teve menos ruído.",
-       "en": "The filter works: the filter group had less noise."
+       "pt": "O filtro funciona: o grupo com filtro teve menos ruído, e isso basta para recomendar a instalação em todas as boias.",
+       "en": "The filter works: the filter group had less noise, and that is enough to recommend installing it on every buoy in the fleet."
       },
       "ok": false,
       "fb": {
@@ -339,8 +339,8 @@
     },
     {
      "texto": {
-      "pt": "O resultado é estatisticamente significativo.",
-      "en": "The result is statistically significant."
+      "pt": "O resultado é estatisticamente significativo: num teste com 400 boias, ficou provado que o filtro funciona, então vale a pena comprar já para todas.",
+      "en": "The result is statistically significant: in a trial with 400 buoys, the filter was proven to work, so it is worth buying it for all of them now."
      },
      "ok": false,
      "fb": {
@@ -396,8 +396,8 @@
    },
    {
     "texto": {
-     "pt": "Só o resultado do grupo que recebeu o tratamento.",
-     "en": "Only the result of the treated group."
+     "pt": "Só o resultado do grupo que recebeu o tratamento, com um gráfico bonito e uma frase forte no fim.",
+     "en": "Only the result of the treated group, with a good-looking chart and a strong closing sentence at the end."
     },
     "ok": false,
     "fb": {

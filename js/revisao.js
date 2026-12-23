@@ -120,7 +120,7 @@ export function telaRevisao(main, C, { aoSair }) {
     const prog = h('p', { class: 'rev-prog', 'aria-live': 'polite' }, t('revProg', { a: i + 1, b: total }), ' · ', h('span', { class: 'small' }, tx(it.missao.titulo)));
     const prox = h('div', { class: 'acoes', hidden: true }, h('button', { class: 'btn', onclick: () => { i++; i < total ? mostrar() : fim(); palco.querySelector('h2,button')?.focus(); } }, i + 1 < total ? t('proximaEtapa') : t('revVerResultado'), ic('seta')));
     const esc = escolha({
-      opcoes: it.opcoes, rotulo: tx(it.pergunta), embaralhar: it.id.startsWith('cad:'),
+      opcoes: it.opcoes, rotulo: tx(it.pergunta),
       aoResponder: (op, _k, area) => {
         limpar(area);
         if (op.ok) {

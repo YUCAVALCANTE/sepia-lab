@@ -134,8 +134,8 @@
      },
      {
       "texto": {
-       "pt": "Sim, a água está 2 °C mais quente.",
-       "en": "Yes, the water is 2 °C warmer."
+       "pt": "Sim, a água está 2 °C mais quente: os termômetros são precisos, e a diferença entre os dois anos é grande demais para ser acaso.",
+       "en": "Yes, the water is 2 °C warmer: thermometers are precise, and the gap between the two years is too large to be chance."
       },
       "ok": false,
       "fb": {
@@ -264,8 +264,8 @@
      },
      {
       "texto": {
-       "pt": "Os barcos espantam os peixes.",
-       "en": "Boats scare the fish away."
+       "pt": "Os barcos espantam os peixes: onde há mais barcos há menos peixes, e isso se repete em quase todas as áreas da tabela que foi analisada.",
+       "en": "Boats scare the fish away: where there are more boats there are fewer fish, and that repeats in nearly every area of the table we analysed."
       },
       "ok": false,
       "fb": {
@@ -376,8 +376,8 @@
      },
      {
       "texto": {
-       "pt": "Sim: caiu pela metade, e o teste foi sorteado.",
-       "en": "Yes: it halved, and the test was randomised."
+       "pt": "Sim: caiu pela metade, de 4 para 2, e o teste foi sorteado. Com um sorteio bem feito, qualquer diferença entre os grupos já é prova de que a rede funciona.",
+       "en": "Yes: it halved, from 4 to 2, and the test was randomised. With a proper random draw, any gap between the groups is already proof that the new net works."
       },
       "ok": false,
       "fb": {

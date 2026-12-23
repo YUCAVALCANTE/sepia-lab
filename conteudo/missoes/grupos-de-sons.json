@@ -542,8 +542,8 @@
      },
      {
       "texto": {
-       "pt": "Há três espécies na área: baleias, golfinhos e navios.",
-       "en": "There are three species in the area: whales, dolphins and ships."
+       "pt": "Há três espécies na área, baleias, golfinhos e navios: três grupos quer dizer três fontes, e o algoritmo já fez essa separação sozinho.",
+       "en": "There are three species in the area, whales, dolphins and ships: three groups means three sources, and the algorithm already separated them by itself."
       },
       "ok": false,
       "fb": {
@@ -674,8 +674,8 @@
    },
    {
     "texto": {
-     "pt": "Usar o maior k possível, porque a soma das distâncias cai sempre.",
-     "en": "Use the largest possible k, because the sum of distances always falls."
+     "pt": "Usar o maior k possível, porque a soma das distâncias cai sempre, e quanto menor essa soma, melhores os grupos.",
+     "en": "Use the largest possible k, because the sum of distances always falls, and the smaller that sum, the better the groups."
     },
     "ok": false,
     "fb": {

@@ -515,8 +515,8 @@
    },
    {
     "texto": {
-     "pt": "Copiar a conta em todo lugar onde ela aparece.",
-     "en": "Copy the calculation everywhere it appears."
+     "pt": "Copiar a conta em todo lugar onde ela aparece, porque assim cada parte do programa funciona sozinha e fica mais fácil de ler.",
+     "en": "Copy the calculation everywhere it appears, because that way each part of the program works by itself and is easier to read."
     },
     "ok": false,
     "fb": {

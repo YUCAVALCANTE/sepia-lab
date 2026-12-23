@@ -282,8 +282,8 @@
      },
      {
       "texto": {
-       "pt": "Menos de 20%: já deu ruído demais, agora deve vir sinal limpo.",
-       "en": "Less than 20%: there's been too much noise, a clean signal must come now."
+       "pt": "Menos de 20%: já deu ruído demais nos últimos, então agora deve vir sinal limpo.",
+       "en": "Less than 20%: there's been too much noise lately, so a clean signal must come next."
       },
       "ok": false,
       "fb": {
@@ -404,8 +404,8 @@
     },
     {
      "texto": {
-      "pt": "As duas equipes sabem a mesma coisa, porque chegaram ao mesmo número.",
-      "en": "Both teams know the same, because they reached the same number."
+      "pt": "As duas equipes sabem a mesma coisa: chegaram ao mesmo número, e a quantidade de pings não muda a certeza.",
+      "en": "Both teams know the same: they reached the same number, and the amount of pings doesn't change how sure they are."
      },
      "ok": false,
      "fb": {
