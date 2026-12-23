@@ -380,19 +380,19 @@
      "atividade": {
       "modo": "escolha",
       "pergunta": {
-       "pt": "Qual correção garante a parada em qualquer passo de subida?",
-       "en": "Which fix guarantees the stop for any ascent step?"
+       "pt": "Qual correção garante a parada a 5 m com qualquer passo de subida?",
+       "en": "Which fix guarantees the stop at 5 m for any ascent step?"
       },
       "opcoes": [
        {
         "texto": {
-         "pt": "Trocar a condição por \"se profundidade ≤ 5 e ainda não parou\" e marcar que parou.",
-         "en": "Change the condition to \"if depth ≤ 5 and has not stopped yet\" and record that it stopped."
+         "pt": "Antes de cada passo, se ele for chegar aos 5 m ou passar deles, subir só até 5 m, parar e marcar que parou.",
+         "en": "Before each step, if it would reach 5 m or go past it, ascend only to 5 m, stop and record that it stopped."
         },
         "ok": true,
         "fb": {
-         "pt": "Isso. A igualdade exata só funciona se o passo acertar o 5 em cheio; \"≤ 5\" com um marcador funciona para passos de 4, 3 ou 7.",
-         "en": "Right. Exact equality only works if the step hits 5 exactly; \"≤ 5\" with a flag works for steps of 4, 3 or 7."
+         "pt": "Isso. Assim a parada acontece a 5 m com qualquer passo, e o marcador evita parar de novo. Só trocar \"= 5\" por \"≤ 5\" não bastaria: com passo 4 ela pararia a 4 m, e com passo 10 (20, 10, 0), já na superfície.",
+         "en": "Right. That way the stop happens at 5 m with any step, and the flag avoids stopping again. Just swapping \"= 5\" for \"≤ 5\" would not be enough: with a step of 4 it would stop at 4 m, and with a step of 10 (20, 10, 0), already at the surface."
         }
        },
        {
@@ -428,12 +428,12 @@
      "en": "Write the depth on each round. Does it pass exactly through 5?"
     },
     {
-     "pt": "20 − 4 − 4... nunca dá 5. A condição precisa funcionar mesmo quando o passo não acerta o número em cheio.",
-     "en": "20 − 4 − 4... never makes 5. The condition must work even when the step doesn't hit the number exactly."
+     "pt": "20 − 4 − 4... nunca dá 5. A regra precisa olhar o próximo passo antes de subir: ele vai pular os 5 m?",
+     "en": "20 − 4 − 4... never makes 5. The rule must look at the next step before ascending: will it jump past 5 m?"
     },
     {
-     "pt": "Usar \"≤ 5\" com um marcador de que já parou, para parar uma vez só.",
-     "en": "Use \"≤ 5\" with a flag that it already stopped, so it stops only once."
+     "pt": "Se o próximo passo for chegar aos 5 m ou passar deles, subir só até 5 m, parar e marcar que parou, para parar uma vez só.",
+     "en": "If the next step would reach 5 m or go past it, ascend only to 5 m, stop and record that it stopped, so it stops only once."
     }
    ]
   }

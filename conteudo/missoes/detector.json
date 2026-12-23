@@ -75,7 +75,7 @@
     "pistas": [
       { "pt": "Qual erro ficou caro neste novo uso?", "en": "Which error became expensive in this new use?" },
       { "pt": "Subir o limiar reduz os alarmes falsos e aumenta a precisão, mas o recall cai. Procure o equilíbrio pedido.", "en": "Raising the threshold cuts false alarms and raises precision, but recall drops. Look for the requested balance." },
-      { "pt": "A métrica é a precisão. Um limiar entre 0,65 e 0,72 dá precisão de 75% ou mais com recall de 50% ou mais.", "en": "The metric is precision. A threshold between 0.65 and 0.72 gives 75%+ precision with 50%+ recall." }
+      { "pt": "A métrica é a precisão. Servem dois trechos: 0,65 ou 0,66 (precisão de 75%, recall de 60%) e de 0,69 a 0,72 (precisão de 83%, recall de 50%).", "en": "The metric is precision. Two stretches work: 0.65 or 0.66 (75% precision, 60% recall) and 0.69 to 0.72 (83% precision, 50% recall)." }
     ]
   },
   "caderno": {

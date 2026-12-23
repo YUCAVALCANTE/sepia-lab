@@ -3,8 +3,8 @@
  "mundo": 2,
  "tipo": "investigacao",
  "titulo": {
-  "pt": "A leitura que dobrou",
-  "en": "The reading that doubled"
+  "pt": "A leitura impossível",
+  "en": "The impossible reading"
  },
  "resumo": {
   "pt": "O painel da Echo mostra 128 graus num mar de 20. Rastreie as variáveis e descubra onde o valor se perdeu.",
