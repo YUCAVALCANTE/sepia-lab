@@ -572,8 +572,8 @@
     "en": "How much the treatment changes the outcome, with a range of plausible values. If the range includes 0, the evidence isn't enough yet."
    },
    "ex": {
-    "pt": "3 dB a menos (de 2,1 a 3,9 dB).",
-    "en": "3 dB less (from 2.1 to 3.9 dB)."
+    "pt": "3 leituras com ruído a menos por hora (de 2,1 a 3,9).",
+    "en": "3 fewer noisy readings per hour (from 2.1 to 3.9)."
    }
   },
   {

@@ -485,7 +485,7 @@ export const OFICINAS = [
     sepia: { pt: 'Nenhum limiar é perfeito. Escolher é decidir qual erro custa mais.', en: 'No threshold is perfect. Choosing means deciding which error costs more.' },
     controles: [
       { id: 'lim', tipo: 'faixa', rotulo: { pt: 'Limiar', en: 'Threshold' }, min: 0.1, max: 0.9, passo: 0.05, valor: 0.5 },
-      { id: 'dados', tipo: 'opcoes', rotulo: { pt: 'Avaliar em', en: 'Evaluate on' }, valor: 'teste', opcoes: [{ v: 'teste', rotulo: { pt: 'Dados de teste', en: 'Test data' } }, { v: 'treino', rotulo: { pt: 'Dados de treino (vazamento)', en: 'Training data (leakage)' } }] },
+      { id: 'dados', tipo: 'opcoes', rotulo: { pt: 'Avaliar em', en: 'Evaluate on' }, valor: 'teste', opcoes: [{ v: 'teste', rotulo: { pt: 'Dados de teste', en: 'Test data' } }, { v: 'treino', rotulo: { pt: 'Dados de treino (já vistos)', en: 'Training data (already seen)' } }] },
     ],
     calcular(v) {
       const casos = v.dados === 'treino' ? CASOS.map(c => ({ ...c, score: c.anom ? Math.min(0.99, c.score + 0.2) : Math.max(0.01, c.score - 0.2) })) : CASOS;

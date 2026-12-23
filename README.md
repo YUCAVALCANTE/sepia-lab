@@ -15,7 +15,7 @@ Os **18 mundos** dos três eixos (lógica, dados e IA) estão jogáveis, com a n
 | Ato | Mundo | Missão | O que se aprende |
 |---|---|---|---|
 | I | 01 · Signal | Acordar a Echo | sequência, previsão e regra geral com repetição |
-| I | 02 · Variables | A leitura que dobrou | variáveis, estado, atribuição, texto x número |
+| I | 02 · Variables | A leitura impossível | variáveis, estado, atribuição, texto x número |
 | I | 03 · Gates | O alarme que não dispara | condições, `<` x `≤`, casos-limite, E/OU |
 | I | 04 · Loops | O escaneamento sem fim | contadores, repetição, condição de parada |
 | I | 05 · Structures | O inventário do observatório | listas, mapas, funções, busca e ordenação |

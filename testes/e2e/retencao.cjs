@@ -17,7 +17,7 @@ const feito=()=>({etapas:{},transf:{ok:true,demo:false,em:1},caderno:{ok:true},e
     await p.getByRole('button',{name:'Já sei isso, pular a lição'}).click();await p.waitForTimeout(150);
     const etapa1=await p.locator('#titulo-etapa').textContent();
     await p.goto(BASE+'#/mapa');await p.waitForTimeout(300);
-    ok(await p.getByRole('link',{name:/Continuar de onde parou: A leitura que dobrou/}).count()===1,'mapa oferece continuar de onde parou');
+    ok(await p.getByRole('link',{name:'Continuar de onde parou: '+JSON.parse(fs.readFileSync(RAIZ+'conteudo/missoes/sensor-variaveis.json')).titulo.pt}).count()===1,'mapa oferece continuar de onde parou');
     ok(await p.getByText(/Em andamento · etapa 1 de 4/).count()===1,'cartão mostra em andamento');
     ok(await p.locator('progress').count()===3,'barra de progresso nos três atos');
     ok(await p.locator('.vitrine').count()===5,'cinco selos (frascos na vitrine) no mapa');

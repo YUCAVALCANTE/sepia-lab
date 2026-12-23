@@ -21,8 +21,8 @@
   {
    "quem": "lumen",
    "texto": {
-    "pt": "O fabricante garante: o filtro reduz o ruído em 50%! Podemos comprar para todas as boias.",
-    "en": "The manufacturer guarantees it: the filter cuts noise by 50%! We can buy it for every buoy."
+    "pt": "O fabricante garante: o filtro corta pela metade as leituras com ruído, 50% a menos! Podemos comprar para todas as boias.",
+    "en": "The manufacturer guarantees it: the filter halves the noisy readings, 50% fewer! We can buy it for every buoy."
    }
   },
   {
@@ -130,8 +130,8 @@
     "en": "Measure the effect size"
    },
    "instrucao": {
-    "pt": "Resultado depois de um mês. Calcule a diferença e a redução relativa.",
-    "en": "Results after one month. Compute the difference and the relative reduction."
+    "pt": "Durante um mês, cada boia contou quantas leituras por hora chegaram com ruído. Compare as médias dos dois grupos: calcule a diferença e a redução relativa.",
+    "en": "For one month, each buoy counted how many readings per hour came in noisy. Compare the two group means: compute the difference and the relative reduction."
    },
    "visual": {
     "tipo": "barras",
@@ -146,14 +146,14 @@
      }
     ],
     "rotuloY": {
-     "pt": "Ruído médio (dB)",
-     "en": "Mean noise (dB)"
+     "pt": "Leituras com ruído por hora (média)",
+     "en": "Noisy readings per hour (mean)"
     },
     "series": [
      {
       "nome": {
-       "pt": "Ruído médio",
-       "en": "Mean noise"
+       "pt": "Leituras com ruído por hora",
+       "en": "Noisy readings per hour"
       },
       "valores": [
        15.0,
@@ -171,12 +171,15 @@
     "campos": [
      {
       "rotulo": {
-       "pt": "Diferença de ruído médio",
-       "en": "Difference in mean noise"
+       "pt": "Diferença entre as médias",
+       "en": "Difference between the means"
       },
       "resposta": 3,
       "tolerancia": 0.05,
-      "unidade": "dB"
+      "unidade": {
+       "pt": "leituras/h",
+       "en": "readings/h"
+      }
      },
      {
       "rotulo": {
@@ -193,8 +196,8 @@
      }
     ],
     "fb": {
-     "pt": "Certo: 3 dB a menos, uma redução de 20%, bem longe dos 50% prometidos.",
-     "en": "Correct: 3 dB less, a 20% reduction, far from the promised 50%."
+     "pt": "Certo: 3 leituras com ruído a menos por hora, uma redução de 20%, bem longe dos 50% prometidos.",
+     "en": "Correct: 3 fewer noisy readings per hour, a 20% reduction, far from the promised 50%."
     }
    },
    "pistas": [
@@ -207,8 +210,8 @@
      "en": "15 − 12 = 3. What fraction of 15 is 3?"
     },
     {
-     "pt": "3 dB e 20%.",
-     "en": "3 dB and 20%."
+     "pt": "3 leituras por hora e 20%.",
+     "en": "3 readings per hour and 20%."
     }
    ]
   },
@@ -219,8 +222,8 @@
     "en": "Is the difference real?"
    },
    "instrucao": {
-    "pt": "Com 20 boias por grupo, a análise dá uma faixa provável para a diferença verdadeira: de −0,5 dB a 6,5 dB.",
-    "en": "With 20 buoys per group, the analysis gives a likely range for the true difference: from −0.5 dB to 6.5 dB."
+    "pt": "Com 20 boias por grupo, a análise dá uma faixa provável para a diferença verdadeira: de −0,5 a 6,5 leituras com ruído a menos por hora. Abaixo de zero, o filtro teria piorado.",
+    "en": "With 20 buoys per group, the analysis gives a likely range for the true difference: from −0.5 to 6.5 fewer noisy readings per hour. Below zero, the filter would have made things worse."
    },
    "atividade": {
     "modo": "escolha",
@@ -258,8 +261,8 @@
       },
       "ok": false,
       "fb": {
-       "pt": "A faixa também inclui efeitos de até 6,5 dB. Não dá para descartar o efeito.",
-       "en": "The range also includes effects up to 6.5 dB. The effect can't be ruled out."
+       "pt": "A faixa também inclui reduções de até 6,5 leituras por hora. Não dá para descartar o efeito.",
+       "en": "The range also includes reductions of up to 6.5 readings per hour. The effect can't be ruled out."
       }
      }
     ]
@@ -289,8 +292,8 @@
   "fala": {
    "quem": "ada",
    "texto": {
-    "pt": "A rede vizinha repetiu o teste com 200 boias por grupo, sorteadas. Diferença: 3 dB; faixa provável: de 2,1 a 3,9 dB.",
-    "en": "The neighbouring network repeated the trial with 200 randomised buoys per group. Difference: 3 dB; likely range: 2.1 to 3.9 dB."
+    "pt": "A rede vizinha repetiu o teste com 200 boias por grupo, sorteadas. Diferença: 3 leituras com ruído a menos por hora, de novo 15 contra 12; faixa provável: de 2,1 a 3,9.",
+    "en": "The neighbouring network repeated the trial with 200 randomised buoys per group. Difference: 3 fewer noisy readings per hour, again 15 versus 12; likely range: 2.1 to 3.9."
    }
   },
   "instrucao": {
@@ -306,8 +309,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Num teste com 400 boias sorteadas, o filtro reduziu o ruído em cerca de 3 dB (provavelmente entre 2 e 4), ou 20%, não os 50% anunciados.",
-      "en": "In a trial with 400 randomised buoys, the filter reduced noise by about 3 dB (likely between 2 and 4), or 20%, not the advertised 50%."
+      "pt": "Num teste com 400 boias sorteadas, o filtro cortou cerca de 3 leituras com ruído por hora (provavelmente entre 2 e 4), ou 20%, não os 50% anunciados.",
+      "en": "In a trial with 400 randomised buoys, the filter cut about 3 noisy readings per hour (likely between 2 and 4), or 20%, not the advertised 50%."
      },
      "ok": true,
      "fb": {
@@ -328,13 +331,13 @@
     },
     {
      "texto": {
-      "pt": "O filtro reduz o ruído em 50%, como o fabricante disse.",
-      "en": "The filter reduces noise by 50%, as the manufacturer said."
+      "pt": "O filtro corta 50% das leituras com ruído, como o fabricante disse.",
+      "en": "The filter cuts 50% of the noisy readings, as the manufacturer said."
      },
      "ok": false,
      "fb": {
-      "pt": "Os dados mostram 20%; a faixa nem chega perto de 50%.",
-      "en": "The data shows 20%; the range doesn't come close to 50%."
+      "pt": "Os dados mostram 20%; a faixa vai de 14% a 26% e nem chega perto de 50%.",
+      "en": "The data shows 20%; the range runs from 14% to 26% and doesn't come close to 50%."
      }
     },
     {
@@ -361,8 +364,8 @@
     "en": "How the trial was run, how much the filter reduces noise, and with what uncertainty."
    },
    {
-    "pt": "O comunicado com 400 boias sorteadas, cerca de 3 dB (2 a 4), 20%, e não 50%.",
-    "en": "The report with 400 randomised buoys, about 3 dB (2 to 4), 20%, not 50%."
+    "pt": "O comunicado com 400 boias sorteadas, cerca de 3 leituras com ruído a menos por hora (2 a 4), 20%, e não 50%.",
+    "en": "The report with 400 randomised buoys, about 3 fewer noisy readings per hour (2 to 4), 20%, not 50%."
    }
   ]
  },
@@ -407,8 +410,8 @@
    }
   ],
   "limites": {
-   "pt": "O teste vale para boias como as testadas, no período testado. Outros mares e outras estações pedem novos testes.",
-   "en": "The trial holds for buoys like those tested, in the period tested. Other seas and seasons call for new trials."
+   "pt": "O teste vale para boias como as testadas, no período testado. Outros mares e outras estações pedem novos testes. A porcentagem funciona aqui porque contamos leituras. Se o ruído estivesse em decibéis, 15 para 12 dB não seriam 20%: a escala é logarítmica, e 3 dB a menos já é cerca de metade da potência.",
+   "en": "The trial holds for buoys like those tested, in the period tested. Other seas and seasons call for new trials. The percentage works here because we counted readings. If the noise were in decibels, 15 to 12 dB would not be 20%: the scale is logarithmic, and 3 dB less is already about half the power."
   }
  },
  "fecho": {
