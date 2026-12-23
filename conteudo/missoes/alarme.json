@@ -80,7 +80,7 @@
     "opcoes": [
       { "texto": { "pt": "\"<\" exclui o próprio limite; o protocolo pedia \"≤\".", "en": "\"<\" excludes the limit itself; the protocol asked for \"≤\"." }, "ok": true,
         "fb": { "pt": "Exato. Erros assim moram nos casos-limite, por isso vale testar o limite e os vizinhos dele.", "en": "Exactly. Errors like this live in edge cases, which is why you test the limit and its neighbours." } },
-      { "texto": { "pt": "A profundidade estava interferindo na regra.", "en": "Depth was interfering with the rule." }, "ok": false,
+      { "texto": { "pt": "A profundidade também entrava na conta e estava interferindo na regra.", "en": "Depth was also part of the calculation and was interfering with the rule." }, "ok": false,
         "fb": { "pt": "A profundidade nem aparece na regra. Os casos com 20% falharam em profundidades diferentes.", "en": "Depth doesn't even appear in the rule. The 20% cases failed at different depths." } },
       { "texto": { "pt": "O sensor de bateria estava com defeito.", "en": "The battery sensor was faulty." }, "ok": false,
         "fb": { "pt": "O sensor leu 20% certinho. Quem errou foi a comparação.", "en": "The sensor read 20% correctly. The comparison was what went wrong." } }

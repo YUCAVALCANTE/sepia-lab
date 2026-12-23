@@ -173,8 +173,8 @@
      },
      {
       "texto": {
-       "pt": "O sensor está quebrado e mandou 128.",
-       "en": "The sensor is broken and sent 128."
+       "pt": "O sensor está quebrado: ele mandou 128 no lugar dos dois valores que foram pedidos.",
+       "en": "The sensor is broken: it sent 128 in place of the two separate values that were requested."
       },
       "ok": false,
       "fb": {
@@ -408,8 +408,8 @@
    },
    {
     "texto": {
-     "pt": "Uma fórmula que se recalcula sozinha quando os outros valores mudam.",
-     "en": "A formula that recalculates itself when other values change."
+     "pt": "Uma fórmula com nome, que se recalcula sozinha sempre que um dos outros valores do programa muda.",
+     "en": "A named formula, which recalculates itself whenever one of the other values in the program changes."
     },
     "ok": false,
     "fb": {

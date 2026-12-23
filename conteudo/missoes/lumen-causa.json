@@ -60,7 +60,7 @@
       "opcoes": [
         { "texto": { "pt": "A floração de algas, que cresce no verão e consome oxigênio, pode explicar parte da queda (ou toda).", "en": "The algal bloom, which grows in summer and consumes oxygen, could explain part (or all) of the drop." }, "ok": true,
           "fb": { "pt": "Isso. O verão afeta a temperatura e as algas ao mesmo tempo: é uma possível variável de confusão. A água mais quente também guarda menos oxigênio, então as duas explicações podem atuar juntas.", "en": "Right. Summer affects temperature and algae at the same time: a possible confounder. Warmer water also holds less oxygen, so both explanations may act together." } },
-        { "texto": { "pt": "A salinidade mudou e reduziu o oxigênio.", "en": "Salinity changed and reduced oxygen." }, "ok": false,
+        { "texto": { "pt": "A salinidade mudou no mesmo período e, sozinha, reduziu o oxigênio da água em toda a área medida.", "en": "Salinity changed over the same period and, by itself, reduced the oxygen in the water across the measured area." }, "ok": false,
           "fb": { "pt": "A salinidade ficou praticamente constante. Algo que não muda não explica uma mudança.", "en": "Salinity stayed practically constant. Something that doesn't change can't explain a change." } },
         { "texto": { "pt": "Não há outra explicação: Lumen está certa.", "en": "There's no other explanation: Lumen is right." }, "ok": false,
           "fb": { "pt": "Abra o arquivo da Ada: outra variável subiu junto com a temperatura.", "en": "Open Ada's archive: another variable rose along with temperature." } }
@@ -111,7 +111,7 @@
         "opcoes": [
           { "texto": { "pt": "A seta pode apontar ao contrário: sondas que falham mais são chamadas para manutenção mais vezes.", "en": "The arrow may point the other way: probes that fail more get called in for maintenance more often." }, "ok": true,
             "fb": { "pt": "Isso é causalidade reversa. Reduzir a manutenção poderia piorar tudo.", "en": "That's reverse causation. Cutting maintenance could make everything worse." } },
-          { "texto": { "pt": "São poucas sondas, então o padrão não existe.", "en": "There are few probes, so the pattern doesn't exist." }, "ok": false,
+          { "texto": { "pt": "São poucas sondas na tabela, então o padrão não existe e a manutenção não tem relação com as falhas.", "en": "There are few probes in the table, so the pattern doesn't exist and maintenance has nothing to do with failures." }, "ok": false,
             "fb": { "pt": "O padrão existe nestes dados. O problema é a explicação que Lumen tirou dele.", "en": "The pattern exists in this data. The problem is the explanation Lumen drew from it." } },
           { "texto": { "pt": "Nenhum: se as duas sobem juntas, uma causa a outra.", "en": "None: if both rise together, one causes the other." }, "ok": false,
             "fb": { "pt": "Subir junto é associação. Falta saber qual veio primeiro, e se há outra causa.", "en": "Rising together is association. We still don't know which came first, or whether there's another cause." } }
@@ -124,7 +124,7 @@
             "fb": { "pt": "A ordem dos eventos ajuda a separar causa de consequência.", "en": "The order of events helps separate cause from consequence." } },
           { "texto": { "pt": "Pedir a Lumen para repetir a análise com mais confiança.", "en": "Ask Lumen to repeat the analysis with more confidence." }, "ok": false,
             "fb": { "pt": "Mais confiança no texto não traz mais evidência.", "en": "More confidence in the text doesn't bring more evidence." } },
-          { "texto": { "pt": "Cortar a manutenção de todas as sondas e ver o que acontece.", "en": "Cut maintenance on every probe and see what happens." }, "ok": false,
+          { "texto": { "pt": "Cortar a manutenção de todas as sondas por um mês e ver o que acontece com as falhas.", "en": "Cut maintenance on every probe for a month and see what happens to the number of failures." }, "ok": false,
             "fb": { "pt": "Testar assim arrisca todas as sondas. Há formas mais seguras de investigar primeiro.", "en": "Testing like that risks every probe. There are safer ways to investigate first." } }
         ]
       }
@@ -142,7 +142,7 @@
         "fb": { "pt": "Lumen continua útil: ela achou um padrão real. Quem decide o que ele significa é a evidência.", "en": "Lumen is still useful: it found a real pattern. Evidence decides what it means." } },
       { "texto": { "pt": "Nunca usar IA em investigação.", "en": "Never use AI in research." }, "ok": false,
         "fb": { "pt": "Não usar IA é uma decisão legítima, mas aqui Lumen encontrou um padrão real. O cuidado está em verificar.", "en": "Not using AI is a legitimate choice, but here Lumen found a real pattern. The care lies in checking." } },
-      { "texto": { "pt": "Confiar quando a resposta vier com \"com certeza\".", "en": "Trust it when the answer says \"certainly\"." }, "ok": false,
+      { "texto": { "pt": "Confiar quando a resposta vier detalhada, bem escrita e com \"com certeza\" no começo.", "en": "Trust it when the answer is detailed, well written and starts with the word \"certainly\"." }, "ok": false,
         "fb": { "pt": "O \"com certeza\" foi justamente a parte sem evidência.", "en": "The \"certainly\" was exactly the part without evidence." } }
     ],
     "limites": { "pt": "Dados simulados de uma única estação. Nenhum experimento controlado foi feito.", "en": "Simulated data from a single station. No controlled experiment was run." }

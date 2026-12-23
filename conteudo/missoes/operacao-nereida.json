@@ -350,8 +350,8 @@
      },
      {
       "texto": {
-       "pt": "93%, da validação: foi usada para escolher o melhor limiar.",
-       "en": "93%, from validation: it was used to pick the best threshold."
+       "pt": "93%, da validação: foi usada para escolher o melhor limiar, então é a mais confiável.",
+       "en": "93%, from validation: it was used to pick the best threshold, so it's the most reliable."
       },
       "ok": false,
       "fb": {
@@ -816,8 +816,8 @@
    },
    {
     "texto": {
-     "pt": "Ter a maior acurácia possível.",
-     "en": "Having the highest possible accuracy."
+     "pt": "Ter a maior acurácia possível e ser feito por uma equipe experiente: quando o sistema acerta quase sempre, o resto deixa de ser problema.",
+     "en": "Having the highest possible accuracy and an experienced team behind it: when the system is nearly always right, the rest is no longer a problem."
     },
     "ok": false,
     "fb": {

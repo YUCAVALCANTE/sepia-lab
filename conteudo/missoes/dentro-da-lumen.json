@@ -372,8 +372,8 @@
      },
      {
       "texto": {
-       "pt": "Que a fossa tem 11.034 m, porque Lumen deu um número preciso.",
-       "en": "That the trench is 11,034 m deep, because Lumen gave a precise number."
+       "pt": "Que a fossa tem 11.034 m: um número tão preciso só poderia vir de uma medição, então ele pode ir direto para o relatório oficial.",
+       "en": "That the trench is 11,034 m deep: such a precise number could only come from a measurement, so it can go straight into the official report."
       },
       "ok": false,
       "fb": {
@@ -528,8 +528,8 @@
    },
    {
     "texto": {
-     "pt": "Um sistema que entende e sabe tudo o que diz.",
-     "en": "A system that understands and knows everything it says."
+     "pt": "Um sistema que entende tudo o que diz: leu tantos textos que passou a conhecer os fatos e só erra quando a pergunta é confusa.",
+     "en": "A system that understands everything it says: it read so many texts that it came to know the facts and only errs when the question is unclear."
     },
     "ok": false,
     "fb": {

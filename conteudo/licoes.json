@@ -191,8 +191,8 @@
           },
           {
             "texto": {
-              "pt": "Não, precisa estar escuro também.",
-              "en": "No, it must also be dark."
+              "pt": "Não, precisa estar escuro também, porque são duas condições.",
+              "en": "No, it must also be dark, because there are two conditions."
             },
             "ok": false,
             "fb": {
@@ -262,8 +262,8 @@
           },
           {
             "texto": {
-              "pt": "Depois de 100 voltas.",
-              "en": "After 100 rounds."
+              "pt": "Depois de 100 voltas, porque o laço conta uma por vez.",
+              "en": "After 100 rounds, because the loop counts one at a time."
             },
             "ok": false,
             "fb": {
@@ -404,8 +404,8 @@
           },
           {
             "texto": {
-              "pt": "25, 30 e 40.",
-              "en": "25, 30 and 40."
+              "pt": "25, 30, 40 e 50.",
+              "en": "25, 30, 40 and 50."
             },
             "ok": false,
             "fb": {
@@ -475,8 +475,8 @@
           },
           {
             "texto": {
-              "pt": "Não, se entrevistar muita gente.",
-              "en": "No, if you interview many people."
+              "pt": "Não, desde que entreviste muita gente: com uma amostra grande, o lugar não importa.",
+              "en": "No, as long as you interview many people: with a large sample, the place doesn't matter."
             },
             "ok": false,
             "fb": {
@@ -557,8 +557,8 @@
           },
           {
             "texto": {
-              "pt": "Apagar a linha inteira.",
-              "en": "Delete the whole row."
+              "pt": "Apagar a linha inteira da tabela, sem avisar.",
+              "en": "Delete the whole row from the table, unannounced."
             },
             "ok": false,
             "fb": {
@@ -688,8 +688,8 @@
           },
           {
             "texto": {
-              "pt": "Bombeiros causam incêndios.",
-              "en": "Firefighters cause fires."
+              "pt": "Que bombeiros causam incêndios: onde há mais deles, o fogo aparece com mais frequência.",
+              "en": "That firefighters cause fires: where there are more of them, fires show up more often."
             },
             "ok": false,
             "fb": {
@@ -759,8 +759,8 @@
           },
           {
             "texto": {
-              "pt": "Sim, o teste acerta 99%.",
-              "en": "Yes, the test is 99% right."
+              "pt": "Sim: o teste acerta 99% das vezes, então um resultado positivo tem 99% de chance de estar certo.",
+              "en": "Yes: the test is right 99% of the time, so a positive result has a 99% chance of being correct."
             },
             "ok": false,
             "fb": {
@@ -830,8 +830,8 @@
           },
           {
             "texto": {
-              "pt": "Não, escolher é mais justo.",
-              "en": "No, choosing is fairer."
+              "pt": "Não: deixar escolher é mais justo, e quem gosta do método aprende mais.",
+              "en": "No: letting them choose is fairer, and those who like the method learn more."
             },
             "ok": false,
             "fb": {
@@ -901,8 +901,8 @@
           },
           {
             "texto": {
-              "pt": "Aprendizado supervisionado.",
-              "en": "Supervised learning."
+              "pt": "Aprendizado: há muitos trocos possíveis.",
+              "en": "Learning: there are many possible amounts."
             },
             "ok": false,
             "fb": {
@@ -972,8 +972,8 @@
           },
           {
             "texto": {
-              "pt": "Sim, 80% é muito.",
-              "en": "Yes, 80% is a lot."
+              "pt": "Sim: 80% de acerto é muito para prever o tempo.",
+              "en": "Yes: 80% right is a lot for predicting weather."
             },
             "ok": false,
             "fb": {
@@ -1043,8 +1043,8 @@
           },
           {
             "texto": {
-              "pt": "Os dois contam igual.",
-              "en": "Both count equally."
+              "pt": "Os dois contam igual, porque cada um é uma coluna da tabela.",
+              "en": "Both count equally, because each one is a column in the table."
             },
             "ok": false,
             "fb": {
@@ -1114,8 +1114,8 @@
           },
           {
             "texto": {
-              "pt": "Acurácia.",
-              "en": "Accuracy."
+              "pt": "Acurácia: acertar o máximo de casos no total.",
+              "en": "Accuracy: get as many cases right as possible overall."
             },
             "ok": false,
             "fb": {
@@ -1185,8 +1185,8 @@
           },
           {
             "texto": {
-              "pt": "Porque o modelo mentiu de propósito.",
-              "en": "Because the model lied on purpose."
+              "pt": "Porque o modelo sabe a resposta certa, mas às vezes escolhe mentir de propósito para testar quem pergunta.",
+              "en": "Because the model knows the right answer, but sometimes chooses to lie on purpose to test whoever is asking."
             },
             "ok": false,
             "fb": {
@@ -1267,8 +1267,8 @@
           },
           {
             "texto": {
-              "pt": "Retirar o grupo pequeno dos dados.",
-              "en": "Remove the small group from the data."
+              "pt": "Retirar o grupo pequeno dos dados, para a acurácia geral subir.",
+              "en": "Remove the small group from the data, so that overall accuracy goes up."
             },
             "ok": false,
             "fb": {
@@ -1398,8 +1398,8 @@
           },
           {
             "texto": {
-              "pt": "O aplicativo funciona.",
-              "en": "The app works."
+              "pt": "O aplicativo funciona: a turma que usou tem notas mais altas que as outras turmas da escola.",
+              "en": "The app works: the class that used it has higher grades than the other classes in the whole school."
             },
             "ok": false,
             "fb": {

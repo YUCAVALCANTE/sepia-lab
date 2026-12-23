@@ -33,7 +33,7 @@
       "opcoes": [
         { "texto": { "pt": "Beta: encontra 8 de 10 anomalias, mesmo com acurácia menor.", "en": "Beta: finds 8 of 10 anomalies, even with lower accuracy." }, "ok": true,
           "fb": { "pt": "Isso. A métrica precisa combinar com o custo do erro: aqui, o recall importa mais que a acurácia.", "en": "Right. The metric has to match the cost of the error: here, recall matters more than accuracy." } },
-        { "texto": { "pt": "Alfa: tem a maior acurácia.", "en": "Alpha: it has the highest accuracy." }, "ok": false,
+        { "texto": { "pt": "Alfa: tem a maior acurácia, então erra menos registros no total.", "en": "Alpha: it has the highest accuracy, so it gets fewer records wrong overall." }, "ok": false,
           "fb": { "pt": "A acurácia do Alfa vem só dos 90 normais. Para um alerta, ele nunca dispara.", "en": "Alpha's accuracy comes only from the 90 normals. As an alert, it never fires." } },
         { "texto": { "pt": "Tanto faz: a diferença de acurácia é pequena.", "en": "It doesn't matter: the accuracy difference is small." }, "ok": false,
           "fb": { "pt": "A acurácia é parecida, mas um encontra 8 anomalias e o outro nenhuma. Olhe o recall.", "en": "Accuracy is similar, but one finds 8 anomalies and the other none. Look at recall." } }
@@ -65,7 +65,7 @@
     "opcoes": [
       { "texto": { "pt": "Precisão: dos alarmes, quantos eram anomalias de verdade.", "en": "Precision: of the alarms, how many were real anomalies." }, "ok": true,
         "fb": { "pt": "Isso. Com alarmes caros e perdas toleráveis, cada alarme precisa valer a pena.", "en": "Right. With expensive alarms and tolerable misses, every alarm needs to be worth it." } },
-      { "texto": { "pt": "Recall, como antes.", "en": "Recall, as before." }, "ok": false,
+      { "texto": { "pt": "Recall, como antes: das anomalias, quantas foram encontradas.", "en": "Recall, as before: of the anomalies, how many of them were found." }, "ok": false,
         "fb": { "pt": "O custo mudou de lado. Agora o erro caro é o alarme falso.", "en": "The cost has switched sides. Now the expensive error is the false alarm." } },
       { "texto": { "pt": "Acurácia.", "en": "Accuracy." }, "ok": false,
         "fb": { "pt": "Com 90% de normais, a acurácia continua escondendo o que importa.", "en": "With 90% normals, accuracy still hides what matters." } }
@@ -83,7 +83,7 @@
     "opcoes": [
       { "texto": { "pt": "Com 90% de registros normais, marcar tudo como normal já dá 90%; a acurácia escondia que nenhuma anomalia foi encontrada.", "en": "With 90% normal records, marking everything normal already gives 90%; accuracy hid that no anomaly was found." }, "ok": true,
         "fb": { "pt": "Exato. Escolha a métrica pela decisão, não pelo número mais bonito. E lembre: estes resultados ainda precisam ser confirmados em dados que o detector nunca viu.", "en": "Exactly. Choose the metric for the decision, not for the prettiest number. And remember: these results still need confirming on data the detector has never seen." } },
-      { "texto": { "pt": "Porque 90% é pouco; um bom detector precisa de 99%.", "en": "Because 90% is low; a good detector needs 99%." }, "ok": false,
+      { "texto": { "pt": "Porque 90% ainda é pouco: um bom detector precisa de pelo menos 99% de acurácia para ser usado em qualquer trabalho sério de campo.", "en": "Because 90% is still low: a good detector needs at least 99% accuracy before it can be used in any serious field work." }, "ok": false,
         "fb": { "pt": "Um detector com 99% de acurácia também poderia perder a maioria das anomalias, se elas fossem raras.", "en": "A 99%-accurate detector could also miss most anomalies, if they were rare." } },
       { "texto": { "pt": "Porque Lumen calculou errado.", "en": "Because Lumen got the maths wrong." }, "ok": false,
         "fb": { "pt": "A conta estava certa: 90 de 100. O problema era a métrica escolhida.", "en": "The maths was right: 90 out of 100. The problem was the chosen metric." } }

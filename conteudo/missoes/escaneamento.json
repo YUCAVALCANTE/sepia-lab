@@ -395,8 +395,8 @@
    },
    {
     "texto": {
-     "pt": "Se o laço tem poucas linhas.",
-     "en": "Whether the loop has few lines."
+     "pt": "Se o laço tem poucas linhas, porque laços longos demoram mais e costumam travar o programa.",
+     "en": "Whether the loop has few lines, because long loops take more time and tend to freeze the whole program."
     },
     "ok": false,
     "fb": {

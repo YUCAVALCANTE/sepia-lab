@@ -45,7 +45,7 @@
           "fb": { "pt": "Isso: a média é sensível a valores extremos, a mediana é resistente.", "en": "Yes: the mean is sensitive to extreme values, the median is resistant." } },
         { "texto": { "pt": "As duas mudam do mesmo jeito.", "en": "Both change the same way." }, "ok": false,
           "fb": { "pt": "Leve o controle de 4 até 60 olhando só para a mediana. Ela se mexeu?", "en": "Move the control from 4 to 60 watching only the median. Did it move?" } },
-        { "texto": { "pt": "A mediana acompanha o valor extremo; a média não muda.", "en": "The median follows the extreme value; the mean doesn't change." }, "ok": false,
+        { "texto": { "pt": "A mediana acompanha o valor extremo; a média quase não muda.", "en": "The median follows the extreme value; the mean barely changes." }, "ok": false,
           "fb": { "pt": "É o contrário. Repare no marcador da média enquanto você mexe.", "en": "It's the other way round. Watch the mean marker as you move it." } }
       ],
       "exigeExplorar": true,
@@ -104,7 +104,7 @@
         "opcoes": [
           { "texto": { "pt": "Verificar com a Ada se o sensor falhou naquela leitura; enquanto isso, relatar a mediana (6,2) e a média (5,1), explicando o valor suspeito.", "en": "Check with Ada whether the sensor failed on that reading; meanwhile, report the median (6.2) and the mean (5.1), explaining the suspicious value." }, "ok": true,
             "fb": { "pt": "Investigar a procedência antes de decidir é o caminho científico. Se for falha comprovada, a exclusão é registrada, não silenciosa.", "en": "Checking provenance before deciding is the scientific path. If it's a confirmed failure, the exclusion is logged, not silent." } },
-          { "texto": { "pt": "Apagar o 0,4: é claramente um erro.", "en": "Delete the 0.4: it's clearly an error." }, "ok": false,
+          { "texto": { "pt": "Apagar o 0,4, que é claramente um erro do sensor, e relatar só a média das outras leituras, sem comentar a mudança para não confundir quem vai ler o relatório.", "en": "Delete the 0.4, which is clearly a sensor error, and report only the mean of the other readings, without mentioning the change so as not to confuse the report's readers." }, "ok": false,
             "fb": { "pt": "Pode ser erro, ou uma queda real e perigosa de oxigênio. Sem investigar, não dá para saber.", "en": "It may be an error, or a real, dangerous drop in oxygen. Without investigating, there's no way to know." } },
           { "texto": { "pt": "Relatar só a média, 5,1 mg/L.", "en": "Report only the mean, 5.1 mg/L." }, "ok": false,
             "fb": { "pt": "A média foi puxada para baixo por uma leitura só e não descreve nenhuma das outras quatro.", "en": "The mean was pulled down by a single reading and describes none of the other four." } }
@@ -124,7 +124,7 @@
         "fb": { "pt": "É isso que separa um número de uma evidência.", "en": "That's what separates a number from evidence." } },
       { "texto": { "pt": "A mediana é sempre melhor que a média.", "en": "The median is always better than the mean." }, "ok": false,
         "fb": { "pt": "Nas temperaturas, as duas eram iguais. A escolha depende da distribuição.", "en": "With the temperatures, both were equal. The choice depends on the distribution." } },
-      { "texto": { "pt": "Valores extremos devem ser removidos para limpar os dados.", "en": "Extreme values should be removed to clean the data." }, "ok": false,
+      { "texto": { "pt": "Remover os valores extremos no começo, para limpar os dados, e só depois escolher a melhor medida.", "en": "Remove extreme values at the start, to clean the data, and only then choose the best measure to use." }, "ok": false,
         "fb": { "pt": "Limpar não é apagar o que incomoda. Primeiro investigue; se excluir, registre por quê.", "en": "Cleaning isn't deleting what's inconvenient. Investigate first; if you exclude, log why." } }
     ],
     "limites": { "pt": "Cinco valores são uma amostra pequena: um único atraso muda muito as medidas. Dados simulados.", "en": "Five values is a small sample: a single delay changes the measures a lot. Simulated data." }

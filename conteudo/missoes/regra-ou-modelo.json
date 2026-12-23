@@ -382,8 +382,8 @@
      },
      {
       "texto": {
-       "pt": "Treinar a rede, mas com muitos dados para garantir.",
-       "en": "Train the network, but with lots of data to be safe."
+       "pt": "Treinar a rede, mas com muitos dados: com exemplos suficientes, ela fica mais exata que uma regra.",
+       "en": "Train the network, but with lots of data: with enough examples, it becomes more exact than a rule."
       },
       "ok": false,
       "fb": {
