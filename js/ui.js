@@ -75,10 +75,8 @@ export function ic(nome, cls = 'ic') {
   return s('svg', { class: cls, viewBox: '0 0 24 24', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, s('path', { d: IC[nome] || '' }));
 }
 
-// Retratos dos personagens. Sepia: SVG animado (braços, barbatana, olhos); com movimento reduzido, a versão parada.
-export function srcSepia(rosto = false) {
-  return `img/sepia${calmo() ? '-parada' : ''}.svg${rosto ? '#rosto' : ''}`;
-}
+// A Sepia inteira, em pontilhado (ferramentas/arte/pontilhado.js).
+export const srcSepia = () => 'img/pranchas/sepia.webp';
 
 // Lumen: robozinho flutuante com tela-rosto. Humores: neutro, feliz, pensando, erro (classe no svg).
 function lumenSVG() {
@@ -126,49 +124,10 @@ export function humorLumen(humor, ms = 1800) {
   });
 }
 
-// Echo: sonda com lente que procura, luz da antena piscando e anéis de sonar saindo
-function echoSVG() {
-  const svg = s('svg', { class: 'retrato echo-viva', viewBox: '0 0 72 72', 'aria-hidden': 'true' });
-  svg.append(
-    s('circle', { cx: 36, cy: 36, r: 34, fill: '#183A43', stroke: '#9CC3C0', 'stroke-width': 2 }),
-    s('circle', { class: 'e-anel', cx: 36, cy: 38, r: 18, fill: 'none', stroke: '#9CC3C0', 'stroke-width': 1.5 }),
-    s('circle', { class: 'e-anel e-anel2', cx: 36, cy: 38, r: 18, fill: 'none', stroke: '#9CC3C0', 'stroke-width': 1.5 }),
-    s('g', { class: 'e-corpo' },
-      s('path', { d: 'M36 14v-6', stroke: '#9CC3C0', 'stroke-width': 2.5, 'stroke-linecap': 'round' }),
-      s('circle', { class: 'e-luz', cx: 36, cy: 7, r: 3, fill: '#D9AA60' }),
-      s('ellipse', { class: 'e-orbita', cx: 36, cy: 38, rx: 26, ry: 6, fill: 'none', stroke: '#9CC3C0', 'stroke-width': 2.5 }),
-      s('circle', { cx: 36, cy: 38, r: 18, fill: '#9CC3C0', stroke: '#E4F0EC', 'stroke-width': 1.5 }),
-      s('path', { d: 'M18 38a18 18 0 0 0 36 0z', fill: '#4B7F82' }),
-      s('g', { class: 'e-lente' },
-        s('circle', { cx: 39, cy: 40, r: 7, fill: '#0F2930', stroke: '#E4F0EC', 'stroke-width': 1.5 }),
-        s('circle', { class: 'e-pupila', cx: 39, cy: 40, r: 3.6, fill: '#F2C879' }),
-        s('circle', { cx: 37, cy: 38, r: 1.2, fill: '#FFF8E6' }))));
-  return svg;
-}
-
+// Sepia, Echo, Ada (caranguejo-eremita) e Marea (moreia-pintada) são pranchas em pontilhado; Lumen é só luz, desenhada aqui.
 export function retrato(quem) {
-  if (quem === 'sepia') return h('img', { class: 'retrato sepia-viva', src: srcSepia(true), alt: '', width: 72, height: 72 });
   if (quem === 'lumen') return lumenSVG();
-  if (quem === 'echo') return echoSVG();
-  const svg = s('svg', { class: `retrato ${quem}-viva`, viewBox: '0 0 72 72', 'aria-hidden': 'true' });
-  svg.append(s('circle', { cx: 36, cy: 36, r: 34, fill: '#183A43', stroke: '#9CC3C0', 'stroke-width': 2 }));
-  if (quem === 'ada') {
-    svg.append(
-      s('rect', { x: 18, y: 18, width: 36, height: 38, rx: 4, fill: '#2B5A5E', stroke: '#9CC3C0', 'stroke-width': 2 }),
-      s('rect', { class: 'a-gaveta', x: 22, y: 23, width: 28, height: 12, rx: 2, fill: '#F6F0DF' }),
-      s('rect', { x: 22, y: 39, width: 28, height: 12, rx: 2, fill: '#F6F0DF' }),
-      s('path', { class: 'a-gaveta', d: 'M32 29h8', stroke: '#B9654D', 'stroke-width': 2.5, 'stroke-linecap': 'round' }),
-      s('path', { d: 'M32 45h8', stroke: '#B9654D', 'stroke-width': 2.5, 'stroke-linecap': 'round' }),
-      s('path', { class: 'a-marca', d: 'M40 12l10 4-4 9', fill: '#D9AA60' }));
-  } else if (quem === 'marea') {
-    svg.append(s('g', { class: 'm-corpo' },
-      s('circle', { cx: 36, cy: 34, r: 19, fill: '#D9AA60', stroke: '#F6E3B4', 'stroke-width': 2 }),
-      s('circle', { cx: 36, cy: 34, r: 11, fill: '#183A43', stroke: '#6B4521', 'stroke-width': 2 }),
-      s('path', { class: 'm-reflexo', d: 'M30 30q6-5 12 0', stroke: '#9CC3C0', 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round' }),
-      s('circle', { cx: 20, cy: 34, r: 3.5, fill: '#B07A40' }), s('circle', { cx: 52, cy: 34, r: 3.5, fill: '#B07A40' }),
-      s('rect', { x: 24, y: 52, width: 24, height: 7, rx: 3, fill: '#B07A40' })));
-  }
-  return svg;
+  return h('span', { class: `retrato retrato-${quem}` }, h('img', { src: `img/pranchas/${quem}.webp`, alt: '', width: 72, height: 72, draggable: 'false' }));
 }
 
 export function fala(quem, texto, personagens) {

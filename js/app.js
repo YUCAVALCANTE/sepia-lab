@@ -1,13 +1,13 @@
 // Sepia.lab: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço (#/...).
 import { t, tx, setLang, getLang, langInicial, L } from './i18n.js';
-import { h, ic, anunciar, limpar, fala, som, srcSepia, calmo } from './ui.js';
+import { h, ic, anunciar, limpar, fala, som, srcSepia } from './ui.js';
 import { aplicarAudio } from './audio.js';
 import * as E from './estado.js';
 import { telaMissao } from './motor.js';
 import { iniciarConta, botaoConta } from './conta.js';
 import { progressoConquistas, seloSVG } from './conquistas.js';
 import { cartaoRevisao, telaRevisao, itensDevidos } from './revisao.js';
-import { tubos, mostrador, vitrine, escotilhaSepia } from './observatorio.js';
+import { rota, especime, legendaEspecime, mostrador, vitrine, escotilhaSepia } from './observatorio.js';
 import { telaOficina, resumoOficina, oficinaDoMundo } from './oficina.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaDiagnostico } from './diagnostico.js';
@@ -110,9 +110,18 @@ function pagina(ativa, ...conteudo) {
 }
 
 // ---------- telas ----------
+// A Sepia, a sonda e o módulo N-03 sobre o fundo do mar, tudo em pontilhado.
+function cenaAbertura(alt) {
+  const peca = (nome, w, hh, classe) => h('img', { src: `img/pranchas/${nome}.webp`, alt: '', width: w, height: hh, class: classe, draggable: 'false' });
+  return h('div', { class: 'abertura-arte', role: 'img', 'aria-label': alt },
+    h('i', { class: 'sonar' }), h('i', { class: 'sonar s2' }), h('i', { class: 'sonar s3' }),
+    peca('mundo-02', 500, 500, 'ab-medusa'), peca('mundo-01', 500, 500, 'ab-lanterna'), peca('mundo-01', 500, 500, 'ab-lanterna l2'),
+    peca('cupula', 575, 515, 'ab-cupula'), peca('echo', 500, 500, 'ab-echo'), peca('sepia', 860, 475, 'ab-sepia'));
+}
+
 function telaAbertura() {
   limpar(app).append(h('main', { id: 'conteudo', class: 'abertura', tabindex: '-1' },
-    h('div', { class: 'abertura-arte' }, h('img', { src: calmo() ? 'img/nereida-parada.svg' : 'img/nereida.svg', alt: L('O observatório submarino Nereida, com a sépia Sepia entre anéis de sonar e a sonda Echo iluminando leituras no fundo do mar.', 'The Nereida undersea observatory, with Sepia the cuttlefish among sonar rings and the Echo probe lighting up readings on the seabed.') })),
+    cenaAbertura(L('O observatório submarino Nereida, com a sépia Sepia entre anéis de sonar e a sonda Echo iluminando leituras no fundo do mar.', 'The Nereida undersea observatory, with Sepia the cuttlefish among sonar rings and the Echo probe lighting up readings on the seabed.')),
     h('div', { class: 'abertura-texto' },
       h('a', { class: 'voltar-cf abertura-voltar', href: '/code-fauna/', 'aria-label': t('voltarCF') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { 'aria-hidden': 'true' }, ' Code Fauna')),
       h('div', { class: 'idioma claro', role: 'group', 'aria-label': t('idioma') },
@@ -183,7 +192,7 @@ function telaMapa() {
     const mundos = C.mundos.filter(w => w.eixo === eixo.id);
     const feitos = mundos.filter(w => st.missoes[w.missoes[0]]?.concluida).length;
     return h('section', { class: `eixo eixo-${eixo.id}`, 'aria-labelledby': `eixo-${eixo.id}` },
-      h('div', { class: 'eixo-cab placa' },
+      h('div', { class: `eixo-cab fundo-${C.eixos.indexOf(eixo) + 1}` },
         h('p', { class: 'kicker' }, tx(eixo.ato)),
         h('h2', { id: `eixo-${eixo.id}` }, tx(eixo.nome)),
         h('p', {}, tx(eixo.resumo)),
@@ -201,9 +210,9 @@ function telaMapa() {
         h('p', { class: 'small diag-link' }, ic('luz'), ' ', h('a', { href: '#/diagnostico' }, st.diagnosticoFeito ? t('diagRefazer') : t('diagConvite')))),
       h('div', { class: 'mapa-sepia' }, escotilhaSepia('grande'), fala('sepia', prox ? { pt: `Próxima parada: ${prox.titulo.pt}. O que você espera encontrar lá?`, en: `Next stop: ${prox.titulo.en}. What do you expect to find there?` } : { pt: 'Você recuperou todas as capacidades do observatório. Que tal refazer uma transferência para ver o quanto ficou?', en: 'You have restored every capability of the observatory. How about redoing a transfer to see how much stuck?' }, C.personagens), destaque)),
     painelInstrumentos(),
-    painelConquistas(),
-    h('div', { class: 'largura observatorio' }, secoes));
-  app.querySelectorAll('.modulos').forEach(tubos);
+    h('div', { class: 'largura observatorio' }, secoes),
+    painelConquistas());
+  app.querySelectorAll('.modulos').forEach(rota);
 }
 
 function cartaoMundo(w, st) {
@@ -218,9 +227,11 @@ function cartaoMundo(w, st) {
   const estadoTxt = concl ? t('concluida') : passo ? t('emAndamento', { a: etapaAtual, b: etapasDe(m) }) : sabe ? t('jaSei') : jogavel ? t('jogavel') : t('planejado');
   return h('li', { class: `modulo ${jogavel ? 'jogavel' : 'planejado'} ${concl ? 'concluido' : ''} ${passo ? 'em-andamento' : ''} ${sabe ? 'sabido' : ''}` },
     h('a', { href: jogavel ? `#/missao/${m.id}` : `#/mundo/${w.id}`, class: 'modulo-link' },
-      h('span', { class: 'mod-porta', 'aria-hidden': 'true' }, h('span', { class: 'mod-num' }, String(w.n).padStart(2, '0')), h('i', { class: 'mod-luz' })),
+      h('span', { class: 'mod-porta', 'aria-hidden': 'true' }, especime(w.n)),
       h('span', { class: 'mod-corpo' },
+        h('span', { class: 'mod-num', 'aria-hidden': 'true' }, `${t('lamina')} ${String(w.n).padStart(2, '0')}`),
         h('span', { class: 'mod-nome' }, h('span', { class: 'sr' }, `${t('mundo')} ${w.n}: `), w.nome),
+        legendaEspecime(w.n),
         h('span', { class: 'mod-comp' }, tx(w.competencia)),
         m ? h('span', { class: 'mod-missao' }, `${tx(m.titulo)} · ${t('minutos', { n: m.duracao })}`) : null),
       h('span', { class: 'mod-estado' }, estadoTxt,

@@ -77,7 +77,7 @@ Depois de mudar o conteúdo, gere de novo o texto para busca (bloco do `index.ht
 
 - [Arquitetura](docs/arquitetura.md) · [Modelo de missão](docs/modelo-de-missao.md) · [Acessibilidade](docs/acessibilidade.md) · [Auditorias](docs/auditorias/README.md) · [Roadmap](docs/roadmap.md)
 - O GDD e o documento mestre da Code Fauna ficam no [hub da coleção](https://github.com/YUCAVALCANTE/code-fauna).
-- As ilustrações são geradas por código em [ferramentas/arte](ferramentas/arte) (`python3 sepia.py img/sepia.svg`).
+- As ilustrações são pranchas em pontilhado desenhadas por código: `node ferramentas/arte/gerar_pranchas.cjs` lê [pontilhado.js](ferramentas/arte/pontilhado.js) e grava `img/pranchas/`. Depois, `python3 ferramentas/gerar_sw.py`.
 
 ## Licença
 
