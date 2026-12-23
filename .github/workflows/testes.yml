@@ -4,6 +4,7 @@ name: Testes
 # e testa as regras de avaliação, para nenhuma missão ir ao ar sem solução ou com número errado.
 on:
   push:
+    branches: [main]  # nas outras branches, os testes rodam no pull request
   pull_request:
 
 permissions:
