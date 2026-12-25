@@ -177,7 +177,7 @@ mostre(resumir([{regiao: "norte", qtd: 14}, {regiao: "sul", qtd: 6}, {regiao: "n
     para cada nome em total:
         saida[nome] ← {total: total[nome], quantos: quantos[nome], media: total[nome] / quantos[nome]}
     devolva saida`],
-      desenho: v => (v && typeof v === 'object' ? { tipo: 'barras', itens: Object.entries(v).map(([k, g]) => [k, g?.media]), rotulo: ['média por mergulho', 'mean per dive'] } : null),
+      desenho: v => (v && typeof v === 'object' ? { tipo: 'barras', itens: Object.entries(v).map(([k, g]) => [k, g?.media ?? g?.mean]), rotulo: ['média por mergulho', 'mean per dive'] } : null),
       casos: [[['Duas regiões', 'Two regions'], [[{ regiao: 'norte', qtd: 14 }, { regiao: 'sul', qtd: 6 }, { regiao: 'norte', qtd: 9 }]]], [['Nenhum registro', 'No records'], [[]]]],
       gerar: r => [r.lista(r.int(1, 14), () => ({ regiao: r.um(['norte', 'sul', 'leste']), qtd: r.int(0, 30) }))],
       tipicos: [
@@ -252,7 +252,7 @@ para cada r em relatorio(registros, areas):
             i ← i + 1
         saida ← fatia(saida, 1, i - 1) + novo + fatia(saida, i, tamanho(saida))
     devolva saida`],
-      desenho: v => (Array.isArray(v) ? { tipo: 'barras', itens: v.map(x => [x?.regiao, x?.densidade]), rotulo: ['caranguejos por km²', 'crabs per km²'] } : null),
+      desenho: v => (Array.isArray(v) ? { tipo: 'barras', itens: v.map(x => [x?.regiao ?? x?.region, x?.densidade ?? x?.density]), rotulo: ['caranguejos por km²', 'crabs per km²'] } : null),
       casos: [[['A tabela suja do exemplo', 'The dirty table from the example'], [[R(1, 'Norte', 'm', 120, 14), R(2, ' sul', 'pe', 300, 6), R(3, 'norte', 'm', 95, 9), R(2, ' sul', 'pe', 300, 6), R(4, 'Sul', 'm', 80, null), R(5, 'NORTE', 'pe', 410, 21), R(6, 'leste', 'm', 60, 3), R(6, 'leste', 'm', 60, 3)], { norte: 4, sul: 2.5, leste: 1 }]], [['Região sem área', 'Region with no area'], [[R(1, 'Norte', 'm', 10, 8), R(2, 'leste', 'm', 10, 5)], { norte: 2 }]], [['Nenhum registro', 'No records'], [[], { norte: 2 }]]],
       gerar: r => [r.lista(r.int(2, 14), () => R(r.int(1, 12), r.um(['Norte', ' sul', 'NORTE', 'Sul', 'leste', 'norte']), 'm', 10, r() < 0.2 ? null : r.int(1, 40))), r.um([{ norte: 3.7, sul: 2.3, leste: 1.1 }, { norte: 5.3, leste: 0.7 }])], quantos: 20,
       tipicos: [

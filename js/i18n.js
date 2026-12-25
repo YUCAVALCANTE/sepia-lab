@@ -8,6 +8,10 @@ const UI = {
     pular: 'Pular para o conteúdo',
     mapa: 'Mapa', caderno: 'Caderno de campo', biblioteca: 'Biblioteca', sobre: 'Sobre', ajustes: 'Ajustes',
     xp: 'XP', idioma: 'Idioma',
+    // nível avançado
+    fossaLink: 'Já terminou, ou quer escrever código? Conheça a Fossa', fossaKicker: 'Nível avançado · 15 mergulhos', fossaTitulo: 'A Fossa',
+    fossaTexto: 'O pseudocódigo dos mundos agora roda. Escreva funções, testes, árvores de decisão, uma rede e um modelo de linguagem de bolso, conferidos em casos que você não vê. Cada estação abre quando você conclui o mundo dela.',
+    fossaFeitas: '{n} de {b} estações conquistadas', fossaDescer: 'Descer à Fossa', fossaCarregando: 'Descendo…',
     // abertura
     welKicker: 'Code Fauna · Projeto 04',
     welSlogan: 'Think. Discover. Learn.',
@@ -97,6 +101,10 @@ const UI = {
     simulado: 'Dados simulados', semana: 'Semana',
   },
   en: {
+    // advanced level
+    fossaLink: 'Finished, or want to write code? Meet the Trench', fossaKicker: 'Advanced level · 15 dives', fossaTitulo: 'The Trench',
+    fossaTexto: 'The pseudocode from the worlds now runs. Write functions, tests, decision trees, a network and a pocket language model, checked on cases you cannot see. Each station opens when you complete its world.',
+    fossaFeitas: '{n} of {b} stations conquered', fossaDescer: 'Go down to the Trench', fossaCarregando: 'Descending…',
     carregando: 'Loading the observatory…',
     erroCarga: 'Could not load the content. Check your connection and reload the page.',
     pular: 'Skip to content',

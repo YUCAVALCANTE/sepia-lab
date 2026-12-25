@@ -340,5 +340,7 @@
   window.Pranchas = {
     especime: function (id, k) { var t = TAM[id] || [400, 400], P = new Prancha(t[0], t[1], k); E[id](P); return P.fechar({ lavagem: .92 }); },
     fundo: fundo,
+    // para ferramentas/arte/fossa.js, que desenha o nível avançado com a mesma técnica
+    pecas: E, tamanhos: TAM, Prancha: Prancha, util: { semente: semente, lerp: lerp, n1: n1, poli: poli, curva: curva, el: el, tubo: tubo, fio: fio, raios: raios },
   };
 })();
