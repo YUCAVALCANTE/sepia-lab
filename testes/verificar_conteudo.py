@@ -193,7 +193,7 @@ for mid in licoes:
 
 sw = (RAIZ / "sw.js").read_text(encoding="utf-8")
 basico = set(re.findall(r'"([^"]+)"', sw.split("BASICO")[1].split("];")[0]))
-jogo = [p.relative_to(RAIZ).as_posix() for p in list((RAIZ / "js").rglob("*.js")) + list((RAIZ / "conteudo").rglob("*.json")) + list((RAIZ / "css").glob("*.css"))]
+jogo = [p.relative_to(RAIZ).as_posix() for p in list((RAIZ / "js").rglob("*.js")) + list((RAIZ / "conteudo").rglob("*.json")) + list((RAIZ / "css").glob("*.css")) + list((RAIZ / "conteudo").rglob("*.js"))]
 # js/vendor/ (biblioteca do Supabase) fica de fora de propósito: só é baixada por quem entra na conta,
 # e o service worker a guarda na primeira vez que for usada.
 for a in jogo:

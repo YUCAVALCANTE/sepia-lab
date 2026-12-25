@@ -3,8 +3,8 @@ Rode depois de acrescentar ou mudar arquivos do jogo: python3 ferramentas/gerar_
 import hashlib, json, pathlib, re
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-PADROES = ["index.html", "manifest.webmanifest", "css/*.css", "js/*.js", "js/missoes/*.js",
-           "conteudo/*.json", "conteudo/missoes/*.json", "img/icone.svg", "img/pranchas/*.webp", "img/icone-192.png", "fontes/*.woff2"]
+PADROES = ["index.html", "manifest.webmanifest", "css/*.css", "js/*.js", "js/missoes/*.js", "js/avancado/*.js",
+           "conteudo/*.json", "conteudo/missoes/*.json", "conteudo/avancado/*.js", "img/icone.svg", "img/pranchas/*.webp", "img/icone-192.png", "fontes/*.woff2"]
 
 def arquivos():
     lista = []

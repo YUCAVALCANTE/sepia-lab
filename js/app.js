@@ -15,6 +15,8 @@ import { telaCertificado, eixoCompleto, baixarPortfolio, cursoCompleto } from '.
 
 const C = { mundos: null, eixos: null, ordem: [], missoes: {}, personagens: {}, biblioteca: [], licoes: {} };
 const app = document.getElementById('app');
+// O nível avançado (editor, interpretador e 15 missões) só é baixado quando alguém abre a Fossa.
+const fossa = () => import('./avancado/fossa.js');
 
 async function json(caminho) {
   const r = await fetch(caminho, { cache: 'no-cache' });
@@ -181,6 +183,18 @@ function painelInstrumentos() {
       cartaoRevisao(C)));
 }
 
+// O fim do mapa é a borda da Fossa: a entrada do nível avançado fica sempre à vista.
+function painelFossa() {
+  const n = E.avancadasFeitas();
+  return h('section', { class: 'fossa-borda largura', 'aria-labelledby': 'fb-t' },
+    h('div', { class: 'fossa-borda-in' },
+      ['02', '11', '15'].map(k => h('img', { class: `fb-bicho fb-${k}`, src: `img/pranchas/fossa-${k}.webp`, alt: '', width: 500, height: 500, loading: 'lazy', decoding: 'async' })),
+      h('div', { class: 'fb-texto' },
+        h('p', { class: 'kicker' }, t('fossaKicker')), h('h2', { id: 'fb-t' }, t('fossaTitulo')), h('p', {}, t('fossaTexto')),
+        n ? h('p', { class: 'fb-conta' }, t('fossaFeitas', { n, b: E.AVANCADAS })) : null,
+        h('a', { class: 'btn grande', href: '#/fossa' }, t('fossaDescer'), ic('baixo')))));
+}
+
 function telaMapa() {
   const st = E.estado();
   const prox = proximaMissao();
@@ -207,10 +221,12 @@ function telaMapa() {
   pagina('mapa',
     h('div', { class: 'mapa-cab largura' },
       h('div', {}, h('h1', { tabindex: '-1' }, t('mapaTitulo')), h('p', {}, t('mapaIntro')),
+        h('p', { class: 'small diag-link' }, ic('baixo'), ' ', h('a', { href: '#/fossa' }, t('fossaLink'))),
         h('p', { class: 'small diag-link' }, ic('luz'), ' ', h('a', { href: '#/diagnostico' }, st.diagnosticoFeito ? t('diagRefazer') : t('diagConvite')))),
       h('div', { class: 'mapa-sepia' }, escotilhaSepia('grande'), fala('sepia', prox ? { pt: `Próxima parada: ${prox.titulo.pt}. O que você espera encontrar lá?`, en: `Next stop: ${prox.titulo.en}. What do you expect to find there?` } : { pt: 'Você recuperou todas as capacidades do observatório. Que tal refazer uma transferência para ver o quanto ficou?', en: 'You have restored every capability of the observatory. How about redoing a transfer to see how much stuck?' }, C.personagens), destaque)),
     painelInstrumentos(),
     h('div', { class: 'largura observatorio' }, secoes),
+    painelFossa(),
     painelConquistas());
   app.querySelectorAll('.modulos').forEach(rota);
 }
@@ -427,6 +443,19 @@ function rotearTela() {
   if (rota === 'certificado') { pagina('mapa'); document.title = `${t('certTitulo')} · Sepia.lab`; return telaCertificado(app.querySelector('main'), C, arg); }
   if (rota === 'oficina' && oficinaDoMundo(arg)) { pagina('mapa'); const d = oficinaDoMundo(arg); document.title = `${tx(d.titulo)} · ${t('ofLivre')} · Sepia.lab`; return telaOficina(app.querySelector('main'), C, arg); }
   if (rota === 'revisao') { pagina('mapa'); document.title = `${t('revTitulo')} · Sepia.lab`; return telaRevisao(app.querySelector('main'), C, { aoSair: () => navegar('mapa') }); }
+  if (rota === 'fossa') {
+    E.estado().viuAbertura = true;
+    pagina('mapa', h('p', { class: 'carregando' }, t('fossaCarregando')));
+    const aqui = location.hash, main = app.querySelector('main');
+    document.title = `${t('fossaTitulo')} · Sepia.lab`;
+    fossa().then(f => {
+      if (location.hash !== aqui || !main.isConnected) return; // a pessoa já foi para outra tela
+      const nome = arg ? f.abrirMergulho(main, C, arg) : f.telaFossa(main, C);
+      if (nome) document.title = `${nome} · Sepia.lab`;
+      main.querySelector('h1')?.focus({ preventScroll: true });
+    }).catch(() => { if (main.isConnected) limpar(main).append(h('p', { class: 'erro-carga' }, t('erroCarga'))); });
+    return undefined;
+  }
   if (rota === 'missao' && C.missoes[arg]) {
     E.estado().viuAbertura = true; E.salvar();
     const i = C.ordem.indexOf(arg);
@@ -444,7 +473,7 @@ function rotearTela() {
 }
 
 function depoisDeRotear() {
-  document.title = document.title.includes('·') && location.hash.startsWith('#/missao') ? document.title : (getLang() === 'en' ? 'Programming logic, data and AI for free, by playing · Sepia.lab' : 'Lógica de programação, dados e IA grátis, jogando · Sepia.lab');
+  document.title = document.title.includes('·') && /^#\/(missao|fossa)/.test(location.hash) ? document.title : (getLang() === 'en' ? 'Programming logic, data and AI for free, by playing · Sepia.lab' : 'Lógica de programação, dados e IA grátis, jogando · Sepia.lab');
   const alvo = app.querySelector('h1[tabindex]') || app.querySelector('main');
   if (alvo && !location.hash.startsWith('#/biblioteca/')) alvo.focus({ preventScroll: true });
   window.scrollTo(0, 0);
@@ -474,7 +503,7 @@ async function iniciar() {
   iniciarMetricas();
   // Conta opcional: quando entra, sai ou o progresso da nuvem chega, redesenha a tela (menos no meio de uma missão).
   iniciarConta(() => {
-    if (location.hash.startsWith('#/missao/')) { const b = document.querySelector('.conta-btn'); b?.replaceWith(botaoConta()); return; }
+    if (/^#\/(missao|fossa)\//.test(location.hash)) { const b = document.querySelector('.conta-btn'); b?.replaceWith(botaoConta()); return; }
     rotear();
   });
 }

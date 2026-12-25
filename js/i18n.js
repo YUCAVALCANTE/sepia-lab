@@ -8,6 +8,10 @@ const UI = {
     pular: 'Pular para o conteúdo',
     mapa: 'Mapa', caderno: 'Caderno de campo', biblioteca: 'Biblioteca', sobre: 'Sobre', ajustes: 'Ajustes',
     xp: 'XP', idioma: 'Idioma',
+    // nível avançado
+    fossaLink: 'Já terminou, ou quer escrever código? Conheça a Fossa', fossaKicker: 'Nível avançado · 15 mergulhos', fossaTitulo: 'A Fossa',
+    fossaTexto: 'O pseudocódigo dos mundos agora roda. Escreva funções, testes, árvores de decisão, uma rede e um modelo de linguagem de bolso, conferidos em casos que você não vê. Cada estação abre quando você conclui o mundo dela.',
+    fossaFeitas: '{n} de {b} estações conquistadas', fossaDescer: 'Descer à Fossa', fossaCarregando: 'Descendo…',
     // abertura
     welKicker: 'Code Fauna · Projeto 04',
     welSlogan: 'Think. Discover. Learn.',
@@ -87,7 +91,7 @@ const UI = {
     ajSalvo: 'Seu progresso fica salvo neste navegador. Sem conta, ele não vai para servidor nenhum.',
     // sobre
     sobreTitulo: 'Sobre o Sepia.lab',
-    sobre1: 'O Sepia.lab é um jogo gratuito e open source da Code Fauna para aprender lógica de programação, ciência de dados e inteligência artificial pela investigação: perguntar, experimentar, interpretar e decidir. O código aparece só como representação opcional, nunca como barreira.',
+    sobre1: 'O Sepia.lab é um jogo gratuito e open source da Code Fauna para aprender lógica de programação, ciência de dados e inteligência artificial pela investigação: perguntar, experimentar, interpretar e decidir. Nos 18 mundos o código aparece só como representação opcional; quem quer escrever código encontra a Fossa, o nível avançado.',
     sobre2: 'Os 18 mundos do GDD, cada um com lição curta, oficina livre e uma investigação completa, do primeiro algoritmo da Echo ao projeto final Operação Nereida. Todos os dados das oficinas são simulados e identificados como tal.',
     sobre3: 'Privacidade: não há cookies de rastreamento nem anúncios. As métricas são anônimas (sem nome, conta ou identificador) e podem ser desligadas nos ajustes. Sem conta, o progresso fica só no seu navegador e pode ser apagado nos ajustes. A conta é opcional (a mesma da Code Fauna): guarda só o progresso, e você pode baixar seus dados ou apagar a conta quando quiser.',
     sobre4: 'O jogo não é uma certificação profissional. As referências pedagógicas (como o marco de competências em IA da UNESCO) orientam a seleção de conteúdo, sem endosso.',
@@ -97,6 +101,10 @@ const UI = {
     simulado: 'Dados simulados', semana: 'Semana',
   },
   en: {
+    // advanced level
+    fossaLink: 'Finished, or want to write code? Meet the Trench', fossaKicker: 'Advanced level · 15 dives', fossaTitulo: 'The Trench',
+    fossaTexto: 'The pseudocode from the worlds now runs. Write functions, tests, decision trees, a network and a pocket language model, checked on cases you cannot see. Each station opens when you complete its world.',
+    fossaFeitas: '{n} of {b} stations conquered', fossaDescer: 'Go down to the Trench', fossaCarregando: 'Descending…',
     carregando: 'Loading the observatory…',
     erroCarga: 'Could not load the content. Check your connection and reload the page.',
     pular: 'Skip to content',
@@ -172,7 +180,7 @@ const UI = {
     ajApagar: 'Erase all progress', ajApagarQ: 'Are you sure? Tap again to erase.', ajApagado: 'Progress erased.',
     ajSalvo: 'Your progress is saved in this browser. Without an account, it never goes to any server.',
     sobreTitulo: 'About Sepia.lab',
-    sobre1: 'Sepia.lab is a free, open-source Code Fauna game for learning programming logic, data science and artificial intelligence through investigation: ask, experiment, interpret and decide. Code appears only as an optional representation, never as a barrier.',
+    sobre1: 'Sepia.lab is a free, open-source Code Fauna game for learning programming logic, data science and artificial intelligence through investigation: ask, experiment, interpret and decide. In the 18 worlds code appears only as an optional representation; if you want to write code, the Trench is the advanced level.',
     sobre2: 'All 18 worlds from the GDD, each with a short lesson, a free workshop and a complete investigation, from Echo\'s first algorithm to the final project, Operation Nereida. All workshop data is simulated and labelled as such.',
     sobre3: 'Privacy: no tracking cookies or ads. Metrics are anonymous (no name, account or identifier) and can be turned off in Settings. Without an account, progress stays in your browser and can be erased in Settings. The account is optional (the same Code Fauna account): it keeps only your progress, and you can download your data or delete the account at any time.',
     sobre4: 'The game is not a professional certification. Educational references (such as UNESCO\'s AI competency framework) guide content selection, without endorsement.',

@@ -9,6 +9,8 @@ const pecas = [
   ...Array.from({ length: 18 }, (_, i) => ({ nome: `mundo-${String(i + 1).padStart(2, '0')}`, id: i + 1 })),
   ...['ada', 'marea', 'echo', 'sepia', 'cupula'].map(id => ({ nome: id, id })),
   ...[1, 2, 3].map(t => ({ nome: `fundo-${t}`, tipo: t })),
+  ...Array.from({ length: 15 }, (_, i) => ({ nome: `fossa-${String(i + 1).padStart(2, '0')}`, id: `f${i + 1}` })),
+  ...['talude', 'fontes', 'planicie', 'fundo'].map(z => ({ nome: `parede-${z}`, zona: z })),
 ].filter(p => !so.length || so.includes(p.nome));
 (async () => {
   fs.mkdirSync(SAIDA, { recursive: true });
@@ -17,8 +19,9 @@ const pecas = [
     const pg = await b.newPage();
     pg.on('pageerror', e => console.error(e.message));
     await pg.addScriptTag({ path: path.join(__dirname, 'pontilhado.js') });
+    await pg.addScriptTag({ path: path.join(__dirname, 'fossa.js') });
     for (const p of pecas.filter((_, i) => i % 4 === r)) {
-      const url = await pg.evaluate(o => (o.tipo ? window.Pranchas.fundo(o.tipo, 1600, 420, 1) : window.Pranchas.especime(o.id, 1.25)).toDataURL('image/webp', .8), p);
+      const url = await pg.evaluate(o => (o.zona ? window.Pranchas.parede(o.zona) : o.tipo ? window.Pranchas.fundo(o.tipo, 1600, 420, 1) : window.Pranchas.especime(o.id, 1.25)).toDataURL('image/webp', .8), p);
       fs.writeFileSync(path.join(SAIDA, `${p.nome}.webp`), Buffer.from(url.split(',')[1], 'base64'));
     }
   }));

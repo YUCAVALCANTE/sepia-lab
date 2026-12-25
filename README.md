@@ -4,7 +4,7 @@
 
 ![Sepia, a sépia-guia, sobre os domos do Observatório Nereida](img/og.png)
 
-O Observatório Nereida perdeu parte da capacidade de interpretar os sinais do oceano. Com a Sepia, você transforma perguntas em experimentos, dados em evidências e modelos em decisões justificadas. O código aparece só como representação opcional, nunca como barreira: o foco é o método.
+O Observatório Nereida perdeu parte da capacidade de interpretar os sinais do oceano. Com a Sepia, você transforma perguntas em experimentos, dados em evidências e modelos em decisões justificadas. Nos 18 mundos o código aparece só como representação opcional, nunca como barreira: o foco é o método. Quem quer ir além desce à **Fossa**, o nível avançado, e escreve os programas.
 
 *English below.*
 
@@ -35,6 +35,30 @@ Os **18 mundos** dos três eixos (lógica, dados e IA) estão jogáveis, com a n
 
 Sons do fundo do mar e personagens animados (a Sepia mexe os tentáculos, a Lumen reage aos acertos e erros) têm ajustes próprios e respeitam o movimento reduzido. As auditorias de acessibilidade, conteúdo, pedagogia, desempenho e privacidade estão em [docs/auditorias](docs/auditorias/README.md).
 
+## Nível avançado: a Fossa
+
+São **15 mergulhos**, cerca de 14 horas, do intermediário ao profissional. O pseudocódigo do curso passa a rodar no navegador: cada etapa pede uma função, que é conferida em casos fixos e em casos sorteados na hora. Há editor com destaque, passo a passo com o valor de cada variável, pistas em degraus, recado próprio para erros comuns e a versão em Python do programa que passou. O último mergulho é um projeto aberto, com ficha do modelo para baixar.
+
+| Nº | Profundidade | Mergulho | O que se faz | Abre com o mundo |
+|---|---|---|---|---|
+| 1 | 1.000 m | A função que a frota repete | Escreva funções com laço, condição e retorno que acertem em listas que você nunca viu. | 5 |
+| 2 | 1.800 m | O protocolo que passou no teste | Escolha casos que pegam defeito, escreva uma regra que vale sempre e ache a versão ruim em poucos passos. | 6 |
+| 3 | 2.100 m | A média das três camadas | Corrija uma amostra que coletou demais onde era fácil e meça quanto uma amostra costuma errar. | 7 |
+| 4 | 2.150 m | Uma linha por região | Limpe registros, tire repetidos, agrupe e entregue o relatório que a duplicata ia estragar. | 8 |
+| 5 | 2.200 m | Mesma média, mares diferentes | Construa desvio-padrão, quartis e histograma, e use os três para dizer em qual boia confiar. | 9 |
+| 6 | 2.400 m | O gráfico que engana | Separe tendência de estação do ano, desmonte um eixo cortado e ache a inversão ao juntar grupos. | 10 |
+| 7 | 2.500 m | Alerta raro, alarme falso | Descubra por que um sensor de 95% erra a maioria dos alertas, e o que fazer com isso. | 11 |
+| 8 | 2.600 m | Embaralhe e veja | Teste uma diferença embaralhando os rótulos, meça a incerteza e decida com um critério escrito antes. | 12 |
+| 9 | 4.000 m | Cresça a sua árvore | Escreva do zero o algoritmo que escolhe perguntas, corta os dados e cresce uma árvore de decisão. | 14 |
+| 10 | 4.300 m | Rebanhos no escuro | Escreva o k-médias do zero e descubra em que direção uma nuvem de dados mais varia. | 15 |
+| 11 | 4.600 m | O detector que decorou | Escreva um classificador por vizinhança e monte a avaliação que não se deixa enganar por ele. | 16 |
+| 12 | 4.900 m | Uma rede aprende | Calcule um gradiente, escreva o laço de treino e monte a menor rede que resolve o que uma reta não consegue. | 17 |
+| 13 | 5.200 m | Do texto ao vetor | Transforme palavras em números, meça semelhança pelo ângulo e escreva uma busca que acha o aviso certo. | 17 |
+| 14 | 5.500 m | Atenção e a próxima palavra | Escreva as três contas por dentro de um modelo de linguagem: softmax, atenção e sorteio da próxima palavra. | 17 |
+| 15 | 8.000 m | O dossiê da triagem | Projeto final: meça, separe por região, escolha o limiar, vigie a mudança e assine a decisão de usar ou não. | 18 |
+
+O nível avançado não dá XP e não muda o certificado do curso: a recompensa é a profundidade alcançada.
+
 ## Como se joga
 
 - **Observar, prever, experimentar, interpretar, revisar.** Antes de rodar ou revelar, você prevê.
@@ -59,6 +83,8 @@ Testes:
 ```bash
 python testes/verificar_conteudo.py
 node --test testes/logica.test.mjs
+node --test testes/avancado.test.mjs
+node testes/respostas.mjs
 # ponta a ponta (com o servidor em http://localhost:8765 e npm i --no-save playwright axe-core):
 node testes/e2e/investigacoes.cjs
 node testes/e2e/acessibilidade.cjs
@@ -69,6 +95,7 @@ node testes/e2e/metricas.cjs
 node testes/e2e/licoes.cjs
 node testes/e2e/marcos.cjs
 node testes/e2e/certificado-codigo.cjs
+node testes/e2e/fossa.cjs
 ```
 
 Depois de mudar o conteúdo, gere de novo o texto para busca (bloco do `index.html`, dados estruturados `Course` e as páginas `mundos/<assunto>/`): `python3 ferramentas/gerar_paginas.py`. O CI confere com `--verificar`.
@@ -95,5 +122,7 @@ O jogo não é uma certificação profissional.
 **Sepia.lab** is a free, open-source Code Fauna game for learning programming logic, data science and AI through investigation, in Portuguese and English. Sepia the cuttlefish guides you through the Nereida undersea observatory, where questions become experiments, data becomes evidence and models become justified decisions.
 
 **Version 1.0**: all 18 worlds are playable (logic, data and AI), through Acts I to IV and the final project, Operation Nereida. Each mission has three-level hints, a transfer step and a field notebook, with deep-sea sounds and animated characters. Accessibility, content, pedagogy, performance and privacy audits are in [docs/auditorias](docs/auditorias/README.md). No lives, no timer, and no account needed: progress stays in your browser, or sign in with Google, GitHub or Microsoft (the same Code Fauna account as Coral.py) to continue on any device. Keyboard-accessible, every chart has a table, and nothing depends on colour or sound alone.
+
+**Advanced level, the Trench**: 15 dives, about 14 hours. The course pseudocode runs in the browser, and you write functions, tests, statistics, a decision tree, a small neural network and attention. Each program is checked on hidden and randomly drawn cases. The last dive is an open project with a model card to download. It gives no XP and does not change the certificate.
 
 Run locally with `python3 -m http.server`. Code is AGPL-3.0; content and art are CC BY-NC-SA 4.0 (no commercial use); names and logos follow the [trademark policy](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).

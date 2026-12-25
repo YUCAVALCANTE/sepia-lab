@@ -16,6 +16,7 @@ function novo() {
     revisao: {}, // itemId -> {b: caixa 0..5, t: dia da última resposta, e: erros}
     meta: { porSemana: 0, dias: [] }, // meta semanal opcional e dias (número) com atividade
     oficinas: {}, // mundo -> {ideias: [índices testados], nota, visitas, em} (oficinas livres; não dão XP)
+    avancado: {}, // nível avançado (a Fossa): id -> {etapas:{}, rascunhos:{}, passo, concluida, concluidaEm, ficha}; não dá XP nem conta para o certificado
     diagnostico: {}, // missão -> dia em que a pessoa mostrou no diagnóstico que já sabe (não conta como concluída)
     xp: 0,
     ultima: null,
@@ -56,7 +57,22 @@ export function salvar() {
 // ---------- progresso na nuvem ----------
 // Só o progresso vai para a conta; idioma e ajustes são do aparelho.
 export function progresso() {
-  return { versao: VERSAO, missoes: E.missoes, notas: E.notas, revisao: E.revisao, meta: E.meta, diagnostico: E.diagnostico, oficinas: E.oficinas, xp: E.xp, viuAbertura: E.viuAbertura };
+  return { versao: VERSAO, missoes: E.missoes, notas: E.notas, revisao: E.revisao, meta: E.meta, diagnostico: E.diagnostico, oficinas: E.oficinas, avancado: avancadoParaNuvem(), xp: E.xp, viuAbertura: E.viuAbertura };
+}
+
+// A tabela da conta recusa linhas acima de 200 mil bytes (supabase/esquema.sql). Os rascunhos dos editores são o que mais cresce:
+// vão os mais recentes, até este teto; os outros continuam guardados neste navegador.
+const TETO_RASCUNHOS = 60000;
+function avancadoParaNuvem() {
+  const todos = Object.entries(E.avancado || {}).flatMap(([id, a]) => Object.entries(a.rascunhos || {}).map(([k, r]) => ({ id, k, r })));
+  let uso = 0;
+  const cabem = {};
+  todos.sort((x, y) => (y.r.em || 0) - (x.r.em || 0)).forEach(({ id, k, r }) => {
+    const n = new Blob([r.t || '']).size + k.length + 30;
+    if (uso + n > TETO_RASCUNHOS) return;
+    uso += n; (cabem[id] ??= {})[k] = r;
+  });
+  return Object.fromEntries(Object.entries(E.avancado || {}).map(([id, a]) => [id, { ...a, rascunhos: cabem[id] || {} }]));
 }
 
 const melhorReg = (a, b) => !a ? b : !b ? a : (a.demo && !b.demo) ? b : (b.demo && !a.demo) ? a : (a.em || 0) <= (b.em || 0) ? a : b;
@@ -81,6 +97,22 @@ function juntarMissao(a, b) {
   };
 }
 
+// Nível avançado: junta estação por estação. Etapa resolvida em qualquer um dos dois lados fica; rascunho e ficha, o mais novo.
+function juntarAvancada(a, b) {
+  if (!a) return b; if (!b) return a;
+  const etapas = { ...b.etapas };
+  Object.entries(a.etapas || {}).forEach(([k, v]) => { etapas[k] = melhorReg(v, etapas[k]); });
+  const rascunhos = { ...(b.rascunhos || {}) };
+  Object.entries(a.rascunhos || {}).forEach(([k, v]) => { if (!rascunhos[k] || (v.em || 0) >= (rascunhos[k].em || 0)) rascunhos[k] = v; });
+  const em = [a.concluidaEm, b.concluidaEm].filter(Boolean);
+  const out = { ...b, ...a, etapas, rascunhos, concluida: !!(a.concluida || b.concluida) };
+  if (em.length) out.concluidaEm = Math.min(...em);
+  const ficha = !a.ficha ? b.ficha : !b.ficha ? a.ficha : (a.ficha.em || 0) >= (b.ficha.em || 0) ? a.ficha : b.ficha;
+  if (ficha) out.ficha = ficha;
+  if (a.pistas || b.pistas) { out.pistas = { ...(b.pistas || {}) }; Object.entries(a.pistas || {}).forEach(([k, n]) => { out.pistas[k] = Math.max(out.pistas[k] || 0, n); }); }
+  return out;
+}
+
 // Junta o progresso deste navegador com o da conta: nada que foi feito em um dos dois se perde.
 export function juntarProgresso(nuvem) {
   if (!nuvem || typeof nuvem !== 'object') return false;
@@ -100,6 +132,9 @@ export function juntarProgresso(nuvem) {
     oficinas[k] = { ...n, ...o, ideias: [...new Set([...(n.ideias || []), ...(o.ideias || [])])].sort((a, b) => a - b),
       nota: (o.em || 0) >= (n.em || 0) ? (o.nota || n.nota || '') : (n.nota || o.nota || ''), visitas: Math.max(o.visitas || 0, n.visitas || 0), em: Math.max(o.em || 0, n.em || 0) };
   });
+  const avancado = { ...(nuvem.avancado || {}) };
+  Object.entries(E.avancado || {}).forEach(([id, a]) => { avancado[id] = juntarAvancada(a, avancado[id]); });
+  E.avancado = avancado;
   E.missoes = missoes; E.notas = notas; E.revisao = revisao; E.meta = meta; E.diagnostico = diagnostico; E.oficinas = oficinas;
   E.xp = Object.values(missoes).reduce((s, m) => s + (m.xp || 0), 0) + (meta.xpRevisao || 0);
   E.viuAbertura = !!(E.viuAbertura || nuvem.viuAbertura);
@@ -253,3 +288,30 @@ export function marcarDiagnostico(id, sabe) {
   salvar();
 }
 export const sabePeloDiagnostico = id => !!E.diagnostico?.[id] && !E.missoes[id]?.concluida;
+
+// ---------- nível avançado (a Fossa) ----------
+// Guardado à parte de E.missoes: o certificado do curso conta só as 20 missões principais.
+export const AVANCADAS = 15;
+export function avancada(id) { return E.avancado?.[id] || { etapas: {}, rascunhos: {} }; }
+function mudarAvancada(id, fn) {
+  E.avancado = E.avancado || {};
+  const a = E.avancado[id] = { etapas: {}, rascunhos: {}, ...(E.avancado[id] || {}) };
+  fn(a);
+  salvar();
+  return a;
+}
+// Guarda o melhor registro da etapa: resolver sem ver a solução substitui um registro com demonstração.
+export function registrarAvancada(id, etapa, { pistaMax = 0, demo = false } = {}) {
+  mudarAvancada(id, a => { if (!a.etapas[etapa] || (a.etapas[etapa].demo && !demo)) a.etapas[etapa] = { ok: true, pistaMax, demo, em: Date.now() }; });
+  registrarAtividade();
+}
+export function concluirAvancada(id) { mudarAvancada(id, a => { a.concluida = true; a.concluidaEm = a.concluidaEm || Date.now(); }); }
+export function passoAvancada(id, passo) { mudarAvancada(id, a => { a.passo = passo; }); }
+// Texto do editor, por exercício e idioma. Vazio (ou igual ao programa inicial) apaga o rascunho.
+export function rascunhoAvancada(id, chave, texto) {
+  mudarAvancada(id, a => { a.rascunhos = { ...(a.rascunhos || {}) }; if (texto == null) delete a.rascunhos[chave]; else a.rascunhos[chave] = { t: texto.slice(0, 8000), em: Date.now() }; });
+}
+// Pista mais alta aberta em cada etapa (3 = viu a solução): vale mesmo que a pessoa saia e volte.
+export function pistaAvancada(id, etapa, n) { mudarAvancada(id, a => { a.pistas = { ...(a.pistas || {}) }; a.pistas[etapa] = Math.max(a.pistas[etapa] || 0, n); }); }
+export function fichaAvancada(id, textos) { mudarAvancada(id, a => { a.ficha = { textos, em: Date.now() }; }); }
+export const avancadasFeitas = () => Object.values(E.avancado || {}).filter(a => a.concluida).length;

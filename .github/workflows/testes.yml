@@ -24,7 +24,7 @@ jobs:
       - name: Respostas sem padrão (posição e tamanho das alternativas)
         run: node testes/respostas.mjs
       - name: Sintaxe do JavaScript
-        run: for f in js/*.js js/missoes/*.js sw.js; do node --check "$f"; done
+        run: for f in js/*.js js/missoes/*.js js/avancado/*.js conteudo/avancado/*.js sw.js; do node --check "$f"; done
       - name: Estrutura do conteúdo
         run: python testes/verificar_conteudo.py
       - name: Páginas para busca em dia (index.html e mundos/)
@@ -73,3 +73,31 @@ jobs:
         run: node testes/e2e/certificado-codigo.cjs
       - name: Oficinas livres (18 mundos, todas as ideias alcançáveis)
         run: node testes/e2e/oficinas.cjs
+
+  # Nível avançado (a Fossa): interpretador, corretor e as 15 missões jogadas no navegador, em PT e em EN.
+  # Fica num job separado para correr ao lado do outro.
+  fossa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Soluções passam, erros típicos falham, Python equivalente
+        run: node --test testes/avancado.test.mjs
+      - name: Playwright e axe-core
+        run: |
+          npm i --no-save playwright axe-core
+          npx playwright install --with-deps chromium
+      - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
+        run: mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
+      - name: Servidor local
+        run: |
+          python3 -m http.server 8765 &
+          sleep 2
+      - name: Jogar as 15 estações e auditar as telas
+        run: node testes/e2e/fossa.cjs
