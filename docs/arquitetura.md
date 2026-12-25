@@ -5,9 +5,17 @@ O Sepia.lab é um site estático: HTML, CSS e JavaScript puro em módulos, sem e
 ## Por que assim
 
 - **Mesma base da coleção.** Coral.py e Silk.web também são estáticos e sem build, o que mantém a manutenção simples e o custo zero.
-- **Sem Python no navegador.** Ao contrário do Coral.py, o Sepia.lab não executa código do jogador (o GDD diz que o código é representação opcional). Por isso não carrega o Pyodide e abre rápido.
+- **Sem Python no navegador.** Ao contrário do Coral.py, o Sepia.lab não carrega o Pyodide e abre rápido. Nos 18 mundos o código é representação opcional, como diz o GDD. No nível avançado (a Fossa) o jogador escreve no mesmo pseudocódigo do curso, que roda num interpretador próprio (veja "Nível avançado").
 - **Conta opcional.** O GDD pede a primeira visita "sem pedir conta": o progresso fica no `localStorage` e ninguém precisa entrar. Quem quiser entra com a conta da Code Fauna (a mesma do Coral.py e do Silk.web, no Supabase) e o progresso vai para a nuvem. Veja [supabase/README.md](../supabase/README.md).
 - **Módulos ES em vez de um arquivo único.** O Silk.web tem um `jogo.js` grande e duplicado do Coral.py; aqui o motor foi separado em peças pequenas para que cada tipo de missão possa crescer sem mexer no resto.
+
+## Nível avançado: a Fossa
+
+- `js/avancado/lingua.js` lê o programa, monta a árvore e executa passo a passo, em PT ou EN, sem `eval` e sem acesso à página. Tem limite de passos (laço sem fim para com mensagem), erros com linha, rastro para o "Passo a passo" e tradução para Python.
+- `js/avancado/corretor.js` confere cada função por comportamento: casos fixos com nome e casos sorteados na hora, comparados com uma referência que fica no conteúdo. Se o programa erra igual a um erro típico, a pessoa recebe o recado daquele erro.
+- `conteudo/avancado/aNN.js` guarda uma missão por arquivo: caso, lição, dados, etapas, pistas, solução, outras soluções aceitas e erros típicos. O código é escrito em português e a versão em inglês sai de `dic`, o dicionário de nomes da missão.
+- `js/avancado/fossa.js` desenha o lugar e decide o que abre: a estação abre com a missão principal do mundo dela (feita ou reconhecida no diagnóstico), com trabalho já começado ali ou com o curso concluído.
+- O progresso fica em `avancado`, chave separada dentro de `sepia-lab:v1`. Não dá XP, não entra em `mundos.json` nem na conta do certificado. A conta junta aparelho e nuvem (rascunho mais novo vence) e envia no máximo 60 KB de rascunhos, porque a tabela aceita linhas de até 200 mil bytes.
 
 ## Estrutura
 
@@ -44,6 +52,7 @@ js/missoes/*.js            um arquivo por tipo de missão (rota, alarme, distrib
                            e investigacao.js, o motor genérico que monta missões só a partir do JSON
 conteudo/mundos.json       os 18 mundos, 3 eixos e a ordem sugerida das missões
 conteudo/missoes/*.json    texto, dados, pistas e respostas de cada missão
+conteudo/avancado/a*.js     as 15 missões do nível avançado
 conteudo/biblioteca.json   conceitos com definição e exemplo
 conteudo/personagens.json  Sepia, Echo, Ada, Marea e Lumen
 img/                       ilustrações em SVG (animadas e paradas, geradas por ferramentas/arte) e ícones
@@ -94,6 +103,7 @@ XP: 10 por etapa, 20 pela transferência, 10 pelo caderno, só na primeira vez. 
 
 ## Testes
 
+- `node --test testes/avancado.test.mjs`: nível avançado; toda solução passa e todo erro típico falha com o próprio recado, em PT e EN, resposta fixa não engana e o Python gerado dá o mesmo resultado. `node testes/e2e/fossa.cjs` joga as 15 estações no navegador.
 - `python testes/verificar_conteudo.py`: estrutura, as duas línguas em todo texto, 3 pistas por etapa, uma resposta certa por grupo, conceitos existentes e lista offline do `sw.js`.
 - `node --test testes/logica.test.mjs`: as regras de avaliação e a solubilidade de cada missão (as demonstrações resolvem, os números citados nos textos batem, as metas de limiar são alcançáveis).
 - `node testes/e2e/investigacoes.cjs`: joga até o fim cada missão de investigação com as respostas do próprio JSON.

@@ -111,10 +111,11 @@ a.est-corpo .est-nome { text-decoration: underline; text-decoration-color: var(-
 .mg-ex-cod .acoes { margin: 0; }
 
 /* etapa: programa à esquerda, resultado à direita; no celular, o resultado logo abaixo do editor */
-.mg-etapa { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 20px 24px; align-items: start; grid-template-areas: "enun res" "mesa res" "pistas res"; grid-template-rows: auto auto 1fr; }
-.mg-etapa.pergunta { grid-template-areas: "enun res" "pistas res"; grid-template-rows: auto 1fr; }
-.mg-enun { grid-area: enun; } .mg-mesa { grid-area: mesa; } .mg-pistas { grid-area: pistas; }
-.mg-result { grid-area: res; position: sticky; top: 76px; min-width: 0; max-height: calc(100vh - 92px); overflow-y: auto; border-radius: 18px; }
+.mg-etapa { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 20px 24px; align-items: start; grid-template-areas: "enun lado" "mesa lado"; grid-template-rows: auto 1fr; }
+.mg-etapa.pergunta { grid-template-areas: "enun lado"; grid-template-rows: auto; }
+.mg-enun { grid-area: enun; } .mg-mesa { grid-area: mesa; }
+.mg-lado { grid-area: lado; position: sticky; top: 76px; display: grid; gap: 20px; min-width: 0; max-height: calc(100vh - 84px); overflow-y: auto; border-radius: 18px; padding-bottom: 6px; }
+.mg-result { min-width: 0; }
 .mg-mesa { min-width: 0; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #2C4D54, #163238); box-shadow: inset 0 0 0 2px #0B2329, 0 18px 40px rgba(0, 0, 0, .35); padding: 4px; }
 .mesa-barra { display: flex; align-items: center; gap: 14px; padding: 8px 12px; color: #DCE9E5; }
 .mesa-barra code { font: 600 .95rem var(--mono); min-width: 0; overflow-wrap: anywhere; } .mesa-barra .btn { margin-left: auto; }
@@ -177,13 +178,14 @@ a.est-corpo .est-nome { text-decoration: underline; text-decoration-color: var(-
 .mg-campo label { font-weight: 700; } .mg-campo input, .mg-campo textarea { width: 100%; min-height: 48px; padding: 8px 12px; border: 2px solid var(--petroleo); border-radius: 10px; background: #fff; color: var(--ink); } .mg-campo input { font: 600 1.1rem var(--mono); }
 .mg-campo input[aria-invalid="true"] { border-color: var(--coral-txt); } .campo-ret { grid-column: 1 / -1; margin: 0; font-size: .98rem; } .campo-ret:empty { display: none; } .campo-ret.bom { color: var(--petroleo-txt); font-weight: 700; } .campo-ret.ruim { color: var(--coral-txt); }
 .mg-fim .papel { max-width: 1000px; margin: 0 auto; } .mg-fim .mg-janela { float: right; width: 230px; margin: 0 0 16px 28px; shape-outside: circle(50%); }
+.mg-fim .mg-ideia { margin-top: 26px; }
 .mg-faltam li { margin-bottom: 8px; } .mg-ficha { clear: both; margin: 24px 0; padding: 22px; border: 2px solid var(--latao); border-radius: 14px; background: #FFFDF5; } .mg-ficha table { margin: 12px 0 20px; } .mg-ficha th, .mg-ficha td { text-align: left; }
 .caderneta { width: min(1080px, calc(100vw - 24px)); max-height: 90vh; padding: 22px clamp(16px, 3vw, 34px) 30px; border: 0; border-radius: 18px; background: var(--marfim); color: var(--ink); } .caderneta::backdrop { background: rgba(4, 12, 16, .75); }
 .cad-itens { columns: 2; column-gap: 34px; } .cad-itens section { break-inside: avoid; margin-bottom: 20px; } .cad-itens p code { font: .92em var(--mono); background: rgba(32, 124, 121, .13); padding: .08em .3em; border-radius: 4px; } .cad-itens .crt-parado { font-size: .9rem; }
 @media (max-width: 1000px) {
-  .mg-etapa { grid-template-columns: minmax(0, 1fr); grid-template-areas: "enun" "mesa" "res" "pistas"; grid-template-rows: none; gap: 16px; } .mg-etapa.pergunta { grid-template-areas: "enun" "res" "pistas"; grid-template-rows: none; }
-  .mg-result { position: static; max-height: none; overflow: visible; } .mg-licao, .mg-exemplo, .mg-abre { grid-template-columns: minmax(0, 1fr); } .mg-exemplo { grid-template-areas: "ideia" "cod" "nota"; grid-template-rows: none; } .mg-exemplo.sem-ideia { grid-template-areas: "cod" "nota"; } .mg-abre .mg-janela { width: min(230px, 70%); }
+  .mg-etapa { grid-template-columns: minmax(0, 1fr); grid-template-areas: "enun" "mesa" "lado"; grid-template-rows: none; gap: 16px; } .mg-etapa.pergunta { grid-template-areas: "enun" "lado"; grid-template-rows: none; }
+  .mg-lado { position: static; max-height: none; overflow: visible; gap: 16px; padding: 0; } .mg-licao, .mg-exemplo, .mg-abre { grid-template-columns: minmax(0, 1fr); } .mg-exemplo { grid-template-areas: "ideia" "cod" "nota"; grid-template-rows: none; } .mg-exemplo.sem-ideia { grid-template-areas: "cod" "nota"; } .mg-abre .mg-janela { width: min(230px, 70%); }
 }
-@media (max-width: 700px) { .mesa-barra .lampadas { display: none; } .cad-itens { columns: 1; } .mg-fim .mg-janela { float: none; margin: 0 auto 18px; } .mg-ident { align-items: flex-start; flex-direction: column; gap: 10px; } .crt-pinta, .crt-texto { padding-left: 2.6em; } .crt-pinta .ln::before { width: 1.7em; margin-left: -2.3em; margin-right: .6em; } .crt-pinta .ln[class*="m-"] { margin-left: -2.6em; padding-left: 2.6em; } .papel { border-radius: 14px; } .mg-campos .mg-campo { grid-template-columns: minmax(0, 1fr); } .mesa-acoes .link { margin-left: 0; } }
+@media (max-width: 700px) { .gr { overflow: visible; } .gr text { font-size: 21px; } .mesa-barra .lampadas { display: none; } .cad-itens { columns: 1; } .mg-fim .mg-janela { float: none; margin: 0 auto 18px; } .mg-ident { align-items: flex-start; flex-direction: column; gap: 10px; } .crt-pinta, .crt-texto { padding-left: 2.6em; } .crt-pinta .ln::before { width: 1.7em; margin-left: -2.3em; margin-right: .6em; } .crt-pinta .ln[class*="m-"] { margin-left: -2.6em; padding-left: 2.6em; } .papel { border-radius: 14px; } .mg-campos .mg-campo { grid-template-columns: minmax(0, 1fr); } .mesa-acoes .link { margin-left: 0; } }
 html.contraste .zona::before { display: none; } html.contraste .zona, html.contraste .fossa-borda-in { background: #000; } html.contraste .zona-cab { background: #000; } html.contraste .crt, html.contraste .crt-parado { background: #000; color: #fff; } html.contraste .est-resumo, html.contraste .est-pe p, html.contraste .fossa-cab p { color: #fff; } html.contraste .fossa-leitura .balao p { color: #000; } html.contraste .impressora, html.contraste .mg-ficha { background: #fff; } html.contraste .r-c { color: #D5E5E3; } html.contraste .mg-mesa { background: #111; }
 @media print { .mg-topo nav, .mg-pistas, .mesa-acoes { display: none; } }

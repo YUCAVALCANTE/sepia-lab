@@ -39,7 +39,7 @@ O MVP pedia seis mundos centrais; a versão 1.0 foi direto aos dezoito.
 
 ## Expansão
 
-Desafios com dados públicos reais (com fonte, licença e limitações documentadas), estudos avançados e integração opcional com a Code Fauna (Coral.py para executar em Python o que foi entendido aqui).
+Desafios com dados públicos reais (com fonte, licença e limitações documentadas), estudos avançados (as 15 estações da Fossa já saíram) e integração opcional com a Code Fauna (Coral.py para executar em Python o que foi entendido aqui).
 
 ## Decisões em aberto (GDD, cap. 13)
 

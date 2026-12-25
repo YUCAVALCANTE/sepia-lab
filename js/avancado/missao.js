@@ -156,9 +156,8 @@ export function telaMergulho(raiz, m, { proxima, personagens }) {
       try { py = emPython(r.prog); } catch { py = null; }
       const cod = ed.valor(), nl = cod.split('\n').filter(l => l.trim() && !l.trim().startsWith('#')).length;
       return [retorno('ok', x.final ? L('Estação conquistada!', 'Station conquered!') : L('Passou em tudo.', 'It passed everything.'), L(`${nl} linhas, conferidas em casos fixos e em casos sorteados agora.`, `${nl} lines, checked on fixed cases and on cases drawn just now.`)),
-        desenho(x, r), provas(r),
-        py ? h('details', { class: 'em-python' }, h('summary', {}, L('O mesmo programa em Python', 'The same program in Python')), h('p', {}, L('É a sua lógica, com outra grafia. Se você lê isto, já lê Python.', 'It is your logic, spelled differently. If you can read this, you can already read Python.')), h('pre', { class: 'crt-parado', tabindex: '0', role: 'region', 'aria-label': 'Python' }, h('code', { translate: 'no' }, py))) : null,
-        h('div', { class: 'acoes' }, botaoProxima())].filter(Boolean);
+        h('div', { class: 'acoes' }, botaoProxima()), desenho(x, r), provas(r),
+        py ? h('details', { class: 'em-python' }, h('summary', {}, L('O mesmo programa em Python', 'The same program in Python')), h('p', {}, L('É a sua lógica, com outra grafia. Se você lê isto, já lê Python.', 'It is your logic, spelled differently. If you can read this, you can already read Python.')), h('pre', { class: 'crt-parado', tabindex: '0', role: 'region', 'aria-label': 'Python' }, h('code', { translate: 'no' }, py))) : null].filter(Boolean);
     }
     function desenho(x, r) {
       if (typeof x.desenho !== 'function') return null;
@@ -178,8 +177,7 @@ export function telaMergulho(raiz, m, { proxima, personagens }) {
         h('div', { class: 'mesa-barra' }, h('span', { class: 'lampadas', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')), h('code', {}, noIdioma(e.funcao, m, lang)), h('button', { type: 'button', class: 'btn alt mini', onclick: () => abrirCaderneta(md) }, ic('caderno'), L('Caderneta', 'Notebook'))),
         ed.el,
         h('div', { class: 'mesa-acoes' }, h('button', { type: 'button', class: 'btn', onclick: () => conferir() }, ic('ok'), L('Conferir', 'Check')), h('button', { type: 'button', class: 'btn alt', onclick: () => rodar(false)() }, ic('play'), L('Rodar', 'Run')), h('button', { type: 'button', class: 'btn alt', onclick: () => rodar(true)() }, L('Passo a passo', 'Step by step')), recomecar)),
-      h('section', { class: 'mg-result', 'aria-label': L('Resultado', 'Result') }, h('div', { class: 'imp-cab', 'aria-hidden': 'true' }, h('span', {}, L('Impressora da estação', 'Station printer')), escotilhaSepia('pequena')), res),
-      p.el);
+      h('div', { class: 'mg-lado' }, h('section', { class: 'mg-result', 'aria-label': L('Resultado', 'Result') }, h('div', { class: 'imp-cab', 'aria-hidden': 'true' }, h('span', {}, L('Impressora da estação', 'Station printer')), escotilhaSepia('pequena')), res), p.el));
   }
 
   // ---------- etapa de escolha ou de números ----------
@@ -221,8 +219,7 @@ export function telaMergulho(raiz, m, { proxima, personagens }) {
     area.append(...(feita(e) ? [h('p', { class: 'ja-feita' }, ic('ok'), L('Você já resolveu esta etapa. Pode refazer à vontade.', 'You already solved this step. Feel free to redo it.')), h('div', { class: 'acoes' }, botaoProxima())] : [h('p', { class: 'imp-vazia' }, L('A resposta sai aqui, com o porquê.', 'The answer comes out here, with the reason why.'))]));
     return h('div', { class: 'mg-etapa pergunta' },
       h('section', { class: 'papel mg-enun' }, titulo(D(e.titulo), L(`Etapa ${i + 1} de ${m.etapas.length}`, `Step ${i + 1} of ${m.etapas.length}`)), paragrafo(e.texto, 'corrido'), dadosDaVista(vista(e.vista), dadosDaEtapa(m, e, lang), true), typeof e.desenho === 'object' && e.desenho && e.tipo === 'escolha' ? grafico(e.desenho) : null, bancada),
-      h('section', { class: 'mg-result', 'aria-label': L('Resultado', 'Result') }, h('div', { class: 'imp-cab', 'aria-hidden': 'true' }, h('span', {}, L('Impressora da estação', 'Station printer')), escotilhaSepia('pequena')), area),
-      p.el);
+      h('div', { class: 'mg-lado' }, h('section', { class: 'mg-result', 'aria-label': L('Resultado', 'Result') }, h('div', { class: 'imp-cab', 'aria-hidden': 'true' }, h('span', {}, L('Impressora da estação', 'Station printer')), escotilhaSepia('pequena')), area), p.el));
   }
 
   // ---------- fim ----------
