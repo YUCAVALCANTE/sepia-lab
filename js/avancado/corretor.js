@@ -37,7 +37,10 @@ const roda = (codigo, m, e, lang, casos, semente, limitar = true) => {
     p = preparar(ler(codigo).filter(c => c.k !== 'faz'), opcoesDe(m, e, lang, { semente }));
     p.rodar(); p.erroFora = x;
   }
-  return { p, chama: (c, i) => { p.est.passos = 0; return copia(p.chamar(noIdioma(e.funcao, m, lang), c.args)); } };
+  return { p, chama: c => {
+    const uma = () => { p.est.passos = 0; return copia(p.chamar(noIdioma(e.funcao, m, lang), copia(c.args))); };
+    return e.repete ? Array.from({ length: e.repete }, uma) : uma(); // funções que sorteiam: chama muitas vezes e olha a frequência
+  } };
 };
 
 export function corrigir(m, e, codigo, lang, semente = 1) {
@@ -71,6 +74,7 @@ export function corrigir(m, e, codigo, lang, semente = 1) {
   }
   if (!falha && dela.p.erroFora) return { ...erro(dela.p.erroFora), saida };
   if (!falha) return { ok: true, tipo: 'ok', provas, saida, prog: dela.p.prog };
+  if (e.repete && Array.isArray(falha.veio)) falha.veio = falha.veio.slice(0, 8);
   const base = { ok: false, tipo: falha.x ? 'erroNoCaso' : 'diferente', provas, saida, caso: { nome: falha.c.nome, args: falha.c.args, veio: falha.veio, certo: e.confere && !e.mostraCerto ? undefined : falha.certo }, linha: falha.x?.linha, sub: falha.x?.tipo };
   // erro típico: outro programa conhecido dá exatamente os mesmos resultados?
   const n = veios.length;
