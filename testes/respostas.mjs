@@ -35,6 +35,10 @@ function juntar(o, onde) {
 }
 for (const arquivo of readdirSync(join(RAIZ, 'conteudo'), { recursive: true }).map(String).sort())
   if (arquivo.endsWith('.json')) juntar(JSON.parse(ler(join('conteudo', arquivo))), arquivo);
+// Nível avançado: alternativas em pares [[pt, en], [retorno pt, retorno en], true na certa].
+const { MISSOES } = await import('../conteudo/avancado/indice.js');
+for (const m of MISSOES) for (const e of m.etapas) if (e.tipo === 'escolha')
+  perguntas.push({ onde: `avancado/${m.id}`, opcoes: e.opcoes.map(o => ({ texto: { pt: o[0][0], en: o[0][1] } })), certa: e.opcoes.findIndex(o => o[2]) });
 
 const erros = [];
 if (perguntas.length < 60) erros.push(`só ${perguntas.length} perguntas encontradas: o formato do conteúdo mudou?`);

@@ -145,3 +145,13 @@ print("tarefas ok" if not ruins else "falhou"); sys.exit(1 if ruins else 0)`;
   const r = spawnSync('python3', ['-c', prog], { input: JSON.stringify(tarefas), encoding: 'utf8', maxBuffer: 1e8 });
   assert.equal(r.status, 0, r.stdout.slice(0, 3000) + r.stderr.slice(0, 1500));
 });
+
+test('caderneta da linguagem: todo exemplo roda, em PT e em EN', async () => {
+  const { CADERNETA } = await import('../js/avancado/caderneta.js');
+  assert.ok(CADERNETA.length >= 6);
+  for (const lang of LANGS) for (const [i, c] of CADERNETA.entries()) {
+    const m = { dic: { prof: 'depth', luz: 'light', total: 'total' }, dados: { prof: 300, luz: 0, total: 0 } };
+    const r = rodarLivre(m, { funcao: '' }, c[1][lang === 'en' ? 1 : 0], lang);
+    assert.ok(r.ok, `caderneta ${i + 1} [${lang}]: ${r.mensagem}`);
+  }
+});

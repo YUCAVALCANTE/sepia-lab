@@ -106,7 +106,8 @@ export function passoAPasso({ quadros, saida, cheio, aoIr }) {
     const q = quadros[k], ant = quadros[k - 1]?.vars || {};
     regua.setAttribute('aria-valuetext', L(`passo ${k + 1}, linha ${q.linha}`, `step ${k + 1}, line ${q.linha}`));
     fala.textContent = L(`Passo ${k + 1} de ${quadros.length}: vai rodar a linha ${q.linha}.`, `Step ${k + 1} of ${quadros.length}: about to run line ${q.linha}.`);
-    const ns = Object.entries(q.vars);
+    // as listas grandes ficam no fim da tabela, para o que muda a cada passo aparecer primeiro
+    const tam = ([, v]) => (JSON.stringify(v)?.length > 90 ? 1 : 0), ns = Object.entries(q.vars).sort((a, b) => tam(a) - tam(b));
     vars.replaceChildren(ns.length ? h('table', {}, h('caption', { class: 'sr' }, L('Variáveis neste momento', 'Variables at this moment')), h('tbody', {}, ns.map(([n, v]) => h('tr', { class: JSON.stringify(v) !== JSON.stringify(ant[n]) ? 'mudou' : '' }, h('th', { scope: 'row' }, n), h('td', {}, curto(v)))))) : h('p', { class: 'small' }, L('Nenhuma variável ainda.', 'No variables yet.')));
     feita.replaceChildren(...[saidaImpressa(saida.slice(0, q.saida))].filter(Boolean));
     aoIr?.(q.linha);

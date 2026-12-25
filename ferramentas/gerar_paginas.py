@@ -1,11 +1,12 @@
 """Gera o texto que o Google lê sem JavaScript (padrão docs/seo-dos-jogos.md do hub Code Fauna):
 - o bloco entre <!-- seo:inicio --> e <!-- seo:fim --> do index.html (h1, o que o jogo ensina, os mundos);
 - os dados estruturados Course entre <!-- ld:inicio --> e <!-- ld:fim -->;
+- a ementa do nível avançado, lida de conteudo/avancado/aNN.js;
 - uma página por mundo em mundos/<slug>/index.html, com a lição curta, os conceitos e um botão para jogar.
 
 Rode depois de mudar o conteúdo: python3 ferramentas/gerar_paginas.py
 O CI roda com --verificar e falha se algo estiver desatualizado."""
-import html, json, pathlib, re, sys, unicodedata
+import ast, html, json, pathlib, re, sys, unicodedata
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 URL = "https://yucavalcante.com/sepia-lab/"
@@ -29,6 +30,24 @@ for w in mundos["mundos"]:
     w["slug"] = slug(w["competencia"]["pt"])
 
 
+def avancado():
+    """Lê número, mundo, minutos, título e resumo de cada mergulho do nível avançado (conteudo/avancado/aNN.js)."""
+    lista = []
+    for f in sorted((RAIZ / "conteudo/avancado").glob("a[0-9][0-9].js")):
+        txt = f.read_text(encoding="utf-8")
+        x = dict((k, int(v)) for k, v in re.findall(r"\b(n|mundo|prof|min): (\d+)", re.search(r"\n  id: '.*", txt).group(0)))
+        x["id"] = re.search(r"\n  id: '([^']+)'", txt).group(1)
+        for k in ("titulo", "resumo"):
+            x[k] = ast.literal_eval(re.search(rf"\n  {k}: (\[.*\]),\n", txt).group(1))[0]
+        lista.append(x)
+    if [x["n"] for x in lista] != list(range(1, len(lista) + 1)):
+        sys.exit("conteudo/avancado: números dos mergulhos fora de ordem")
+    return lista
+
+
+mergulhos = avancado()
+
+
 def pagina_mundo(i, w):
     eixo = eixos[w["eixo"]]
     m = missoes[w["missoes"][0]]
@@ -44,6 +63,9 @@ def pagina_mundo(i, w):
     conceitos = "".join(f"<li><b>{e(bib[c]['nome']['pt'])}</b>: {e(bib[c]['def']['pt'])}</li>" for c in m["conceitos"] if c in bib)
     passos = "".join(f"<li>{e(p['pt'])}</li>" for p in lic["exemplo"]["passos"])
     extra = "".join(f"<p>Missão integradora do ato: <a href=\"../../#/missao/{x['id']}\">{e(x['titulo']['pt'])}</a>. {e(x['resumo']['pt'])}</p>" for x in extras)
+    fundo = "".join(f"<li><a href=\"../../#/fossa/{x['id']}\">{e(x['titulo'])}</a>. {e(x['resumo'])}</li>" for x in mergulhos if x["mundo"] == w["n"])
+    if fundo:
+        extra += f"<p>Depois deste mundo, no nível avançado, você escreve o código:</p><ul>{fundo}</ul>"
     nav = (f"<a href=\"../{ant['slug']}/\">← {e(ant['competencia']['pt'])}</a>" if ant else "<span></span>") + \
           (f"<a href=\"../{prox['slug']}/\">{e(prox['competencia']['pt'])} →</a>" if prox else "<span></span>")
     ld = {
@@ -115,6 +137,9 @@ def bloco_seo():
     for x in mundos["eixos"]:
         linhas.append(f'<h2>{e(x["ato"]["pt"])}: {e(x["nome"]["pt"])}</h2>')
         linhas.append("<ul>" + "".join(f'<li><a href="mundos/{w["slug"]}/">Mundo {w["n"]:02d} · {e(w["competencia"]["pt"])}</a></li>' for w in mundos["mundos"] if w["eixo"] == x["id"]) + "</ul>")
+    horas = round(sum(x["min"] for x in mergulhos) / 60)
+    linhas.append(f'<h2>Nível avançado: a Fossa</h2><p>Mais {len(mergulhos)} mergulhos, cerca de {horas} horas de prática. O pseudocódigo do curso passa a rodar no navegador: você escreve funções, testes, estatística, árvore de decisão, rede neural e atenção, e cada programa é conferido em casos escondidos.</p>')
+    linhas.append("<ol>" + "".join(f'<li><a href="#/fossa/{x["id"]}">{e(x["titulo"])}</a>. {e(x["resumo"])}</li>' for x in mergulhos) + "</ol>")
     linhas.append('<p class="carregando">Carregando o observatório…</p>')
     linhas.append("</div>")
     return "\n".join(linhas)
@@ -124,15 +149,16 @@ def ld_course():
     d = {
         "@context": "https://schema.org", "@type": "Course",
         "name": "Lógica de programação, dados e IA grátis, jogando · Sepia.lab",
-        "description": f"Curso grátis de lógica de programação, ciência de dados e inteligência artificial do zero: {len(mundos['mundos'])} mundos e {total_missoes} missões investigando o oceano, sem instalar nada.",
-        "url": URL, "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True, "educationalLevel": "Iniciante",
+        "description": f"Curso grátis de lógica de programação, ciência de dados e inteligência artificial do zero: {len(mundos['mundos'])} mundos e {total_missoes} missões investigando o oceano, mais {len(mergulhos)} mergulhos avançados com código escrito por você, sem instalar nada.",
+        "url": URL, "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True, "educationalLevel": "Iniciante ao avançado",
         "teaches": ["lógica de programação", "algoritmos", "ciência de dados", "estatística", "inteligência artificial", "ética em IA"],
         "image": URL + "img/og.png",
         "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
         "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"},
         "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
-        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT4H"},
-        "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {w['n']:02d}: {w['competencia']['pt']}", "description": w["conteudos"]["pt"], "url": f"{URL}mundos/{w['slug']}/"} for w in mundos["mundos"]],
+        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": f"PT{4 + round(sum(x['min'] for x in mergulhos) / 60)}H"},
+        "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {w['n']:02d}: {w['competencia']['pt']}", "description": w["conteudos"]["pt"], "url": f"{URL}mundos/{w['slug']}/"} for w in mundos["mundos"]]
+        + [{"@type": "Syllabus", "name": f"Nível avançado {x['n']:02d}: {x['titulo']}", "description": x["resumo"], "url": f"{URL}#/fossa/{x['id']}"} for x in mergulhos],
     }
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
 
