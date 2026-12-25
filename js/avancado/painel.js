@@ -9,9 +9,11 @@ const D = a => (Array.isArray(a) && typeof a[0] === 'string' ? L(a[0], a[1] ?? a
 // `código` e **negrito** nos textos; `pt` troca o código para o idioma da tela.
 export function marcado(texto, traduz = x => x) {
   return String(texto).split(/(`[^`]+`|\*\*[^*]+\*\*)/g).filter(Boolean).map(p => (
-    p[0] === '`' && p.length > 1 ? h('code', {}, traduz(p.slice(1, -1))) : p.startsWith('**') ? h('strong', {}, ...marcado(p.slice(2, -2), traduz)) : p));
+    p[0] === '`' && p.length > 1 ? trecho(traduz(p.slice(1, -1))) : p.startsWith('**') ? h('strong', {}, ...marcado(p.slice(2, -2), traduz)) : p));
 }
 
+// um trecho curto de código não quebra no meio da linha
+const trecho = c => h('code', c.length <= 24 ? { class: 'curto' } : {}, c);
 const ehMapa = v => v && typeof v === 'object' && !Array.isArray(v);
 const curto = v => { const x = escreve(v, getLang(), 4); return typeof v === 'string' ? v : x; };
 
@@ -36,7 +38,7 @@ export function tabelaDados(v, legenda) {
 export function dadosDaVista(vista, dados, aberto = true) {
   const caixas = (vista || []).filter(v => v.nomeTela in dados).map(v => {
     const valor = dados[v.nomeTela], fita = Array.isArray(valor) && valor.length > 5 && valor.every(x => typeof x === 'number');
-    return h('details', { class: 'amostra-dados', open: aberto ? '' : null },
+    return h('details', { class: 'amostra-dados', open: aberto && !(fita && valor.length > 60) ? '' : null },
       h('summary', {}, h('code', {}, v.nomeTela), h('span', {}, D(v.legenda))),
       v.tipo === 'linha' ? grafico({ tipo: 'linhas', series: [{ nome: D(v.legenda), ys: valor }] }) : null,
       h('div', { class: 'rola', tabindex: '0', role: 'region', 'aria-label': D(v.legenda) }, tabelaDados(valor, fita ? D(v.legenda) : null)));

@@ -1,7 +1,8 @@
 // Mundo 08 · do registro sujo ao resumo por região: contar, tirar repetidos, limpar, agrupar, juntar.
 const R = (id, regiao, unidade, prof, qtd) => ({ id, regiao, unidade, prof, qtd });
+const densidades = (regs, areas) => { const t = {}, v = new Set(); regs.forEach(x => { if (v.has(x.id)) return; v.add(x.id); const n = x.regiao.trim().toLowerCase(); if (x.qtd != null && n in areas) t[n] = (t[n] || 0) + x.qtd; }); return Object.keys(t).map(n => t[n] / areas[n]); };
 export default {
-  id: 'av-tabela', n: 4, mundo: 8, prof: 2200, min: 50,
+  id: 'av-tabela', n: 4, mundo: 8, prof: 2150, min: 50,
   titulo: ['Uma linha por região', 'One row per region'],
   resumo: ['Limpe registros, tire repetidos, agrupe e entregue o relatório que a duplicata ia estragar.', 'Clean records, remove duplicates, group and deliver the report that the duplicate was about to ruin.'],
   dic: { registros: 'records', regiao: 'region', unidade: 'unit', prof: 'depth', qtd: 'amount', id: 'id', norte: 'north', sul: 'south', leste: 'east', Norte: 'North', ' sul': ' south', NORTE: 'NORTH', 'sul ': 'south ', Sul: 'South', Leste: 'East', m: 'm', pe: 'ft', contar_por_regiao: 'count_by_region', contagem: 'counts', sem_repetidos: 'without_duplicates', vistos: 'seen', limpos: 'clean', novo: 'new_record', limpar: 'clean_up', resumir: 'summarise', grupos: 'groups', total: 'total', quantos: 'how_many', media: 'mean', relatorio: 'report', areas: 'areas', linhas: 'rows', densidade: 'density', melhor: 'best', saida: 'result', ordem: 'order', 'escreva aqui': 'write here', r: 'r', g: 'g', nome: 'name', feitas: 'done', novos: 'fresh', texto_limpo: 'clean_text', resumo: 'summary' },
@@ -96,7 +97,7 @@ mostre(tamanho(sem_repetidos(registros)))`,
         { troca: [['            vistos[r.id] ← verdadeiro\n', '']], diz: ['Você pergunta se o `id` já foi visto, mas nunca anota que viu. Marque `vistos[r.id] ← verdadeiro` ao aceitar o registro.', 'You ask whether the `id` was seen, but never write down that you saw it. Mark `seen[r.id] ← true` when accepting the record.'] },
       ],
       dicas: [['Que caderneta você precisa para saber se um `id` já passou?', 'What notebook do you need to know whether an `id` has already gone by?'], ['Se `r.id` não está em `vistos`, anote `vistos[r.id] ← verdadeiro` e só então acrescente `r`.', 'If `r.id` is not in `vistos`, note `vistos[r.id] ← verdadeiro` and only then append `r`.']] },
-    { id: 'limpar', tipo: 'codigo', titulo: ['Tudo na mesma língua', 'Everything in the same terms'], funcao: 'limpar',
+    { id: 'limpar', tipo: 'codigo', titulo: ['Tudo na mesma língua', 'Everything in the same terms'], funcao: 'limpar', preserva: true,
       texto: ['Escreva `limpar(registros)`: uma lista **nova** de fichas `{id, regiao, prof, qtd}`. `regiao` em minúsculas e sem espaços; `prof` sempre em metros (se `unidade` for `"pe"`, multiplique por 0.3048); registros com `qtd` igual a `nada` ficam de fora. Não altere as fichas recebidas.', 'Write `limpar(registros)`: a **new** list of records `{id, regiao, prof, qtd}`. `regiao` in lower case with no spaces; `prof` always in metres (if `unidade` is `"pe"`, multiply by 0.3048); records whose `qtd` is `nada` are left out. Do not change the records you received.'],
       inicio: `função limpar(registros):
     limpos ← []
@@ -254,7 +255,8 @@ para cada r em relatorio(registros, areas):
     devolva saida`],
       desenho: v => (Array.isArray(v) ? { tipo: 'barras', itens: v.map(x => [x?.regiao ?? x?.region, x?.densidade ?? x?.density]), rotulo: ['caranguejos por km²', 'crabs per km²'] } : null),
       casos: [[['A tabela suja do exemplo', 'The dirty table from the example'], [[R(1, 'Norte', 'm', 120, 14), R(2, ' sul', 'pe', 300, 6), R(3, 'norte', 'm', 95, 9), R(2, ' sul', 'pe', 300, 6), R(4, 'Sul', 'm', 80, null), R(5, 'NORTE', 'pe', 410, 21), R(6, 'leste', 'm', 60, 3), R(6, 'leste', 'm', 60, 3)], { norte: 4, sul: 2.5, leste: 1 }]], [['Região sem área', 'Region with no area'], [[R(1, 'Norte', 'm', 10, 8), R(2, 'leste', 'm', 10, 5)], { norte: 2 }]], [['Nenhum registro', 'No records'], [[], { norte: 2 }]]],
-      gerar: r => [r.lista(r.int(2, 14), () => R(r.int(1, 12), r.um(['Norte', ' sul', 'NORTE', 'Sul', 'leste', 'norte']), 'm', 10, r() < 0.2 ? null : r.int(1, 40))), r.um([{ norte: 3.7, sul: 2.3, leste: 1.1 }, { norte: 5.3, leste: 0.7 }])], quantos: 20,
+      // densidades empatadas ficam de fora: o enunciado não diz qual viria primeiro
+      gerar: r => { let regs, areas, ds; do { regs = r.lista(r.int(2, 14), () => R(r.int(1, 12), r.um(['Norte', ' sul', 'NORTE', 'Sul', 'leste', 'norte']), 'm', 10, r() < 0.2 ? null : r.int(1, 40))); areas = r.um([{ norte: 3.7, sul: 2.3, leste: 1.1 }, { norte: 5.3, leste: 0.7 }]); ds = densidades(regs, areas); } while (ds.some((d, i) => ds.some((x, j) => j > i && Math.abs(d - x) < 1e-6))); return [regs, areas]; }, quantos: 20,
       tipicos: [
         { troca: [['        se NÃO (r.id em vistos):\n', '        se verdadeiro:\n']], diz: ['Os reenvios contaram de novo. Repita a ideia da etapa dos repetidos: cada `id` só entra uma vez.', 'The resends counted again. Reuse the idea from the duplicates step: each `id` enters only once.'] },
         { troca: [['total[nome] / areas[nome] > total[melhor] / areas[melhor]', 'total[nome] > total[melhor]']], diz: ['As densidades estão certas, mas a ordem é pelo total de caranguejos. Uma região grande tem muitos e pode ser pouco densa: ordene pela densidade.', 'The densities are right, but the order follows the crab total. A large region has many and may not be dense: sort by density.'] },

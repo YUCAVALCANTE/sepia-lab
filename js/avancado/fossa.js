@@ -48,7 +48,7 @@ export function telaFossa(main, C) {
       h('div', { class: 'est-pe' }, legendaFossa(m.n), ab ? null : h('p', { class: 'est-falta' }, L('Abre com o ', 'Opens with '), h('a', { href: `#/missao/${missao.id}` }, `${L('Mundo', 'World')} ${m.mundo}: ${tx(missao.titulo)}`), '.')));
   };
   const convite = feitas.length === MISSOES.length ? L('Você chegou ao fundo. As 15 estações estão conquistadas; volte a qualquer uma para tentar um caminho diferente.', 'You reached the bottom. All 15 stations are conquered; go back to any of them to try a different path.')
-    : vez ? L(`O cabo está pronto. Próxima parada: ${metros(vez.prof)}, ${vez.titulo[0]}.`, `The cable is ready. Next stop: ${metros(vez.prof)}, ${vez.titulo[1]}.`)
+    : vez ? L(`O cabo está pronto. Próxima parada: ${metros(vez.prof)}, estação “${vez.titulo[0]}”.`, `The cable is ready. Next stop: ${metros(vez.prof)}, station “${vez.titulo[1]}”.`)
       : L('O cabo só desce até onde o observatório já entende. Conclua um dos mundos e a estação dele acende aqui.', 'The cable only goes down as far as the observatory already understands. Complete one of the worlds and its station lights up here.');
   main.replaceChildren(h('div', { class: 'fossa' },
     h('header', { class: 'fossa-cab largura' },

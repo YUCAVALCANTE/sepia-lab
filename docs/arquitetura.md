@@ -12,7 +12,7 @@ O Sepia.lab é um site estático: HTML, CSS e JavaScript puro em módulos, sem e
 ## Nível avançado: a Fossa
 
 - `js/avancado/lingua.js` lê o programa, monta a árvore e executa passo a passo, em PT ou EN, sem `eval` e sem acesso à página. Tem limite de passos (laço sem fim para com mensagem), erros com linha, rastro para o "Passo a passo" e tradução para Python.
-- `js/avancado/corretor.js` confere cada função por comportamento: casos fixos com nome e casos sorteados na hora, comparados com uma referência que fica no conteúdo. Se o programa erra igual a um erro típico, a pessoa recebe o recado daquele erro.
+- `js/avancado/corretor.js` confere cada função por comportamento: casos fixos com nome e casos sorteados na hora, comparados com uma referência que fica no conteúdo. Se o programa erra igual a um erro típico, a pessoa recebe o recado daquele erro. Com `preserva: true` na etapa, ele também acusa a função que altera os dados recebidos.
 - `conteudo/avancado/aNN.js` guarda uma missão por arquivo: caso, lição, dados, etapas, pistas, solução, outras soluções aceitas e erros típicos. O código é escrito em português e a versão em inglês sai de `dic`, o dicionário de nomes da missão.
 - `js/avancado/fossa.js` desenha o lugar e decide o que abre: a estação abre com a missão principal do mundo dela (feita ou reconhecida no diagnóstico), com trabalho já começado ali ou com o curso concluído.
 - O progresso fica em `avancado`, chave separada dentro de `sepia-lab:v1`. Não dá XP, não entra em `mundos.json` nem na conta do certificado. A conta junta aparelho e nuvem (rascunho mais novo vence) e envia no máximo 60 KB de rascunhos, porque a tabela aceita linhas de até 200 mil bytes.

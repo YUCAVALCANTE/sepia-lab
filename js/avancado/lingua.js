@@ -516,7 +516,8 @@ export function preparar(texto, { dados = {}, semente = 1, limite = 3e6, tempo =
     tem: nome => !!funcs[norm(nome)],
     parametros: nome => funcs[norm(nome)]?.pars || [],
     rodar: () => comPrazo(() => { const s = principal(globais); if (s?.k === 'devolva') falha('`devolva` só faz sentido dentro de uma função.', '`return` only makes sense inside a function.'); if (s) falha('`pare` e `pule` só fazem sentido dentro de um laço.', '`stop` and `skip` only make sense inside a loop.'); }),
-    chamar: (nome, args) => comPrazo(() => chamar({ nome: norm(nome), cru: nome, n: 0 }, args.map(copia))),
+    // `diretos`: entrega os próprios valores, sem copiar, para quem chama poder ver se o programa mexeu neles
+    chamar: (nome, args, diretos) => comPrazo(() => chamar({ nome: norm(nome), cru: nome, n: 0 }, diretos ? args : args.map(copia))),
   };
 }
 

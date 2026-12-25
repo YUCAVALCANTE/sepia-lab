@@ -9,6 +9,19 @@ const anda = (a, x) => { let n = 0; while (a && typeof a === 'object' && !('resp
 const erros = (a, xs) => xs.filter(x => anda(a, x)[0] !== (x.especie ?? x.species)).length;
 const altura = a => (!a || typeof a !== 'object' || 'resposta' in a || 'answer' in a ? 0 : 1 + Math.max(altura(a.abaixo ?? a.below), altura(a.acima ?? a.above)));
 const sorteia = (r, n) => r.lista(n, () => { const temp = r.int(2, 16), prof = r.int(3, 95) * 10; const e = prof > 500 ? 'lula' : temp > 10 ? 'lula' : 'polvo'; return { temp, prof, especie: r() < 0.08 ? (e === 'lula' ? 'polvo' : 'lula') : e }; });
+// Quantos erros as árvores válidas podem ter: outra ordem de campos, outro desempate, ou Gini e entropia no lugar da contagem.
+const cresce = (xs, p, nota, campos, ultimo) => {
+  const sp = x => x.especie ?? x.species, cont = v => Object.values(v.reduce((o, x) => ({ ...o, [sp(x)]: (o[sp(x)] || 0) + 1 }), {})), err = v => (v.length ? v.length - Math.max(...cont(v)) : 0);
+  if (!p || !err(xs)) return err(xs);
+  let m = null;
+  for (const c of campos) {
+    const vs = [...new Set(xs.map(x => x[c]))].sort((a, b) => a - b);
+    for (let i = 0; i < vs.length - 1; i++) { const k = (vs[i] + vs[i + 1]) / 2, a = xs.filter(x => x[c] <= k), b = xs.filter(x => x[c] > k), n = a.length * nota(cont(a), a.length) + b.length * nota(cont(b), b.length); if (!m || n < m.n - 1e-9 || (ultimo && n < m.n + 1e-9)) m = { n, a, b }; }
+  }
+  return m ? cresce(m.a, p - 1, nota, campos, ultimo) + cresce(m.b, p - 1, nota, campos, ultimo) : err(xs);
+};
+const NOTAS = [(c, n) => (n - Math.max(...c)) / n, (c, n) => 1 - c.reduce((s, k) => s + (k / n) ** 2, 0), (c, n) => -c.reduce((s, k) => s + k / n * Math.log(k / n), 0)];
+const errosAceitos = (xs, p) => { const d = 'depth' in xs[0] ? 'depth' : 'prof'; return Math.max(...NOTAS.flatMap(f => [[d, 'temp'], ['temp', d]].flatMap(cs => [false, true].map(u => cresce(xs, p, f, cs, u))))); };
 const BASE = `função maioria(exemplos):
     contagem ← {}
     para cada x em exemplos:
@@ -185,7 +198,7 @@ mostre(prever(arvore, {"temp": 13, "prof": 60}))`,
       texto: ['A equipe cresceu cinco árvores e conferiu cada uma em avistamentos que ela **nunca viu**. Profundidade 1: acerta 71% no treino e 70% nos novos. Profundidade 2: 90% e 88%. Profundidade 3: 93% e 88%. Profundidade 6: 99% e 81%. Profundidade 10: 100% e 77%. Qual vai para a câmera?', 'The team grew five trees and checked each one on sightings it had **never seen**. Depth 1: 71% right on training and 70% on new ones. Depth 2: 90% and 88%. Depth 3: 93% and 88%. Depth 6: 99% and 81%. Depth 10: 100% and 77%. Which one goes to the camera?'],
       opcoes: [
         [['A de profundidade 10, porque foi a única que aprendeu os exemplos inteiros sem cometer nenhum erro.', 'Depth 10, because it was the only one that learned all the examples without a single mistake.'], ['Ela decorou até os erros de anotação. Nos avistamentos novos, que são os da câmera, é a penúltima.', 'It memorised even the labelling mistakes. On new sightings, which are what the camera sees, it is second to last.']],
-        [['A de profundidade 2: acerta tanto quanto a de 3 nos novos, com menos perguntas para explicar.', 'Depth 2: it does as well as depth 3 on the new ones, with fewer questions to explain.'], ['Isso. Olhe a coluna dos novos e, no empate, fique com a mais simples.', 'Right. Look at the column for new ones and, on a tie, keep the simpler one.'], true],
+        [['A de profundidade 2: acerta tanto quanto a de 3 nos novos, com menos perguntas para explicar.', 'Depth 2: it does as well as depth 3 on the new ones, with fewer questions to explain.'], ['Isso. Olhe a coluna dos novos e, no empate, fique com a mais simples. Como essa coluna já foi usada para escolher, a nota final pede um terceiro monte, que ninguém viu.', 'Right. Look at the column for new ones and, on a tie, keep the simpler one. Since that column was already used to choose, the final score needs a third pile that nobody has seen.'], true],
         [['A de profundidade 1, porque a distância entre o treino e os novos é a menor de todas as cinco.', 'Depth 1, because the gap between training and new ones is the smallest of all five.'], ['Distância pequena entre dois números baixos não ajuda: ela erra 30% nos novos. O que conta é o acerto nos novos.', 'A small gap between two low numbers does not help: it gets 30% of the new ones wrong. What counts is accuracy on the new ones.']],
       ],
       dicas: [['Que tipo de avistamento a câmera vai mandar amanhã?', 'What kind of sighting will the camera send tomorrow?'], ['Procure o maior acerto nos novos. Há dois empatados.', 'Look for the highest accuracy on new ones. Two are tied.']] },
@@ -215,14 +228,14 @@ função crescer(exemplos, profundidade):
     devolva {"campo": escolhido, "corte": melhor.corte, "abaixo": crescer(partes[1], profundidade - 1), "acima": crescer(partes[2], profundidade - 1)}
 
 mostre(crescer(exemplos, 2))`,
-      casos: [[['Profundidade 0: só uma folha', 'Depth 0: a single leaf'], [EX, 0]], [['Os 12, com uma pergunta', 'The 12, with one question'], [EX, 1]], [['Os 12, com duas', 'The 12, with two'], [EX, 2]], [['Os 12, com quatro', 'The 12, with four'], [EX, 4]], [['Grupo já puro', 'Already pure group'], [EX.slice(0, 4), 3]], [['Exemplos idênticos com nomes diferentes', 'Identical examples with different names'], [[{ temp: 5, prof: 10, especie: 'lula' }, { temp: 5, prof: 10, especie: 'polvo' }, { temp: 5, prof: 10, especie: 'polvo' }], 2]]],
+      casos: [[['Profundidade 0: só uma folha', 'Depth 0: a single leaf'], [EX, 0]], [['Os 12, com uma pergunta', 'The 12, with one question'], [EX, 1]], [['Os 12, com duas', 'The 12, with two'], [EX, 2]], [['Os 12, com quatro', 'The 12, with four'], [EX, 4]], [['Grupo já puro', 'Already pure group'], [EX.slice(0, 4), 3]], [['Aqui só a temperatura separa', 'Here only temperature separates'], [EX.slice(0, 8).map((x, i) => ({ temp: 2 + i, prof: [300, 500, 700, 900, 400, 600, 800, 200][i], especie: i < 4 ? 'lula' : 'polvo' })), 1]], [['Exemplos idênticos com nomes diferentes', 'Identical examples with different names'], [[{ temp: 5, prof: 10, especie: 'lula' }, { temp: 5, prof: 10, especie: 'polvo' }, { temp: 5, prof: 10, especie: 'polvo' }], 2]]],
       gerar: r => [sorteia(r, r.int(12, 26)), r.int(1, 4)], quantos: 8,
       confere: (v, [xs, p], certo) => {
         if (!v || typeof v !== 'object' || Array.isArray(v)) return ['Devolva um mapa: uma folha `{"resposta": …}` ou uma pergunta com `campo`, `corte`, `abaixo` e `acima`.', 'Return a map: a leaf `{"answer": …}` or a question with `field`, `cut`, `below` and `above`.'];
         const h = altura(v); if (h > p) return [`A árvore tem ${h} perguntas no caminho mais longo, e o limite era ${p}. Cada chamada precisa receber \`profundidade - 1\`.`, `The tree has ${h} questions on its longest path, and the limit was ${p}. Each call must receive \`max_depth - 1\`.`];
         if (xs.some(x => anda(v, x)[0] == null)) return ['Um exemplo caminhou pela árvore e não chegou a nenhuma `resposta`. Confira se os dois lados de cada pergunta são árvores.', 'An example walked down the tree and reached no `answer`. Check that both sides of every question are trees.'];
-        const e = erros(v, xs), o = erros(certo, xs); if (e <= o + (p > 1 ? 1 : 0)) return true;
-        return [`Com profundidade ${p}, a sua árvore erra ${e} de ${xs.length} exemplos, e dá para errar ${o}. Ela compara os **dois** campos antes de escolher, em cada nível?`, `With depth ${p}, your tree gets ${e} of ${xs.length} examples wrong, and ${o} is achievable. Does it compare **both** fields before choosing, at every level?`];
+        const e = erros(v, xs), o = erros(certo, xs); if (e <= Math.max(o + (p > 1 ? 1 : 0), errosAceitos(xs, p))) return true;
+        return [`Com profundidade ${p}, a sua árvore erra ${e} de ${xs.length} exemplos, e dá para errar ${o}. Ela compara os **dois** campos antes de escolher, em cada nível? E só para quando o grupo é puro, a profundidade acabou ou não há corte?`, `With depth ${p}, your tree gets ${e} of ${xs.length} examples wrong, and ${o} is achievable. Does it compare **both** fields before choosing, at every level? And does it stop only when the group is pure, the depth has run out or there is no cut?`];
       },
       tipicos: [
         { codigo: BASE + MELHOR + `\nfunção crescer(exemplos, profundidade):\n    achado ← melhor_corte(exemplos, "prof")\n    se profundidade = 0 OU achado = nada:\n        devolva {"resposta": maioria(exemplos)}\n    partes ← separar(exemplos, "prof", achado.corte)\n    devolva {"campo": "prof", "corte": achado.corte, "abaixo": {"resposta": maioria(partes[1])}, "acima": {"resposta": maioria(partes[2])}}`, mesma: (v, _, [xs, p]) => p > 1 && altura(v) === 1, diz: ['A sua árvore parou na primeira pergunta. Os dois lados precisam crescer também: chame `crescer` para cada parte, com `profundidade - 1`.', 'Your tree stopped at the first question. Both sides need to grow too: call `grow` for each part, with `max_depth - 1`.'] },

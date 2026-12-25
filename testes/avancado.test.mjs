@@ -7,6 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { MISSOES } from '../conteudo/avancado/indice.js';
 import { corrigir, noIdioma, codigoTipico, montarCasos, rodarLivre } from '../js/avancado/corretor.js';
 import { preparar, ler, traduzir, emPython, ErroLingua } from '../js/avancado/lingua.js';
@@ -56,6 +57,58 @@ for (const m of missoes) for (const lang of LANGS) {
     }
   });
 }
+
+// Outras maneiras certas de resolver passam sempre; falhas que os números sozinhos não mostram são apontadas.
+const etapa = (idM, idE) => { const m = MISSOES.find(x => x.id === idM); return [m, m.etapas.find(e => e.id === idE)]; };
+const troca = (e, de, por) => { assert.ok(e.solucao.includes(de), `trecho não achado: ${de}`); return e.solucao.replace(de, por); };
+test('soluções escritas de outro jeito passam em muitos sorteios', () => {
+  const casos = [
+    ['av-amostra', 'repartir', e => troca(e, 'total * percentuais[camada] resto 100', 'total * percentuais[camada] / 100 - inteiro(total * percentuais[camada] / 100)')],
+    ['av-dispersao', 'boia', e => troca(e, 'distancia < menor', 'distancia <= menor')],
+    ['av-tabela', 'relatorio', e => troca(e, '> total[melhor] / areas[melhor]', '>= total[melhor] / areas[melhor]')],
+    ['av-vetores', 'buscar', e => troca(e, 'maior + 0.000001', 'maior')],
+    ['av-arvore', 'crescer', e => troca(e, '["prof", "temp"]', '["temp", "prof"]')],
+    ['av-arvore', 'crescer', e => troca(e, 'erros ← erros_de(partes[1]) + erros_de(partes[2])', 'erros ← gini(partes[1]) + gini(partes[2])').replace('função melhor_corte', `função gini(exemplos):
+    contagem ← {}
+    para cada x em exemplos:
+        se NÃO (x.especie em contagem):
+            contagem[x.especie] ← 0
+        contagem[x.especie] ← contagem[x.especie] + 1
+    total ← 0
+    para cada especie em contagem:
+        total ← total + contagem[especie] ^ 2
+    devolva tamanho(exemplos) - total / tamanho(exemplos)
+
+função melhor_corte`)],
+  ];
+  for (const [a, b, faz] of casos) { const [m, e] = etapa(a, b), cod = faz(e); for (const lang of LANGS) for (let s = 1; s <= 25; s++) { const r = corrigir(m, e, noIdioma(cod, m, lang), lang, s * 7919); assert.ok(r.ok, `${a}.${b} [${lang}] semente ${s}: ${resumo(r)}`); } }
+});
+
+test('erros que só aparecem de vez em quando falham sempre', () => {
+  const casos = [
+    ['av-arvore', 'crescer', e => troca(e, '["prof", "temp"]', '["prof"]')],
+    ['av-arvore', 'crescer', e => troca(e, '["prof", "temp"]', '["temp"]')],
+    ['av-funcao', 'frota', e => e.tipicos[1].codigo],
+    ['av-permutacao', 'valor-p', e => troca(e, '(tao_grandes + 1) / (vezes + 1)', 'tao_grandes / vezes'), /arranjos possíveis/],
+    ['av-tabela', 'limpar', () => `função limpar(registros):
+    limpos ← []
+    para cada r em registros:
+        se r.qtd ≠ nada:
+            r.regiao ← minúsculas(troque(r.regiao, " ", ""))
+            se r.unidade = "pe":
+                r.prof ← r.prof * 0.3048
+            acrescente(limpos, {id: r.id, regiao: r.regiao, prof: r.prof, qtd: r.qtd})
+    devolva limpos`, /alterou as fichas/],
+  ];
+  for (const [a, b, faz, diz] of casos) { const [m, e] = etapa(a, b), cod = faz(e); for (let s = 1; s <= 12; s++) { const r = corrigir(m, e, cod, 'pt', s * 104729); assert.ok(!r.ok, `${a}.${b} semente ${s} passou`); if (diz) assert.match(r.mensagem, diz); } }
+});
+
+test('dados para buscadores: o curso tem a carga do certificado, e o avançado fica à parte', () => {
+  const ler2 = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  const d = JSON.parse(ler2('index.html').match(/<!-- ld:inicio -->\n<script[^>]*>(.*)<\/script>/)[1]), h = Number(ler2('js/certificado.js').match(/CARGA_HORAS = (\d+)/)[1]);
+  assert.equal(d.hasCourseInstance.courseWorkload, `PT${h}H`); assert.equal(d.syllabusSections.length, 18);
+  assert.equal(d.hasPart.hasCourseInstance.courseWorkload, `PT${Math.round(MISSOES.reduce((s, m) => s + m.min, 0) / 60)}H`); assert.equal(d.hasPart.syllabusSections.length, 15);
+});
 
 test('resposta fixa não engana: devolver o resultado do primeiro caso falha', () => {
   for (const m of missoes) for (const e of codigos(m)) {

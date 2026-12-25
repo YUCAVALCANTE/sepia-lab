@@ -40,9 +40,9 @@ export function telaMergulho(raiz, m, { proxima, personagens }) {
 
   function desenharTrilha() {
     trilha.replaceChildren(...passos.map((p, i) => {
-      const ok = p.fase === 'etapa' ? feita(p.e) : p.fase === 'fim' ? reg().concluida : false;
-      const rot = p.fase === 'caso' ? L('Caso', 'Case') : p.fase === 'fim' ? L('Fim', 'End') : String(p.i + 1);
-      return h('li', { class: ok ? 'feito' : '' }, h('button', { type: 'button', 'aria-current': i === atual ? 'step' : null, 'aria-label': `${p.fase === 'etapa' ? L(`Etapa ${p.i + 1}: `, `Step ${p.i + 1}: `) : ''}${nomePasso(p)}${ok ? L(' (feita)', ' (done)') : ''}`, title: nomePasso(p), onclick: () => ir(i) }, ok && p.fase === 'etapa' ? ic('ok') : rot));
+      const ok = p.fase === 'etapa' ? feita(p.e) : p.fase === 'fim' ? m.etapas.every(feita) : false;
+      const ponta = p.fase !== 'etapa', rot = p.fase === 'caso' ? L('Caso', 'Case') : p.fase === 'fim' ? L('Fim', 'End') : String(p.i + 1);
+      return h('li', { class: `${ok ? 'feito' : ''}${ponta ? ' ponta' : ''}`.trim() }, h('button', { type: 'button', 'aria-current': i === atual ? 'step' : null, 'aria-label': `${p.fase === 'etapa' ? L(`Etapa ${p.i + 1}: `, `Step ${p.i + 1}: `) : ''}${nomePasso(p)}${ok ? L(' (feita)', ' (done)') : ''}`, title: nomePasso(p), onclick: () => ir(i) }, ok && p.fase === 'etapa' ? ic('ok') : rot));
     }));
   }
   function ir(i, foco = true) {
@@ -171,7 +171,7 @@ export function telaMergulho(raiz, m, { proxima, personagens }) {
     if (feita(e)) res.prepend(h('p', { class: 'ja-feita' }, ic('ok'), L('Você já resolveu esta etapa. Pode refazer à vontade.', 'You already solved this step. Feel free to redo it.')), h('div', { class: 'acoes' }, botaoProxima()));
     const recomecar = h('button', { type: 'button', class: 'link mini', onclick: () => { ed.definir(inicio); vazio(); ed.foco(); } }, L('Voltar ao programa inicial', 'Back to the starting program'));
     const mostraDados = vista(e.vista || m.vista);
-    return h('div', { class: 'mg-etapa' },
+    return h('div', { class: 'mg-etapa com-editor' },
       h('section', { class: 'papel mg-enun' }, titulo(D(e.titulo), L(`Etapa ${i + 1} de ${m.etapas.length}`, `Step ${i + 1} of ${m.etapas.length}`)), paragrafo(e.texto, 'corrido'), dadosDaVista(mostraDados, dados, !!e.vista), typeof e.desenho === 'object' && e.desenho ? grafico(e.desenho) : null),
       h('section', { class: 'mg-mesa', 'aria-label': L('Editor', 'Editor') },
         h('div', { class: 'mesa-barra' }, h('span', { class: 'lampadas', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')), h('code', {}, noIdioma(e.funcao, m, lang)), h('button', { type: 'button', class: 'btn alt mini', onclick: () => abrirCaderneta(md) }, ic('caderno'), L('Caderneta', 'Notebook'))),
@@ -245,15 +245,16 @@ export function telaMergulho(raiz, m, { proxima, personagens }) {
     if (cod && feita(e)) { try { const q = preparar(cod, opcoesDe(m, e, lang, { semente: 5 })); q.rodar(); r = q.chamar(noIdioma(e.funcao, m, lang), Object.values(dadosDaEtapa({ dic: m.dic, dados: f.args.reduce((o, a, k) => ({ ...o, [`_${k}`]: a }), {}) }, {}, lang))); } catch { r = null; } }
     const textos = reg().ficha?.textos || [];
     const areas = f.campos.map((c, k) => { const ta = h('textarea', { id: `ficha-${k}`, rows: 3, maxlength: 1500 }); ta.value = textos[k] || ''; ta.addEventListener('change', () => E.fichaAvancada(m.id, areas.map(x => x.ta.value))); return { ta, el: h('div', { class: 'mg-campo' }, h('label', { for: `ficha-${k}` }, D(c)), ta) }; });
-    const linhas = r ? Object.entries(r) : [];
+    const rotulos = Object.fromEntries(Object.entries(f.rotulos || {}).map(([k, a]) => [noIdioma(k, m, lang), D(a)]));
+    const linhas = r ? Object.entries(r).map(([k, v]) => [rotulos[k] || k, v]) : [];
     const baixar = () => {
-      const nome = E.estado().ajustes.nome?.trim(), corpoMd = [`# ${D(f.titulo)}: ${D(m.titulo)}`, '', nome ? `${L('Responsável', 'Responsible')}: ${nome}` : null, `${L('Data', 'Date')}: ${new Date().toLocaleDateString(lang === 'en' ? 'en' : 'pt-BR')}`, '', L('Dados simulados do Sepia.lab. Exercício de curso.', 'Simulated data from Sepia.lab. Course exercise.'), '', `| ${L('Medida', 'Measure')} | ${L('Valor', 'Value')} |`, '|---|---|', ...linhas.map(([k, v]) => `| ${k} | ${escreve(v, lang, 3).replace(/^"|"$/g, '')} |`), '', ...f.campos.flatMap((c, k) => [`## ${D(c)}`, '', areas[k].ta.value.trim() || L('(sem resposta)', '(no answer)'), '']), `## ${L('Programa', 'Program')}`, '', '```', cod || '', '```', ''].filter(x => x !== null).join('\n');
+      const nome = E.estado().ajustes.nome?.trim(), corpoMd = [`# ${D(f.titulo)}: ${D(m.titulo)}`, '', nome ? `${L('Responsável', 'Responsible')}: ${nome}` : null, `${L('Data', 'Date')}: ${new Date().toLocaleDateString(lang === 'en' ? 'en' : 'pt-BR')}`, '', L('Dados simulados do Sepia.lab. Exercício de curso.', 'Simulated data from Sepia.lab. Course exercise.'), '', `| ${L('Medida', 'Measure')} | ${L('Valor', 'Value')} |`, '|---|---|', ...linhas.map(([k, v]) => `| ${k} | ${escreve(v, lang, 3).replace(/^"|"$/g, '')} |`), '', f.nota ? D(f.nota) : null, '', ...f.campos.flatMap((c, k) => [`## ${D(c)}`, '', areas[k].ta.value.trim() || L('(sem resposta)', '(no answer)'), '']), `## ${L('Programa', 'Program')}`, '', '```', cod || '', '```', ''].filter(x => x !== null).join('\n');
       const a = h('a', { href: URL.createObjectURL(new Blob([corpoMd], { type: 'text/markdown' })), download: L('ficha-do-modelo.md', 'model-card.md') });
       document.body.append(a); a.click(); a.remove(); E.fichaAvancada(m.id, areas.map(x => x.ta.value));
     };
     return h('section', { class: 'mg-ficha' }, h('h3', {}, D(f.titulo)), paragrafo(f.texto),
       r ? h('table', {}, h('caption', { class: 'sr' }, D(f.titulo)), h('tbody', {}, linhas.map(([k, v]) => h('tr', {}, h('th', { scope: 'row' }, k), h('td', {}, escreve(v, lang, 3).replace(/^"|"$/g, '')))))) : h('p', { class: 'small' }, L('Resolva a última etapa para os números aparecerem aqui.', 'Solve the last step for the numbers to appear here.')),
-      areas.map(a => a.el), h('button', { type: 'button', class: 'btn alt', onclick: baixar }, ic('baixar'), L('Baixar a ficha (.md)', 'Download the card (.md)')));
+      r && f.nota ? paragrafo(f.nota, 'small') : null, areas.map(a => a.el), h('button', { type: 'button', class: 'btn alt', onclick: baixar }, ic('baixar'), L('Baixar a ficha (.md)', 'Download the card (.md)')));
   }
 
   ir(atual, false);

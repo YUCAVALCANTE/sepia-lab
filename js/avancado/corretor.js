@@ -38,7 +38,7 @@ const roda = (codigo, m, e, lang, casos, semente, limitar = true) => {
     p.rodar(); p.erroFora = x;
   }
   return { p, chama: c => {
-    const uma = () => { p.est.passos = 0; return copia(p.chamar(noIdioma(e.funcao, m, lang), copia(c.args))); };
+    const uma = () => { p.est.passos = 0; const args = copia(c.args), v = copia(p.chamar(noIdioma(e.funcao, m, lang), args, e.preserva)); if (e.preserva && !iguais(args, c.args)) c.mexeu = true; return v; };
     return e.repete ? Array.from({ length: e.repete }, uma) : uma(); // funções que sorteiam: chama muitas vezes e olha a frequência
   } };
 };
@@ -60,20 +60,22 @@ export function corrigir(m, e, codigo, lang, semente = 1) {
   let falha = null;
   for (let i = 0; i < casos.length; i++) {
     const c = casos[i];
-    let veio, x = null;
-    const certo = oficial.chama(c); certos.push(certo);
+    let veio, x = null, mexeu = false;
+    const certo = oficial.chama(c); certos.push(certo); c.mexeu = false;
     try { veio = dela.chama(c); } catch (err) { if (!(err instanceof ErroLingua)) throw err; x = err; }
     veios.push(x ? { erro: x.tipo } : veio);
     let ok = !x, porque = null;
     if (ok) {
       if (e.confere) { const r = e.confere(veio, c.args, certo, lang); ok = r === true; if (!ok && r) porque = D(r, lang); } else ok = iguais(veio, certo, e.tol ?? 1e-6);
     }
+    if (ok && c.mexeu) { ok = false; mexeu = true; porque = lang === 'en' ? 'The result is right, but your function changed the records it received. Build a new record for each one and change only the new one: the original stays as it came.' : 'O resultado está certo, mas a sua função alterou as fichas que recebeu. Monte uma ficha nova para cada uma e mude só a nova: o original fica como veio.'; }
     marca(i, ok);
-    if (!ok && !falha) falha = { c, veio, certo, x, porque, i };
+    if (!ok && !falha) falha = { c, veio, certo, x, porque, i, mexeu };
     if (x && i >= e.casos.length) break;
   }
   if (!falha && dela.p.erroFora) return { ...erro(dela.p.erroFora), saida };
   if (!falha) return { ok: true, tipo: 'ok', provas, saida, prog: dela.p.prog };
+  if (falha.mexeu) return { ok: false, tipo: 'diferente', provas, saida, mensagem: falha.porque };
   if (e.repete && Array.isArray(falha.veio)) falha.veio = falha.veio.slice(0, 8);
   const base = { ok: false, tipo: falha.x ? 'erroNoCaso' : 'diferente', provas, saida, caso: { nome: falha.c.nome, args: falha.c.args, veio: falha.veio, certo: e.confere && !e.mostraCerto ? undefined : falha.certo }, linha: falha.x?.linha, sub: falha.x?.tipo };
   // erro típico: outro programa conhecido dá exatamente os mesmos resultados?

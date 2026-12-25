@@ -145,20 +145,34 @@ def bloco_seo():
     return "\n".join(linhas)
 
 
+def carga_do_curso():
+    """As horas que o certificado atesta (CARGA_HORAS em js/certificado.js), para os buscadores lerem o mesmo número."""
+    return int(re.search(r"const CARGA_HORAS = (\d+);", (RAIZ / "js/certificado.js").read_text(encoding="utf-8")).group(1))
+
+
 def ld_course():
+    casa = {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}
     d = {
         "@context": "https://schema.org", "@type": "Course",
         "name": "Lógica de programação, dados e IA grátis, jogando · Sepia.lab",
-        "description": f"Curso grátis de lógica de programação, ciência de dados e inteligência artificial do zero: {len(mundos['mundos'])} mundos e {total_missoes} missões investigando o oceano, mais {len(mergulhos)} mergulhos avançados com código escrito por você, sem instalar nada.",
-        "url": URL, "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True, "educationalLevel": "Iniciante ao avançado",
+        "description": f"Curso grátis de lógica de programação, ciência de dados e inteligência artificial do zero: {len(mundos['mundos'])} mundos e {total_missoes} missões investigando o oceano, sem instalar nada.",
+        "url": URL, "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True, "educationalLevel": "Iniciante",
         "teaches": ["lógica de programação", "algoritmos", "ciência de dados", "estatística", "inteligência artificial", "ética em IA"],
         "image": URL + "img/og.png",
-        "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
+        "provider": casa,
         "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"},
         "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
-        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": f"PT{4 + round(sum(x['min'] for x in mergulhos) / 60)}H"},
-        "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {w['n']:02d}: {w['competencia']['pt']}", "description": w["conteudos"]["pt"], "url": f"{URL}mundos/{w['slug']}/"} for w in mundos["mundos"]]
-        + [{"@type": "Syllabus", "name": f"Nível avançado {x['n']:02d}: {x['titulo']}", "description": x["resumo"], "url": f"{URL}#/fossa/{x['id']}"} for x in mergulhos],
+        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": f"PT{carga_do_curso()}H"},
+        "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {w['n']:02d}: {w['competencia']['pt']}", "description": w["conteudos"]["pt"], "url": f"{URL}mundos/{w['slug']}/"} for w in mundos["mundos"]],
+        # o nível avançado é uma parte com nível e duração próprios: não entra na carga horária do certificado
+        "hasPart": {
+            "@type": "Course", "name": "Nível avançado: a Fossa · Sepia.lab",
+            "description": f"{len(mergulhos)} mergulhos em que você escreve os programas: funções, testes, estatística, árvore de decisão, rede neural e atenção. Continuação opcional do curso, fora do certificado.",
+            "url": f"{URL}#/fossa", "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True, "educationalLevel": "Avançado", "provider": casa,
+            "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
+            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": f"PT{round(sum(x['min'] for x in mergulhos) / 60)}H"},
+            "syllabusSections": [{"@type": "Syllabus", "name": f"{x['n']:02d}: {x['titulo']}", "description": x["resumo"], "url": f"{URL}#/fossa/{x['id']}"} for x in mergulhos],
+        },
     }
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
 

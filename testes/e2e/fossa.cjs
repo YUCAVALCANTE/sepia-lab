@@ -163,6 +163,12 @@ const feita = (em = Date.now(), xp = 60) => ({ etapas: { a: { ok: true, pistaMax
           const v = r.violations.map(x => `${x.id}: ${x.nodes.slice(0, 2).map(n => `${n.target.join(' ')} ${(n.failureSummary || '').split('\n')[1] || ''}`).join(' | ')}`);
           const sobra = document.documentElement.scrollWidth - document.documentElement.clientWidth; if (sobra > 0) v.push(`rolagem horizontal ${sobra}px`);
           const peq = [...document.querySelectorAll('main button, main a, main summary, main input')].filter(e => { const q = e.getBoundingClientRect(); return q.width > 0 && (q.width < 24 || q.height < 24) && !e.closest('p, li, td, dd'); }).map(e => e.textContent.trim().slice(0, 30)); if (peq.length) v.push(`alvo pequeno: ${peq.join(', ')}`);
+          // desenho: trilha e teclas em uma linha, Conferir à mão no computador, "Fim" só dourado com tudo resolvido, sinal quando o código continua para o lado
+          const topos = s => new Set([...document.querySelectorAll(s)].map(e => Math.round(e.getBoundingClientRect().top))).size;
+          if (topos('.mg-trilha button') > 1) v.push('a trilha quebrou em duas linhas'); if (topos('.crt-teclas .tecla') > 1) v.push('as teclas quebraram em duas linhas');
+          const conf = document.querySelector('.mesa-acoes .btn')?.getBoundingClientRect(); if (conf && innerWidth > 1000 && scrollY === 0 && conf.bottom > innerHeight) v.push('Conferir ficou abaixo da dobra');
+          const li = [...document.querySelectorAll('.mg-trilha li')]; if (li.length && li.at(-1).classList.contains('feito') !== li.slice(1, -1).every(x => x.classList.contains('feito'))) v.push('"Fim" dourado com etapa em aberto');
+          document.querySelectorAll('.crt-quadro').forEach(q => { const r = q.firstElementChild; if ((r.scrollWidth - r.clientWidth - r.scrollLeft > 6) !== q.classList.contains('mais-dir')) v.push('código cortado sem sinal de rolagem'); });
           return v;
         });
         telas++; if (v.length) ok(false, `${modo} ${nome}: ${v.join('\n      ')}`);

@@ -44,8 +44,8 @@ São **15 mergulhos**, cerca de 14 horas, do intermediário ao profissional. O p
 | 1 | 1.000 m | A função que a frota repete | Escreva funções com laço, condição e retorno que acertem em listas que você nunca viu. | 5 |
 | 2 | 1.800 m | O protocolo que passou no teste | Escolha casos que pegam defeito, escreva uma regra que vale sempre e ache a versão ruim em poucos passos. | 6 |
 | 3 | 2.100 m | A média das três camadas | Corrija uma amostra que coletou demais onde era fácil e meça quanto uma amostra costuma errar. | 7 |
-| 4 | 2.200 m | Uma linha por região | Limpe registros, tire repetidos, agrupe e entregue o relatório que a duplicata ia estragar. | 8 |
-| 5 | 2.300 m | Mesma média, mares diferentes | Construa desvio-padrão, quartis e histograma, e use os três para dizer em qual boia confiar. | 9 |
+| 4 | 2.150 m | Uma linha por região | Limpe registros, tire repetidos, agrupe e entregue o relatório que a duplicata ia estragar. | 8 |
+| 5 | 2.200 m | Mesma média, mares diferentes | Construa desvio-padrão, quartis e histograma, e use os três para dizer em qual boia confiar. | 9 |
 | 6 | 2.400 m | O gráfico que engana | Separe tendência de estação do ano, desmonte um eixo cortado e ache a inversão ao juntar grupos. | 10 |
 | 7 | 2.500 m | Alerta raro, alarme falso | Descubra por que um sensor de 95% erra a maioria dos alertas, e o que fazer com isso. | 11 |
 | 8 | 2.600 m | Embaralhe e veja | Teste uma diferença embaralhando os rótulos, meça a incerteza e decida com um critério escrito antes. | 12 |

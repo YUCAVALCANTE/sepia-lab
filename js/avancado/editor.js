@@ -38,12 +38,18 @@ export function editor({ codigo, rotulo, aoMudar, aoRodar, teclas = true }) {
   const pinta = h('pre', { class: 'crt-pinta', 'aria-hidden': 'true' });
   const ta = h('textarea', { id, class: 'crt-texto', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', wrap: 'off', 'aria-label': rotulo, 'aria-describedby': `${id}-dica` });
   const rolo = h('div', { class: 'crt-rolo' }, h('div', { class: 'crt-folha' }, pinta, ta));
+  // sinal de que o código continua para o lado: some quando a pessoa chega ao fim da linha
+  const quadro = h('div', { class: 'crt-quadro' }, rolo);
+  const sinal = () => { const resta = rolo.scrollWidth - rolo.clientWidth - rolo.scrollLeft; quadro.classList.toggle('mais-dir', resta > 6); quadro.classList.toggle('mais-esq', rolo.scrollLeft > 6); };
+  rolo.addEventListener('scroll', sinal, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(sinal).observe(rolo);
   let marca = null;
   const redesenha = () => {
     const linhas = realcar(ta.value);
     pinta.replaceChildren(...linhas);
     ta.style.height = `${linhas.length * 1.6 + 0.2}em`;
     if (marca && linhas[marca.linha - 1]) linhas[marca.linha - 1].classList.add(`m-${marca.tipo}`);
+    sinal();
   };
   const mudou = () => { marca = null; redesenha(); aoMudar?.(ta.value); };
   // insere como se a pessoa tivesse digitado: Ctrl+Z continua funcionando
@@ -96,7 +102,7 @@ export function editor({ codigo, rotulo, aoMudar, aoRodar, teclas = true }) {
     tecla('⇥', L('Aumentar o recuo', 'Indent'), () => recuo(1)),
     tecla('⇤', L('Diminuir o recuo', 'Outdent'), () => recuo(-1))) : null;
   ta.value = codigo; redesenha();
-  const el = h('div', { class: 'crt' }, rolo, barra,
+  const el = h('div', { class: 'crt' }, quadro, barra,
     h('p', { class: 'sr', id: `${id}-dica` }, L('Tab aumenta o recuo. Para sair do editor com Tab, aperte Esc antes. Ctrl e Enter rodam o programa.', 'Tab indents. To leave the editor with Tab, press Esc first. Ctrl and Enter run the program.')));
   return {
     el, valor: () => ta.value,

@@ -2,11 +2,13 @@
 import { h } from '../ui.js';
 import { L } from '../i18n.js';
 
+// Cada nome só entra se o bicho já foi registrado perto da profundidade da estação (prof, em conteudo/avancado). Quando o registro
+// que chega lá é do gênero, e não da espécie, o rótulo fica no gênero ("sp.").
 const ESPECIES = [
   ['peixe-tripé', 'tripodfish', 'Bathypterois grallator'],
   ['peixe-víbora', 'Sloane’s viperfish', 'Chauliodus sloani'],
   ['verme-tubo-gigante', 'giant tube worm', 'Riftia pachyptila'],
-  ['mexilhão das fontes', 'vent mussel', 'Bathymodiolus thermophilus'],
+  ['mexilhão das profundezas', 'deep-sea mussel', 'Bathymodiolus sp.'],
   ['caranguejo-yeti', 'yeti crab', 'Kiwa hirsuta'],
   ['chaminé negra', 'black smoker', null],
   ['camarão das fontes', 'vent shrimp', 'Rimicaris exoculata'],
@@ -14,7 +16,7 @@ const ESPECIES = [
   ['lírio-do-mar (crinoide)', 'sea lily (crinoid)', null],
   ['porco-do-mar', 'sea pig', 'Scotoplanes globosa'],
   ['polvo-dumbo', 'dumbo octopus', 'Grimpoteuthis sp.'],
-  ['esponja pingue-pongue', 'ping-pong tree sponge', 'Chondrocladia lampadiglobus'],
+  ['esponja carnívora', 'carnivorous sponge', 'Chondrocladia sp.'],
   ['peixe-pelicano', 'pelican eel', 'Eurypharynx pelecanoides'],
   ['lula-de-braços-longos', 'bigfin squid', 'Magnapinna sp.'],
   ['peixe-caracol das Marianas', 'Mariana snailfish', 'Pseudoliparis swirei'],

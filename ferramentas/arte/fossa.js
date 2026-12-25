@@ -52,7 +52,7 @@
     });
     P.peca('M8 392C40 362 84 372 120 366C170 360 226 366 276 364C324 362 366 370 394 392Z', { cor: '#5E5249', tom: .5, r: 24 });
   };
-  // 4 mexilhões de fonte hidrotermal (Bathymodiolus thermophilus)
+  // 4 mexilhões de fonte hidrotermal (Bathymodiolus sp.)
   E.f4 = function (P) {
     function mexilhao(x, y, g, k, cor) {
       var R = function (a, b) { return n1(x + (a * Math.cos(g) - b * Math.sin(g)) * k) + ' ' + n1(y + (a * Math.sin(g) + b * Math.cos(g)) * k); };
@@ -153,7 +153,7 @@
     var c = 'M106 176C96 98 142 40 200 40C258 40 304 98 294 176C290 214 252 232 200 232C148 232 110 214 106 176Z';
     P.peca(c, { cor: '#EBAF92', tom: .1, r: 80, s: .85, l: 2 }).dentro(c, function (p) { p.claro(el(166, 90, 34, 20, -.6), .9, 10); }); P.olho(150, 176, 15, '#CFE3DD').olho(250, 176, 15, '#CFE3DD');
   };
-  // 12 esponja pingue-pongue (Chondrocladia lampadiglobus): uma esponja que caça
+  // 12 esponja carnívora (Chondrocladia sp.): uma esponja que caça
   E.f12 = function (P) {
     var l = curva([[204, 392], [198, 320], [204, 250], [200, 176]], 60); P.peca(tubo(l, function (u) { return lerp(9, 6, u); }).d, { cor: '#CFE0D6', tom: .16, r: 10 });
     for (var j = 0; j < 4; j++) fio(P, [[204, 380], [188 - j * 14 + (j > 1 ? 70 : 0), 386], [170 - j * 22 + (j > 1 ? 130 : 0), 396]], 4, 1.6, { cor: '#CFE0D6' });
