@@ -56,16 +56,18 @@ export function telaMergulho(raiz, m, { proxima, personagens }) {
 
   // ---------- caso e lição ----------
   function telaCaso() {
-    const licao = m.licao.map(b => (b.codigo ? exemplo(b) : h('section', { class: 'mg-ideia' }, b.h ? h('h3', {}, D(b.h)) : null, b.p ? paragrafo(b.p) : null)));
+    // a ideia que vem logo antes de um exemplo fica ao lado do programa
+    const ideia = b => h('section', { class: 'mg-ideia' }, b.h ? h('h3', {}, D(b.h)) : null, b.p ? paragrafo(b.p) : null);
+    const licao = m.licao.map((b, k) => (b.codigo ? exemplo(b, k && !m.licao[k - 1].codigo ? ideia(m.licao[k - 1]) : null) : m.licao[k + 1]?.codigo ? null : ideia(b)));
     return h('div', { class: 'mg-caso' },
       h('section', { class: 'papel mg-abre' },
         h('div', { class: 'mg-janela', 'aria-hidden': 'true' }, pranchaFossa(m.n)),
-        h('div', { class: 'mg-caso-texto' }, titulo(L('O caso', 'The case'), D(m.resumo)), m.caso.map(p => paragrafo(p, 'corrido')), legendaFossa(m.n)),
+        h('div', { class: 'mg-caso-texto' }, titulo(L('O caso', 'The case'), `${m.min} min`), m.caso.map(p => paragrafo(p, 'corrido')), h('p', { class: 'mg-meta' }, h('b', {}, L('Sua tarefa: ', 'Your task: ')), D(m.resumo)), legendaFossa(m.n)),
         dadosDaVista(vista(m.vista), dadosDaEtapa(m, {}, lang), false)),
       h('section', { class: 'papel mg-licao', 'aria-labelledby': 'mg-licao-t' }, h('h2', { id: 'mg-licao-t' }, L('A lição', 'The lesson')), licao,
         h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'btn grande', onclick: () => ir(1) }, L('Ir para a primeira etapa', 'Go to the first step'), ic('seta')))));
   }
-  function exemplo(b) {
+  function exemplo(b, ideia) {
     const alvo = { dados: b.dados, funcao: '' };
     const saida = h('div', { class: 'impressora' }, h('p', { class: 'imp-vazia' }, L('Rode o exemplo. Depois mude um número e rode de novo.', 'Run the example. Then change a number and run it again.')));
     const ed = editor({ codigo: noIdioma(b.codigo, m, lang), rotulo: L('Exemplo, pode mudar', 'Example, you may change it'), teclas: false, aoRodar: () => roda(false) });
@@ -75,9 +77,9 @@ export function telaMergulho(raiz, m, { proxima, personagens }) {
       saida.replaceChildren(...[r.ok ? null : retorno('nao', L(`Linha ${r.linha || '?'}`, `Line ${r.linha || '?'}`), md(r.mensagem)), passo ? passoAPasso({ quadros: r.quadros, saida: r.saida, cheio: r.cheio, aoIr: l => ed.marcar(l, 'passo') }) : saidaImpressa(r.saida)].filter(Boolean));
       if (!passo) anunciar(L('Programa rodou.', 'The program ran.'));
     };
-    return h('div', { class: 'mg-exemplo' },
-      h('div', { class: 'mg-ex-cod' }, ed.el, h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'btn mini', onclick: () => roda(false) }, ic('play'), L('Rodar', 'Run')), h('button', { type: 'button', class: 'btn alt mini', onclick: () => roda(true) }, L('Passo a passo', 'Step by step')))),
-      h('div', { class: 'mg-ex-sai' }, saida, b.p ? paragrafo(b.p) : null));
+    return h('div', { class: `mg-exemplo${ideia ? '' : ' sem-ideia'}` }, ideia,
+      h('div', { class: 'mg-ex-cod' }, ed.el, h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'btn mini', onclick: () => roda(false) }, ic('play'), L('Rodar', 'Run')), h('button', { type: 'button', class: 'btn alt mini', onclick: () => roda(true) }, L('Passo a passo', 'Step by step'))), saida),
+      b.p ? paragrafo(b.p, 'mg-ex-nota') : null);
   }
 
   // ---------- pistas ----------

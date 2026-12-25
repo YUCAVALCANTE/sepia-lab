@@ -194,7 +194,7 @@
   window.Pranchas.parede = function (zona) {
     var W = 1600, H = 1000, k = 1, P = new Prancha(W, H, k), T = P.tom, r = semente({ talude: 11, fontes: 23, planicie: 37, fundo: 53 }[zona]), i, j;
     // vãos: largura da água de cada lado (as pontas de cada zona combinam com a seguinte)
-    var vao = { talude: [60, 90, 70, 130, 120, 170, 150], fontes: [150, 190, 170, 230, 200, 240, 210], planicie: [210, 170, 190, 160, 200, 230, 260], fundo: [260, 330, 350, 430, 500, 600, 720] }[zona];
+    var vao = { talude: [60, 90, 70, 120, 100, 140, 120], fontes: [120, 150, 110, 150, 120, 150, 130], planicie: [130, 100, 120, 90, 120, 140, 150], fundo: [150, 150, 140, 150, 210, 420, 720] }[zona];
     function parede(s, extra, forca) {
       var p = [], q = curva(vao.map(function (v, z) { return [v, z]; }), 120).map(function (v) { return v[0]; });
       for (i = 0; i <= 200; i++) { var y = i / 200 * H, b = q[Math.min(120, Math.round(i * .6))] + extra; b += (Math.sin(y * .031 + s) * 13 + Math.sin(y * .083 + s * 2) * 7 + Math.sin(y * .19) * 4) * Math.sin(i / 200 * Math.PI); p.push([s > 0 ? b : W - b, y]); }
@@ -205,7 +205,7 @@
       T.filter = 'none'; T.restore();
       T.strokeStyle = 'rgba(0,0,0,' + (forca + .2) + ')'; T.lineWidth = 5; T.stroke(new Path2D(poli(p)));
     }
-    parede(1, 110, .22); parede(-1, 110, .22); parede(1, 0, .66); parede(-1, 0, .66);
+    parede(1, 80, .22); parede(-1, 80, .22); parede(1, 0, .66); parede(-1, 0, .66);
     function mancha(x, y, a, b, f, bl) { T.save(); T.filter = 'blur(' + (bl || 8) + 'px)'; T.fillStyle = 'rgba(0,0,0,' + f + ')'; T.fill(new Path2D(el(x, y, a, b))); T.restore(); }
     if (zona === 'fontes') [[250, 930, 120, 34], [330, 960, 80, 24], [1330, 640, 140, 32], [1400, 690, 90, 22]].forEach(function (q) {
       T.fillStyle = 'rgba(0,0,0,.62)'; T.fill(new Path2D(tubo(curva([[q[0], q[1]], [q[0] - 6, q[1] - q[2] * .5], [q[0] + 4, q[1] - q[2]]], 20), function (u) { return lerp(q[3], q[3] * .34, u); }).d)); for (j = 0; j < 9; j++) mancha(q[0] + 6 + Math.sin(j * 1.2) * 16 + j * 7, q[1] - q[2] - 12 - j * 30, 12 + j * 7, 14 + j * 3, .34 - j * .032, 6 + j * 3);
