@@ -67,7 +67,7 @@ export function corrigir(m, e, codigo, lang, semente = 1) {
     }
     marca(i, ok);
     if (!ok && !falha) falha = { c, veio, certo, x, porque, i };
-    if (!ok && i >= e.casos.length) break;
+    if (x && i >= e.casos.length) break;
   }
   if (!falha && dela.p.erroFora) return { ...erro(dela.p.erroFora), saida };
   if (!falha) return { ok: true, tipo: 'ok', provas, saida, prog: dela.p.prog };

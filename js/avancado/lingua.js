@@ -95,7 +95,8 @@ export function ler(texto) {
   const mostraTk = tk => (tk ? `"${tk.cru ?? tk.v}"` : null);
   const exige = (v, pt, en) => come('s', v) || falha(pt, en);
   const ehNome = () => ts[p] && (ts[p].t === 'nome' || (ts[p].t === 'chave' && CONTEXTUAIS.has(ts[p].v)));
-  const comeNome = (pt, en) => { if (!ehNome()) falha(pt, en); const tk = ts[p++]; return { nome: tk.nome || tk.v, cru: tk.cru }; };
+  const palavraReservada = tk => falha(`${mostraTk(tk)} é uma palavra da linguagem e não pode ser nome nem valor. Se é uma variável sua, escolha outro nome.`, `${mostraTk(tk)} is a word of the language and cannot be a name or a value. If it is a variable of yours, choose another name.`);
+  const comeNome = (pt, en) => { if (!ehNome()) { if (ts[p]?.t === 'chave') palavraReservada(ts[p]); falha(pt, en); } const tk = ts[p++]; return { nome: tk.nome || tk.v, cru: tk.cru }; };
 
   function expr() { let a = conj(); while (come('chave', 'ou')) a = { k: 'ou', a, b: conj(), n }; return a; }
   function conj() { let a = nega(); while (come('chave', 'e')) a = { k: 'e', a, b: nega(), n }; return a; }
@@ -162,6 +163,7 @@ export function ler(texto) {
     }
     if (ehNome()) { p++; return { k: 'var', nome: tk.nome || tk.v, cru: tk.cru, n }; }
     if (tk.t === 's' && tk.v === '←') falha('A seta `←` só aparece uma vez, depois do nome que vai guardar o valor.', 'The arrow `←` appears only once, after the name that will hold the value.');
+    if (tk.t === 'chave') palavraReservada(tk);
     return falha(`Não esperava ${mostraTk(tk)} aqui.`, `I did not expect ${mostraTk(tk)} here.`);
   }
 
@@ -402,7 +404,19 @@ export function preparar(texto, { dados = {}, semente = 1, limite = 3e6, tempo =
       case 'mostre': if (saida.length < 200) saida.push(a.map(copia)); else if (saida.length === 200) saida.push(null); return null;
       case 'tamanho': if (typeof x === 'string') return x.length; if (tipoDe(x) === 'mapa') return Object.keys(x).length; return Array.isArray(x) ? x.length : lista(x).length;
       case 'acrescente': if (!Array.isArray(x)) lista(x); if (x.length >= 2e5) falha('A lista passou de 200 mil itens. Algum laço não termina?', 'The list went past 200 thousand items. Is there a loop that never ends?', n, 'laco'); x.push(a[1]); return x;
-      case 'ordene': { const l = lista(x); const t = tipoDe(l[0]); if (l.length && (!['numero', 'texto'].includes(t) || l.some(v => tipoDe(v) !== t))) falha('`ordene` precisa de uma lista só de números ou só de textos.', '`sort` needs a list of only numbers or only texts.', n); est.passos += l.length * 2; return [...l].sort((p, q) => (p < q ? -1 : p > q ? 1 : 0)); }
+      case 'ordene': {
+        // números, textos ou listas (pares como [distância, posição]: compara o primeiro, no empate o segundo)
+        const l = lista(x);
+        const cmp = (p, q) => {
+          const t = tipoDe(p);
+          if (t !== tipoDe(q) || !['numero', 'texto', 'lista'].includes(t)) falha('`ordene` precisa de uma lista só de números, só de textos ou só de listas parecidas.', '`sort` needs a list of only numbers, only texts or only lists of the same shape.', n);
+          if (t !== 'lista') return p < q ? -1 : p > q ? 1 : 0;
+          for (let k = 0; k < Math.min(p.length, q.length); k++) { const c = cmp(p[k], q[k]); if (c) return c; }
+          return p.length - q.length;
+        };
+        if (l.length) cmp(l[0], l[0]);
+        est.passos += l.length * 2; return [...l].sort(cmp);
+      }
       case 'soma': return finito(lista(x).reduce((s, v) => s + num(v), 0), n);
       case 'minimo': case 'maximo': {
         const l = a.length === 1 ? lista(x) : a; if (!l.length) falha(`${OQ[0]} de uma lista vazia não existe. Trate esse caso antes.`, `${OQ[1]} of an empty list does not exist. Handle that case first.`, n, 'vazia');
