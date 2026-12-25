@@ -27,8 +27,8 @@ export function realcar(codigo) {
   });
 }
 
-export function codigoParado(codigo) {
-  return h('pre', { class: 'crt-parado', tabindex: '0', role: 'region', 'aria-label': L('Programa', 'Program') }, h('code', {}, realcar(codigo).flatMap((l, i) => (i ? ['\n', l] : [l]))));
+export function codigoParado(codigo, nome = L('Programa', 'Program')) {
+  return h('pre', { class: 'crt-parado', tabindex: '0', role: 'region', 'aria-label': nome }, h('code', {}, realcar(codigo).flatMap((l, i) => (i ? ['\n', l] : [l]))));
 }
 
 let serie = 0;
@@ -117,7 +117,7 @@ export function abrirCaderneta(md) {
   const dlg = h('dialog', { class: 'caderneta', 'aria-labelledby': 'cad-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'cad-t' }, L('Caderneta da linguagem', 'Language notebook')), h('button', { class: 'icbtn', 'aria-label': L('Fechar', 'Close'), onclick: fechar }, ic('x'))),
     h('p', {}, L('É o mesmo pseudocódigo dos 18 mundos, agora com um computador que obedece.', 'It is the same pseudocode as in the 18 worlds, now with a computer that obeys.')),
-    h('div', { class: 'cad-itens' }, CADERNETA.map(([tit, cod, nota]) => h('section', {}, h('h3', {}, L(...tit)), codigoParado(L(...cod)), h('p', {}, md(L(...nota)))))));
+    h('div', { class: 'cad-itens' }, CADERNETA.map(([tit, cod, nota]) => h('section', {}, h('h3', {}, L(...tit)), codigoParado(L(...cod), L(`Exemplo: ${tit[0]}`, `Example: ${tit[1]}`)), h('p', {}, md(L(...nota)))))));
   dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
   dlg.addEventListener('click', e => { if (e.target === dlg) fechar(); });
   document.body.append(dlg); dlg.showModal();

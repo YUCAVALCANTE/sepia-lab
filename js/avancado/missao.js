@@ -28,7 +28,7 @@ export function telaMergulho(raiz, m, { proxima, personagens }) {
   ev('licao_inicio', { licao: m.id, detalhe: atual ? `retomada:${atual}` : undefined });
 
   // ---------- moldura ----------
-  const nomePasso = p => (p.fase === 'caso' ? L('O caso e a lição', 'The case and the lesson') : p.fase === 'fim' ? L('De volta à superfície', 'Back to the surface') : D(p.e.titulo));
+  const nomePasso = p => (p.fase === 'caso' ? L('O caso e a lição', 'The case and the lesson') : p.fase === 'fim' ? L('Fim: de volta à superfície', 'End: back to the surface') : D(p.e.titulo));
   const trilha = h('ol', { class: 'mg-trilha' });
   const corpo = h('div', { class: 'mg-corpo' });
   const topo = h('header', { class: 'mg-topo' },
@@ -137,7 +137,7 @@ export function telaMergulho(raiz, m, { proxima, personagens }) {
       if (!r.provas?.length) return null;
       return h('ul', { class: 'provas' }, r.provas.map(x => h('li', { class: x.ok === true ? 'passou' : x.ok === false ? 'falhou' : 'nada' }, h('span', { class: 'pv', 'aria-hidden': 'true' }, x.ok === true ? '✓' : x.ok === false ? '✗' : '·'), h('span', { class: 'sr' }, x.ok === true ? L('Passou: ', 'Passed: ') : x.ok === false ? L('Falhou: ', 'Failed: ') : L('Não conferido: ', 'Not checked: ')), x.nome)));
     }
-    const valor = v => { const x = escreve(v, lang, 6); return x.length > 420 ? h('details', {}, h('summary', {}, h('code', {}, `${x.slice(0, 160)}…`)), h('code', {}, x)) : h('code', {}, x); };
+    const valor = v => { const x = escreve(v, lang, 6); return x.length > 420 ? h('details', {}, h('summary', {}, h('code', {}, `${x.slice(0, 160)}…`)), h('code', { class: 'valor-longo', tabindex: '0', role: 'region', 'aria-label': L('Valor inteiro', 'Whole value') }, x)) : h('code', {}, x); };
     function caso(c) {
       if (!c) return null;
       return h('dl', { class: 'caso-falho' },

@@ -171,7 +171,7 @@ const feita = (em = Date.now(), xp = 60) => ({ etapas: { a: { ok: true, pistaMax
       for (const m of modo === 'normal' ? MISSOES.slice(0, 1) : MISSOES) {
         await p.goto(`${BASE}#/fossa/${m.id}`); await p.locator('.mg-trilha').waitFor(); await p.locator('.mg-trilha button').first().click(); await audita(`${m.id} caso`);
         for (const [k, e] of m.etapas.entries()) { await p.locator('.mg-trilha button').nth(k + 1).click();
-          for (const d of await p.locator('.mg-enun details:not([open]) > summary').all()) await d.click();
+          await p.evaluate(() => document.querySelectorAll('.mg-enun details').forEach(d => { d.open = true; }));
           if (e.tipo === 'codigo') { await p.locator('.mesa-acoes .btn').first().click(); await p.locator('.impressora .retorno').first().waitFor({ timeout: 30000 }); await p.locator('.mg-pistas .btn').click(); }
           await audita(`${m.id}.${e.id}`); }
         await p.locator('.mg-trilha button').last().click(); await audita(`${m.id} fim`);
