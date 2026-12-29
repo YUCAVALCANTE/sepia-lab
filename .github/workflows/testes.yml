@@ -59,6 +59,8 @@ jobs:
         run: node testes/e2e/acessibilidade.cjs
       - name: Conta opcional (Supabase simulado)
         run: node testes/e2e/conta.cjs
+      - name: Progresso da conta protegido quando a leitura da nuvem falha
+        run: node testes/nuvem.mjs http://localhost:8765/
       - name: Retenção (retomar, selos, gancho, lembrete)
         run: node testes/e2e/retencao.cjs
       - name: Revisão espaçada e meta semanal
