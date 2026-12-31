@@ -1,5 +1,5 @@
 // Sepia.lab: progresso e ajustes, guardados no localStorage deste navegador.
-// Com a conta opcional da Code Fauna (js/conta.js), o progresso também vai para a nuvem; os ajustes ficam no aparelho.
+// Com a sua conta da Code Fauna (js/conta.js), o progresso também vai para a nuvem; os ajustes ficam no aparelho.
 // O formato tem número de versão; ao mudar a estrutura, acrescente uma migração em migrar().
 
 const CHAVE = 'sepia-lab:v1';
