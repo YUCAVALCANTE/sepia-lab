@@ -1,8 +1,9 @@
 // Sepia.lab: o motor de uma missão. Monta a tela (bancada + lateral), conduz as etapas,
 // as pistas em três níveis, a transferência, o caderno de campo e o resultado.
 // Cada tipo de missão (js/missoes/*.js) só cuida da interação da sua bancada.
+import { oiDaTela } from './espera.js';
 import { t, tx } from './i18n.js';
-import { h, ic, fala, retorno, escolha, anunciar, som, limpar, humorLumen, calmo } from './ui.js';
+import { h, ic, fala, retorno, escolha, anunciar, som, limpar, humorLumen, calmo, reagirSepia } from './ui.js';
 import * as E from './estado.js';
 import { TIPOS } from './missoes/index.js';
 import { seloSVG } from './conquistas.js';
@@ -390,4 +391,5 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
     bancada.prepend(aviso);
   }
   raiz.querySelector('#titulo-missao')?.focus({ preventScroll: true });
+  oiDaTela(raiz.querySelector('.missao'), () => [...raiz.querySelectorAll('.escotilha, .fala .retrato')], () => reagirSepia('ok'));
 }
