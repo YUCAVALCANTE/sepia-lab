@@ -1,5 +1,5 @@
-// Sepia.lab: conta opcional da Code Fauna (a mesma do Coral.py e do Silk.web), pelo Supabase.
-// Ninguém precisa entrar para jogar. Quem entra com Google, GitHub ou Microsoft tem o progresso salvo
+// Sepia.lab: conta da Code Fauna (a mesma do Coral.py e do Silk.web), pelo Supabase.
+// A primeira missão é livre; para continuar, a pessoa entra. Quem entra com Google, GitHub ou Microsoft tem o progresso salvo
 // na nuvem e pode continuar em outro aparelho.
 //
 // Privacidade: a biblioteca do Supabase (js/vendor/supabase.js, servida pelo próprio site) só é carregada
@@ -63,12 +63,69 @@ async function conectar() {
 async function provedoresAtivos() {
   if (ativos) return ativos;
   try {
-    const r = await fetch(`${NUVEM.url}/auth/v1/settings`, { headers: { apikey: NUVEM.chave } });
+    const r = await fetch(`${NUVEM.url}/auth/v1/settings`, { headers: { apikey: NUVEM.chave }, signal: AbortSignal.timeout(8000) });
+    if (!r.ok) throw new Error('conta');
     const j = await r.json();
     ativos = NUVEM.provedores.filter(p => j.external?.[p]);
   } catch { ativos = null; }
   return ativos;
 }
+
+// Se o login volta com erro, o Supabase põe error=... na busca e no # do endereço. Lê e limpa já ao carregar, antes de o
+// jogo usar o # como tela. Do endereço só aproveita o código curto, nunca o texto: um link qualquer poderia trazer texto falso.
+let erroDaVolta = (() => {
+  const busca = new URLSearchParams(location.search), hash = new URLSearchParams(location.hash.slice(1)), le = k => hash.get(k) || busca.get(k);
+  if (!le('error') && !le('error_code')) return null;
+  history.replaceState(history.state, '', location.pathname + (hash.has('error') || hash.has('error_code') ? '' : location.hash));
+  const codigo = [le('error_code'), le('error')].find(c => /^[a-z0-9_]{1,40}$/.test(c || '')) || '';
+  return { cancelou: le('error') === 'access_denied' && !/expired|disabled|banned/.test(codigo), codigo };
+})();
+const voltouComCodigo = /[?&]code=/.test(location.search);
+const textoDoErro = e => e.cancelou
+  ? L('A entrada foi cancelada antes do fim. Se quiser, tente de novo. O seu progresso continua neste aparelho.', 'Sign-in was cancelled before it finished. You can try again. Your progress is still on this device.')
+  : L('A entrada não foi concluída: o serviço de contas devolveu um erro. Tente de novo ou escolha outra opção. O seu progresso continua neste aparelho.', 'Sign-in did not finish: the account service returned an error. Try again or choose another option. Your progress is still on this device.') + (e.codigo ? L(` (código: ${e.codigo})`, ` (code: ${e.codigo})`) : '');
+const contaFora = () => L('O serviço de contas não respondeu. Confira a internet e tente de novo em alguns minutos. O seu progresso continua guardado neste aparelho.', 'The account service did not respond. Check your connection and try again in a few minutes. Your progress is still saved on this device.');
+function avisarErroDaVolta() { if (erroDaVolta && !U) abrirConta(textoDoErro(erroDaVolta)); erroDaVolta = null; }
+
+// ---------- a primeira missão é livre; para continuar, a pessoa entra ----------
+// O jogo muda de tela pelo # do endereço. Este módulo carrega antes da tela inicial, então ouve a mudança primeiro: se a tela
+// pedida precisa de conta e ninguém entrou, a tela atual fica como está e a janela de entrar abre. Quem já tem sessão guardada
+// passa mesmo sem internet. Depois do login, a pessoa vai direto para a tela que tinha pedido.
+// Em localhost a porta fica aberta, para os testes e para quem contribui; testes/porta.mjs a fecha com window.PORTA_FECHADA.
+const LIVRE = ['prologo-echo'];
+const ABERTAS = ['inicio', 'mapa', 'mundo', 'caderno', 'biblioteca', 'sobre', 'certificado'];
+const CHAVE_PEDIDA = 'sepia-lab:pedida';
+const portaAberta = /^(localhost|127\.0\.0\.\d+)$/.test(location.hostname) && !window.PORTA_FECHADA;
+const precisaEntrar = () => {
+  const [, tela, id] = /^#\/([\w-]+)(?:\/([\w-]+))?/.exec(location.hash) || [];
+  return !!tela && !portaAberta && !U && !temSessao() && !ABERTAS.includes(tela) && !LIVRE.includes(id);
+};
+let telaAtual = '#/', pedida = '';
+function vigiar(ev) {
+  if (!precisaEntrar()) { telaAtual = location.hash || '#/'; return; }
+  pedida = location.hash;
+  history.replaceState(history.state, '', location.pathname + location.search + telaAtual);
+  ev?.stopImmediatePropagation();
+  if (ev) { pedirParaEntrar(); return; }
+  // na abertura, espera a tela inicial aparecer (ela fecha as janelas abertas ao ser desenhada)
+  const quando = setInterval(() => { if (document.querySelector('#app button')) { clearInterval(quando); setTimeout(pedirParaEntrar, 100); } }, 100);
+}
+function pedirParaEntrar() { if (!U && !document.querySelector('dialog.conta')) abrirConta('', true); }
+addEventListener('hashchange', vigiar);
+vigiar();
+// A sessão acabou (ou a pessoa saiu) com uma tela fechada aberta: volta ao início.
+function conferirTela(pedir = true) {
+  if (!precisaEntrar()) return;
+  if (pedir) { pedida = location.hash; pedirParaEntrar(); }
+  telaAtual = '#/'; location.hash = '#/';
+}
+function guardarPedida() { try { if (pedida) sessionStorage.setItem(CHAVE_PEDIDA, pedida); } catch { /* sem armazenamento */ } }
+function irParaPedida() {
+  try { pedida = sessionStorage.getItem(CHAVE_PEDIDA) || ''; sessionStorage.removeItem(CHAVE_PEDIDA); } catch { /* sem armazenamento */ }
+  if (/^#\/[\w/-]+$/.test(pedida)) location.hash = pedida;
+  pedida = '';
+}
+
 
 // Tira ?code=... do endereço depois da volta do login, sem perder a tela (#/...).
 function limparEndereco() {
@@ -84,7 +141,7 @@ async function entrou(ses) {
   limparEndereco();
   lido = false;
   await enviar();
-  aoMudar();
+  aoMudar(); irParaPedida();
 }
 
 // Lê a linha da pessoa e junta com o que está no aparelho. Se falhar, a próxima gravação tenta de novo.
@@ -112,7 +169,7 @@ export async function iniciarConta(quandoMudar) {
   aoMudar = quandoMudar || aoMudar;
   E.quandoSalvar(() => { if (sb && U) { clearTimeout(envioT); envioT = setTimeout(enviar, 800); } });
   window.addEventListener('pagehide', () => { if (envioT && U) { clearTimeout(envioT); enviar(); } });
-  if (!temSessao()) return;
+  if (!temSessao()) { avisarErroDaVolta(); return; }
   situacao = 'carregando';
   try {
     await conectar();
@@ -120,16 +177,20 @@ export async function iniciarConta(quandoMudar) {
     if (error) throw error;
     limparEndereco();
     if (data.session) await entrou(data.session);
-    else { situacao = 'fora'; aoMudar(); }
+    else { situacao = 'fora'; aoMudar(); if (voltouComCodigo) erroDaVolta ||= { cancelou: false, codigo: '' }; }
   } catch {
     limparEndereco();
-    situacao = 'fora'; aoMudar();
+    situacao = 'fora'; aoMudar(); if (voltouComCodigo) erroDaVolta ||= { cancelou: false, codigo: '' };
   }
+  avisarErroDaVolta(); conferirTela();
 }
 
 async function entrar(p) {
+  if (navigator.onLine === false || !await provedoresAtivos()) throw new Error('rede'); // conta fora do ar: melhor avisar aqui do que abrir uma página de erro
   await conectar();
-  await sb.auth.signInWithOAuth({ provider: p, options: { redirectTo: location.origin + location.pathname, ...(p === 'azure' ? { scopes: 'email' } : {}) } });
+  guardarPedida();
+  const { error } = await sb.auth.signInWithOAuth({ provider: p, options: { redirectTo: location.origin + location.pathname, ...(p === 'azure' ? { scopes: 'email profile' } : {}) } });
+  if (error) throw error;
 }
 
 async function sair() {
@@ -138,7 +199,7 @@ async function sair() {
   U = null; carregadoPara = null; situacao = 'fora';
   E.limparProgresso();
   if (sb) await sb.auth.signOut().catch(() => {});
-  aoMudar();
+  aoMudar(); conferirTela(false);
 }
 
 function baixarDados() {
@@ -214,12 +275,12 @@ export function botaoConta() {
   return b;
 }
 
-export function abrirConta() {
+export function abrirConta(erro = '', pedir = false) {
   const voltarFoco = document.activeElement;
   const fechar = () => { dlg.close(); dlg.remove(); voltarFoco?.isConnected && voltarFoco.focus?.(); };
   const corpo = h('div', { class: 'conta-corpo' });
   const dlg = h('dialog', { class: 'ajustes conta', 'aria-labelledby': 'ct-t' },
-    h('div', { class: 'aj-cab' }, h('h2', { id: 'ct-t' }, U ? t('contaTitulo') : t('entrarTitulo')), h('button', { class: 'icbtn', 'aria-label': t('fechar'), onclick: fechar }, ic('x'))),
+    h('div', { class: 'aj-cab' }, h('h2', { id: 'ct-t' }, U ? t('contaTitulo') : t(pedir ? 'pedeTitulo' : 'entrarTitulo')), h('button', { class: 'icbtn', 'aria-label': t('fechar'), onclick: fechar }, ic('x'))),
     corpo);
   dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
   document.body.append(dlg);
@@ -246,14 +307,16 @@ export function abrirConta() {
     return;
   }
 
+  const falhou = h('p', { class: 'aviso-apagar', role: 'alert', hidden: !erro }, erro), falhar = tx => { falhou.hidden = false; falhou.textContent = tx; };
   const lista = h('div', { class: 'provedores', role: 'group', 'aria-label': t('entrarTitulo') }, h('p', { class: 'small' }, t('carregando')));
-  corpo.append(h('p', {}, t('entrarTx')), lista, h('p', { class: 'small' }, t('entrarPriv')));
+  corpo.append(h('p', {}, t('entrarTx')), falhou, lista, h('p', { class: 'small' }, t('mesmaConta')), h('p', { class: 'small' }, t('entrarPriv')));
   provedoresAtivos().then(at => {
+    if (!at && !erro) falhar(contaFora());
     // Se não deu para saber quais estão ligados, mostra os três; o Supabase avisa se algum não estiver.
     const provs = at && at.length ? at : NUVEM.provedores;
     lista.replaceChildren(...provs.map(p => h('button', { class: `btn alt provedor prov-${p}`, onclick: async e => {
-      e.currentTarget.disabled = true;
-      try { await entrar(p); } catch { e.currentTarget.disabled = false; anunciar(t('contaErro')); }
+      const b = e.currentTarget; b.disabled = true; falhou.hidden = true;
+      try { await entrar(p); } catch { b.disabled = false; falhar(contaFora()); }
     } }, MARCAS[p](), L(`Entrar com ${NOME_PROV[p]}`, `Sign in with ${NOME_PROV[p]}`))));
     lista.querySelector('button')?.focus();
   });
