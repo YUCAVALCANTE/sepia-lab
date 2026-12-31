@@ -4,7 +4,7 @@ import { h, ic, anunciar, limpar, fala, som, srcSepia } from './ui.js';
 import { aplicarAudio } from './audio.js';
 import * as E from './estado.js';
 import { telaMissao } from './motor.js';
-import { iniciarConta, botaoConta } from './conta.js';
+import { iniciarConta, botaoConta, usuario, telaDeConsulta } from './conta.js';
 import { progressoConquistas, seloSVG } from './conquistas.js';
 import { cartaoRevisao, telaRevisao, itensDevidos } from './revisao.js';
 import { rota, especime, legendaEspecime, mostrador, vitrine, escotilhaSepia } from './observatorio.js';
@@ -394,8 +394,8 @@ function abrirAjustes() {
   let confirmar = false;
   const apagar = h('button', { class: 'btn perigo mini', onclick: () => {
     if (!confirmar) { confirmar = true; apagar.textContent = t('ajApagarQ'); return; }
-    E.apagarTudo(); aplicarAjustes(); anunciar(t('ajApagado')); fechar(); rotear();
-  } }, t('ajApagar'));
+    E.apagarTudo(usuario()?.id); aplicarAjustes(); anunciar(t('ajApagado')); fechar(); rotear();
+  } }, usuario() ? L('Apagar todo o progresso, neste aparelho e na conta', 'Erase all progress, on this device and in the account') : t('ajApagar'));
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajTitulo')), h('button', { class: 'icbtn', 'aria-label': t('fechar'), onclick: fechar }, ic('x'))),
     h('div', { class: 'aj-linha' }, h('span', {}, t('ajTexto')), tamanhos),
@@ -502,10 +502,20 @@ async function iniciar() {
   rotear();
   iniciarMetricas();
   // Conta opcional: quando entra, sai ou o progresso da nuvem chega, redesenha a tela (menos no meio de uma missão).
-  iniciarConta(() => {
-    if (/^#\/(missao|fossa)\//.test(location.hash)) { const b = document.querySelector('.conta-btn'); b?.replaceWith(botaoConta()); return; }
-    rotear();
-  });
+  // Progresso que chega da conta ou de outra aba não refaz a tela por baixo de quem está respondendo, escrevendo ou navegando nela.
+  let quem = usuario()?.id;
+  const semAtrapalhar = () => {
+    const trocou = quem !== usuario()?.id, foco = document.activeElement, main = app.querySelector('main'), campos = 'input, textarea, select';
+    quem = usuario()?.id;
+    const ocupada = main?.contains(foco) && (trocou ? foco.matches(campos) : foco !== main && !foco.matches('h1'));
+    if (/^#\/(missao|fossa)\//.test(location.hash) || ocupada || (!trocou && (!telaDeConsulta() || main?.querySelector('input[type="text"], textarea')))) {
+      app.querySelector('.conta-btn')?.replaceWith(botaoConta());
+      return;
+    }
+    const y = scrollY; rotear(); if (!trocou) scrollTo(0, y);
+  };
+  E.quandoVierDeFora(() => { aplicarAjustes(); semAtrapalhar(); });
+  iniciarConta(semAtrapalhar);
 }
 
 iniciar();
