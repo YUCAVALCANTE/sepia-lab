@@ -1000,3 +1000,16 @@ html.contraste .casco { background: #fff; box-shadow: 0 0 0 3px #000; }
 .bancada.oficina, .of-resultado, .of-visuais, .of-tabela, .of-controles, .of-fig, .of-barras { min-width: 0; max-width: 100%; }
 .of-resultado > *, .of-visuais > * { min-width: 0; }
 .oficina-codigo { overflow-x: auto; max-width: 100%; }
+
+/* ---------- o bicho dá um oi quando a pessoa fica parada (js/espera.js) ---------- */
+.oi { position: fixed; z-index: 40; padding: 4px 12px; border-radius: 14px 14px 14px 3px; font-weight: 700; font-size: 1rem; line-height: 1.3; white-space: nowrap; background: #F7F1E1; color: #143C46; border: 1.5px solid currentColor; pointer-events: none; animation: oi 2.6s ease both; }
+@keyframes oi { 0% { opacity: 0; transform: translateY(8px) scale(.8); } 12%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .oi { display: none; } }
+html.calmo .oi { display: none; }
+/* no celular, só a cena cede altura: o botão de começar aparece na primeira tela */
+@media (max-width: 900px) {
+  .abertura { min-height: 0; }
+  .abertura-arte { aspect-ratio: auto; height: clamp(150px, calc(100svh - 612px), 60vw); background-size: auto 78%, auto, auto; }
+  .ab-sepia { left: 22%; top: 8%; width: min(56%, 300px); } .ab-cupula { width: min(26%, 150px); bottom: 5%; } .ab-echo { width: min(14%, 80px); bottom: 5%; } .ab-medusa { left: 24%; width: min(9%, 52px); bottom: 8%; } .ab-lanterna { width: 11%; }
+  .abertura-texto { padding-top: 14px; } .abertura-texto .idioma.claro { margin-bottom: 8px; } .abertura .lead { margin: .7em 0 .5em; }
+}
