@@ -2,6 +2,8 @@
 import { t, tx, setLang, getLang, langInicial, L } from './i18n.js';
 import { h, ic, anunciar, limpar, fala, som, srcSepia } from './ui.js';
 import { aplicarAudio } from './audio.js';
+import { vozDoBicho, ligarVoz } from './voz.js';
+import { andarNoMapa } from './caminho.js';
 import * as E from './estado.js';
 import { telaMissao } from './motor.js';
 import { iniciarConta, botaoConta, usuario, telaDeConsulta } from './conta.js';
@@ -34,8 +36,11 @@ async function carregarConteudo() {
 }
 
 // ---------- ajustes visuais ----------
+// clicar no bicho, em qualquer tela, faz ele falar
+document.addEventListener('click', e => { if (e.target.closest?.('.ab-sepia, .escotilha-vidro, .fala-sepia .retrato')) vozDoBicho(); });
 function aplicarAjustes() {
   const a = E.estado().ajustes;
+  ligarVoz(a.somBicho ?? a.efeitos); // quem já jogava sem som continua sem som
   const r = document.documentElement;
   r.classList.toggle('texto-maior', a.texto === 'maior');
   r.classList.toggle('texto-grande', a.texto === 'grande');
@@ -79,11 +84,11 @@ function topo(ativa) {
 
 function botaoSom() {
   const a = E.estado().ajustes;
-  const ligado = () => a.ambiente || a.efeitos;
+  const ligado = () => a.ambiente || a.efeitos || (a.somBicho ?? a.efeitos); // este botão cala tudo; na engrenagem cada som tem o seu
   const b = h('button', { class: 'icbtn', 'aria-pressed': String(ligado()), 'aria-label': t('somBotao'), title: t('somBotao') }, ic(ligado() ? 'somLig' : 'somDes'));
   b.addEventListener('click', () => {
     const novo = !ligado();
-    a.ambiente = novo; a.efeitos = novo; E.salvar();
+    a.ambiente = novo; a.efeitos = novo; a.somBicho = novo; E.salvar(); ligarVoz(novo);
     aplicarAudio(a, true);
     b.setAttribute('aria-pressed', String(novo));
     b.replaceChildren(ic(novo ? 'somLig' : 'somDes'));
@@ -216,7 +221,7 @@ function telaMapa() {
         eixoCompleto(C, eixo.id)
           ? h('a', { class: 'btn alt mini cert-link', href: `#/certificado/${eixo.id}` }, ic('ok'), t('certVer'))
           : h('p', { class: 'small cert-dica' }, t('certDica'))),
-      h('ol', { class: 'modulos' }, mundos.map(w => cartaoMundo(w, st))));
+      h('ol', { class: 'modulos' }, mundos.map(w => cartaoMundo(w, st, w.missoes.includes(prox?.id)))));
   });
   pagina('mapa',
     h('div', { class: 'mapa-cab largura' },
@@ -229,9 +234,10 @@ function telaMapa() {
     painelFossa(),
     painelConquistas());
   app.querySelectorAll('.modulos').forEach(rota);
+  andarNoMapa(app.querySelector('.marco-anda'), [...app.querySelectorAll('.modulo[data-mundo]')].map(el => ({ id: el.dataset.mundo, el: el.querySelector('.mod-porta') })), app.querySelector('.modulo:has(.marco-anda)')?.dataset.mundo, { olha: 1 });
 }
 
-function cartaoMundo(w, st) {
+function cartaoMundo(w, st, aqui) {
   const ms = w.missoes.map(id => C.missoes[id]).filter(Boolean);
   const jogavel = ms.length > 0;
   const m = ms[0];
@@ -241,9 +247,9 @@ function cartaoMundo(w, st) {
   const etapaAtual = passo ? Math.max(1, Math.min(etapasDe(m), passo)) : 0;
   const sabe = m && E.sabePeloDiagnostico(m.id);
   const estadoTxt = concl ? t('concluida') : passo ? t('emAndamento', { a: etapaAtual, b: etapasDe(m) }) : sabe ? t('jaSei') : jogavel ? t('jogavel') : t('planejado');
-  return h('li', { class: `modulo ${jogavel ? 'jogavel' : 'planejado'} ${concl ? 'concluido' : ''} ${passo ? 'em-andamento' : ''} ${sabe ? 'sabido' : ''}` },
+  return h('li', { class: `modulo ${jogavel ? 'jogavel' : 'planejado'} ${concl ? 'concluido' : ''} ${passo ? 'em-andamento' : ''} ${sabe ? 'sabido' : ''}`, 'data-mundo': w.n },
     h('a', { href: jogavel ? `#/missao/${m.id}` : `#/mundo/${w.id}`, class: 'modulo-link' },
-      h('span', { class: 'mod-porta', 'aria-hidden': 'true' }, especime(w.n)),
+      h('span', { class: 'mod-porta', 'aria-hidden': 'true' }, especime(w.n), aqui ? h('span', { class: 'marco-anda' }, h('img', { src: 'img/pranchas/sepia.webp', alt: '', width: 860, height: 475 })) : null), // a Sepia nada até o mundo da vez
       h('span', { class: 'mod-corpo' },
         h('span', { class: 'mod-num', 'aria-hidden': 'true' }, `${t('lamina')} ${String(w.n).padStart(2, '0')}`),
         h('span', { class: 'mod-nome' }, h('span', { class: 'sr' }, `${t('mundo')} ${w.n}: `), w.nome),
@@ -371,6 +377,7 @@ function abrirAjustes() {
   const a = E.estado().ajustes;
   const voltarFoco = document.activeElement;
   const fechar = () => { dlg.close(); dlg.remove(); voltarFoco?.focus?.(); };
+  a.somBicho ??= a.efeitos;
   const volume = (chave, rotulo) => {
     const id = 'aj-' + chave;
     const r = h('input', { type: 'range', id, min: 0, max: 100, step: 5, value: a[chave] ?? 50 });
@@ -406,6 +413,7 @@ function abrirAjustes() {
     volume('volAmbiente', t('ajVolAmbiente')),
     alternar('efeitos', t('ajEfeitos')),
     volume('volEfeitos', t('ajVolEfeitos')),
+    alternar('somBicho', L('Som do bicho', 'Animal sounds'), vozDoBicho),
     alternar('metricas', t('ajMetricas')),
     h('p', { class: 'small' }, t('ajMetricasTx'), ' ', h('a', { href: 'numeros.html' }, t('verNumeros'))),
     h('p', { class: 'small' }, t('ajSalvo')),
