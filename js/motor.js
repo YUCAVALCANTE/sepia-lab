@@ -5,6 +5,7 @@ import { oiDaTela } from './espera.js';
 import { t, tx } from './i18n.js';
 import { h, ic, fala, retorno, escolha, anunciar, som, limpar, humorLumen, calmo, reagirSepia } from './ui.js';
 import * as E from './estado.js';
+import { vozDoBicho } from './voz.js';
 import { TIPOS } from './missoes/index.js';
 import { seloSVG } from './conquistas.js';
 import { ev } from './metricas.js';
@@ -356,6 +357,7 @@ export function telaMissao(raiz, def, { personagens, biblioteca, proxima, aoSair
   }
 
   function faseResultado() {
+    setTimeout(() => { if (bancada.isConnected && bancada.querySelector('.resultado')) vozDoBicho(); }, 2200); // depois da música, a Sepia comemora
     montarPistas(null);
     const n = E.nivel(def.id, def);
     const m = E.missao(def.id);
