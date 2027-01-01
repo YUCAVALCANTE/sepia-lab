@@ -1021,3 +1021,9 @@ html.calmo .oi { display: none; }
 .marco-anda img { display: block; width: 100%; height: auto; }
 .ab-sepia, .escotilha-vidro, .fala-sepia .retrato { cursor: pointer; }
 @media (max-width: 760px) { .marco-anda { right: -3%; } }
+
+/* a tinta se espalha do centro e o selo aparece, como foto revelada em sépia; uma vez só */
+.conquista-nova .selo-svg { animation: tinta-revela 1.5s ease-out .35s both; }
+@keyframes tinta-revela { 0% { opacity: 0; transform: scale(.25); } 40% { opacity: .35; transform: scale(1.12); } 65% { opacity: .5; transform: scale(1); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .conquista-nova .selo-svg { animation: none; } }
+html.calmo .conquista-nova .selo-svg { animation: none; }
