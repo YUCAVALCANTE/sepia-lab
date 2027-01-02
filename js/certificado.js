@@ -113,7 +113,7 @@ function telaCertificadoCurso(main, C) {
       anunciar(`${t('certEmitido')} ${cert.codigo}`);
     } catch (e) {
       const k = MOTIVOS[e.motivo] || 'certErroRede';
-      limpar(status).append(h('p', { class: 'erro' }, t(k, { n: Math.max(0, (e.minimo || 0) - (e.feitos || 0)) })),
+      limpar(status).append(h('p', { class: 'erro' }, e.texto || t(k, { n: Math.max(0, (e.minimo || 0) - (e.feitos || 0)) })),
         e.motivo === 'precisa_entrar' ? h('button', { class: 'btn alt mini', onclick: () => abrirConta() }, t('entrar')) : null);
     } finally { emitir.disabled = false; }
   } }, ic('ok'), t('certEmitir'));
